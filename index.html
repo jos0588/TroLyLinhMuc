@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173b60">
-<title>TRỢ LÝ LINH MỤC 1.04</title>
+<title>TRỢ LÝ LINH MỤC 1.05</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f1f5f9;font:16px system-ui,sans-serif;color:#173b60}
@@ -29,8 +29,8 @@ a{color:#173b60}
 </head>
 <body>
 <main>
-<header><div style="font-size:40px">✝</div><h1>TRỢ LÝ LINH MỤC 1.04</h1><p>Trợ giúp các linh mục trong: bài giảng, mục vụ, nghiên cứu Thánh Kinh và Giáo Lý</p></header>
-<p class="notice">Nhấn <strong>THỰC HIỆN</strong> để mở ChatGPT. Nếu nhân viên có PROJECT riêng, nhấn <strong>⚙ Cấu hình</strong> để đặt đường link. TIỂU SỬ VỊ THÁNH hỗ trợ FULL AUTO khi đã cài tiện ích Firefox. Nếu chưa cài, nhấn Enter như trước.</p>
+<header><div style="font-size:40px">✝</div><h1>TRỢ LÝ LINH MỤC 1.05</h1><p>Trợ giúp các linh mục trong: bài giảng, mục vụ, nghiên cứu Thánh Kinh và Giáo Lý</p></header>
+<p class="notice">Nhấn <strong>THỰC HIỆN</strong> để mở ChatGPT. Nếu nhân viên có PROJECT riêng, nhấn <strong>⚙ Cấu hình</strong> để đặt đường link. TIỂU SỬ VỊ THÁNH: hiển thị tối giản, kiểm định đầy đủ. Không cần cài tiện ích. Nhấn Enter trong ChatGPT để thực hiện.</p>
 <div id="sections"></div>
 <footer><button id="settings">⚙ QUẢN LÝ NHÂN VIÊN AI</button><p>Powered by ChatGPT</p><small>ONE CLICK – ZERO COST FIRST – SIMPLE FIRST</small><small>Không sử dụng OpenAI API. Cấu hình được lưu trong trình duyệt đang sử dụng, không đồng bộ qua thiết bị.</small></footer>
 </main>
@@ -82,10 +82,11 @@ function openConfig(item){active=item;$('heading').textContent=item[1];$('projec
 function save(){const url=$('project').value.trim();if(url&&!valid(url)){$('status').textContent='Chỉ chấp nhận link https://chatgpt.com';return false}config[active[1]]={url,prompt:$('prompt').value};try{localStorage.setItem('tlm-config',JSON.stringify(config));$('status').textContent='Đã lưu trên trình duyệt này.'}catch{$('status').textContent='Không lưu được lâu dài; cấu hình chỉ dùng trong phiên này.'}$('go').textContent=url?'Mở Project':'Mở ChatGPT';return true}
 function copyPrompt(s){if(navigator.clipboard?.writeText){navigator.clipboard.writeText(s).then(()=>$('status').textContent='Đã sao chép câu lệnh. Dán và gửi trong Project.').catch(()=>$('status').textContent='Chưa sao chép được: hãy chọn và sao chép câu lệnh thủ công.')}else{$('prompt').focus();$('prompt').select();$('status').textContent='Hãy sao chép phần câu lệnh đã chọn rồi dán và gửi trong Project.'}}
 function taskUrl(c){const u=new URL(c.url&&valid(c.url)?c.url:'https://chatgpt.com/');u.pathname=u.pathname.replace(/\/c\/[^/]+\/?$/,'');u.search='';u.hash='';u.searchParams.set('q',c.prompt);return u.toString()}
-function launch(item){const c=config[item[1]]||{prompt:item[2]};const saint=item===all[0];const u=new URL(taskUrl({...c,prompt:c.prompt+(saint?"\nĐọc cả 4 file GOLDEN độc lập trong Sources. Sau khi kiểm chứng và chấm điểm, đặt riêng thành phẩm giữa hai dòng TLM_COPY_BEGIN và TLM_COPY_END (không dùng hai dấu này ở nơi khác trong câu trả lời). Trong đó chỉ ghi ngày, tên lễ, bậc lễ, màu phụng vụ và đúng 5 phiên bản; mỗi tiêu đề ghi số chữ và điểm /100. Nguồn và kiểm định đặt ngoài hai dòng đánh dấu.":'')}));if(saint)u.hash='tlm-auto-saint-v104';window.open(u.toString(),'_blank','noopener,noreferrer')}
+const saintDisplay="\nQUY CÁCH HIỂN THỊ v1.05 (chỉ thay đổi cách xuất kết quả, không thay đổi nghiệp vụ v1.2): Đọc MASTER MANUAL và cả 4 file GOLDEN độc lập trong Sources; thực hiện đầy đủ tra cứu, kiểm chứng, kiểm đếm, chấm điểm trước khi trả lời. Mặc định chỉ xuất ngày – tên lễ, bậc lễ – màu phụng vụ; tiếp theo các bài đọc thực tế theo lịch phụng vụ TGP Sài Gòn (Bài đọc 1, Bài đọc 2 nếu có, Tin Mừng), mỗi bài ghi địa chỉ và một trích đoạn nổi bật nguyên văn bản dịch phụng vụ, không viết tắt, không thêm đáp ca; tiếp theo đúng 5 phiên bản đầy đủ theo MASTER MANUAL, mỗi tiêu đề ghi số chữ và điểm /100. Không tính phần bài đọc vào số chữ tiểu sử. Không xuất báo cáo, bảng kiểm định, nguồn URL, lời dẫn, đề xuất hay dấu kỹ thuật ở chế độ mặc định; ngoại lệ: cảnh báo quan trọng về dữ kiện hoặc nguồn chưa xác minh phải nêu ngắn gọn. Cuối kết quả, nếu giao diện hỗ trợ, tạo hai nút tương tác thật COPY (sao chép đúng toàn bộ thành phẩm gồm ngày lễ, bậc lễ, màu, bài đọc, 5 phiên bản và số chữ/điểm, không sao chép nút) và ĐÁNH GIÁ (gửi yêu cầu trong chính cuộc trò chuyện này). Ngay bên dưới hoặc bên cạnh nút ĐÁNH GIÁ chỉ đặt dòng tương tác “(hoặc bấm vào đây)” với cùng hành động. Không thêm dòng “Nếu nút ko hoạt động”. Câu lệnh đánh giá: ĐÁNH GIÁ: Trình bày đầy đủ báo cáo kiểm định của 5 phiên bản vừa soạn theo MASTER MANUAL v1.2, bao gồm kiểm đếm, bảng chấm điểm chi tiết, kiểm chứng dữ kiện, nguồn tham khảo và URL, đối chiếu các quy tắc và đề xuất phiên bản tốt nhất. Không soạn lại 5 phiên bản. Nếu không hỗ trợ nút tương tác, không giả lập nút hoặc tạo link sang cuộc trò chuyện khác; dùng Copy mặc định của ChatGPT và dòng “Gõ ĐÁNH GIÁ” để người dùng yêu cầu báo cáo. Khi nhận ĐÁNH GIÁ, xuất báo cáo của đúng 5 phiên bản trước đó, kiểm tra lại nếu cần và nói rõ nếu có sai lệch; không bịa kết quả kiểm định. Không gửi Gmail, không thay đổi TASK, không nâng cấp nghiệp vụ.";
+function launch(item){const c=config[item[1]]||{prompt:item[2]};window.open(taskUrl({...c,prompt:c.prompt+(item===all[0]?saintDisplay:'')}),'_blank','noopener,noreferrer')}
 for(const [name,color,items] of groups){const section=document.createElement('section');section.style.setProperty('--c',color);const heading=document.createElement('h2');heading.textContent=name;section.append(heading);const grid=document.createElement('div');grid.className='grid';for(const item of items){const tile=document.createElement('div');tile.className='tile';const icon=document.createElement('span');icon.style.fontSize='30px';icon.textContent=item[0];const title=document.createElement('strong');title.textContent=item[1];const button=document.createElement('button');button.textContent='THỰC HIỆN';button.onclick=()=>launch(item);const edit=document.createElement('button');edit.textContent='⚙ Cấu hình';edit.style.background='#475569';edit.onclick=()=>openConfig(item);tile.append(icon,title,button,edit);grid.append(tile)}section.append(grid);$('sections').append(section)}
 $('settings').onclick=()=>openConfig(all[0]);$('save').onclick=save;$('close').onclick=()=>$('dlg').close();
-$('go').onclick=()=>{if(!save())return;window.open(taskUrl(config[active[1]]),'_blank','noopener,noreferrer')};
+$('go').onclick=()=>{if(!save())return;launch(active)};
 </script>
 </body>
 </html>
