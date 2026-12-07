@@ -45,7 +45,7 @@ a{color:#173b60}
 <script>
 const groups=[
 ['01. BÀI GIẢNG – PHỤNG VỤ','#176b55',[
-['📖','TIỂU SỬ VỊ THÁNH','Xác định ngày hiện tại tại Việt Nam. Tra cứu lịch phụng vụ TGP Sài Gòn, tìm lễ trọng, lễ kính hoặc lễ nhớ buộc vị thánh tiếp theo. Áp dụng MASTER MANUAL TIỂU SỬ VỊ THÁNH v1.2 nếu truy cập được; nếu không, báo rõ. Soạn 5 bản độc lập, mỗi bản 5 câu, 80–120 từ, kiểm chứng nguồn và chấm điểm riêng từng bản theo 100 điểm. Không gửi Gmail, không đổi TASK.'],
+['📖','TIỂU SỬ VỊ THÁNH','Xác định ngày hiện tại tại Việt Nam. Tra cứu lịch phụng vụ TGP Sài Gòn, tìm lễ trọng, lễ kính hoặc lễ nhớ buộc vị thánh tiếp theo. Áp dụng MASTER MANUAL TIỂU SỬ VỊ THÁNH v1.2 nếu truy cập được; nếu không, báo rõ. Soạn 5 bản độc lập, mỗi bản 5 câu, 80–120 từ, kiểm chứng nguồn và chấm điểm riêng từng bản theo 100 điểm. Không gửi Gmail, không đổi TASK, không nâng cấp phiên bản. Áp dụng TS01–TS35, hai bộ từ điển, bốn GOLDEN BASELINE; ghi nguồn URL thực tế, kiểm đếm và đề xuất bản tốt nhất.'],
 ['📝','BÀI GIẢNG 18G','Soạn bài giảng 18g cho ngày mai theo lịch phụng vụ và quy tắc Project nếu có.'],
 ['👥','GIẢNG THIẾU NHI','Soạn bài giảng thiếu nhi theo Tin Mừng ngày lễ tiếp theo, có tương tác và hành động cụ thể.'],
 ['✝','BÀI GIẢNG AN TÁNG','Hỏi tôi bài đọc và hoàn cảnh cần thiết để soạn bài giảng an táng.'],
@@ -70,6 +70,13 @@ const $=id=>document.getElementById(id);
 let active,config={};
 try{config=JSON.parse(localStorage.getItem('tlm-config')||'{}')}catch{}
 const all=groups.flatMap(g=>g[2]);
+const setup=new URLSearchParams(location.hash.slice(1));
+if(setup.has('saintProject')&&valid(setup.get('saintProject'))){
+const item=all[0];config[item[1]]={url:setup.get('saintProject'),prompt:config[item[1]]?.prompt||item[2]};
+try{localStorage.setItem('tlm-config',JSON.stringify(config))}catch{}
+history.replaceState(null,'',location.pathname+location.search);
+}
+
 function valid(s){try{const u=new URL(s);return u.origin==='https://chatgpt.com'&&!u.username&&!u.password}catch{return false}}
 function open(item){active=item;$('heading').textContent=item[1];$('project').value=config[item[1]]?.url||'';$('prompt').value=config[item[1]]?.prompt||item[2];$('status').textContent='';$('go').textContent=config[item[1]]?.url?'Mở Project':'Mở ChatGPT';$('dlg').showModal()}
 function save(){const url=$('project').value.trim();if(url&&!valid(url)){$('status').textContent='Chỉ chấp nhận link https://chatgpt.com';return false}config[active[1]]={url,prompt:$('prompt').value};try{localStorage.setItem('tlm-config',JSON.stringify(config));$('status').textContent='Đã lưu trên trình duyệt này.'}catch{$('status').textContent='Không lưu được lâu dài; cấu hình chỉ dùng trong phiên này.'}$('go').textContent=url?'Mở Project':'Mở ChatGPT';return true}
