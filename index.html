@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b60">
+<title>TRỢ LÝ LINH MỤC 1.0</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;font:16px system-ui,sans-serif;color:#173b60}
+main{max-width:1080px;margin:auto;padding:16px}
+header{background:#173b60;color:white;text-align:center;padding:30px 16px;border-radius:16px}
+h1{font-size:clamp(24px,5vw,36px);margin:8px}
+h2{font-size:16px;background:var(--c);color:white;padding:12px;border-radius:8px;margin-top:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(154px,1fr));gap:12px}
+.tile{background:white;border:1px solid #dce3ec;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;text-align:center;color:var(--c)}
+.tile strong{flex:1}
+button{cursor:pointer;border:0;border-radius:8px;padding:12px;background:var(--c,#173b60);color:white;font:inherit;font-weight:600}
+button:focus-visible,a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+footer{text-align:center;padding:24px}
+dialog{border:0;border-radius:12px;width:min(94%,650px);padding:20px;max-height:90vh;overflow:auto}
+dialog::backdrop{background:#112538aa}
+textarea,input{width:100%;padding:10px;font:inherit;border:1px solid #94a3b8;border-radius:6px}
+label{display:block;margin:12px 0}
+small{display:block;color:#475569;line-height:1.5}
+.notice{background:#e6f0fa;padding:12px;border-radius:8px;margin-top:20px}
+a{color:#173b60}
+</style>
+</head>
+<body>
+<main>
+<header><div style="font-size:40px">✝</div><h1>TRỢ LÝ LINH MỤC 1.0</h1><p>Trợ giúp các linh mục trong: bài giảng, mục vụ, nghiên cứu Thánh Kinh và Giáo Lý</p></header>
+<p class="notice">Nhấn <strong>THỰC HIỆN</strong> để mở ChatGPT. Nếu nhân viên có PROJECT riêng, nhấn <strong>⚙ Cấu hình</strong> để đặt đường link. Chế độ mở Project yêu cầu dán và gửi câu lệnh; website không thể tự gửi tin nhắn bên trong ChatGPT.</p>
+<div id="sections"></div>
+<footer><button id="settings">⚙ QUẢN LÝ NHÂN VIÊN AI</button><p>Powered by ChatGPT</p><small>ONE CLICK – ZERO COST FIRST – SIMPLE FIRST</small><small>Không sử dụng OpenAI API. Cấu hình được lưu trong trình duyệt đang sử dụng, không đồng bộ qua thiết bị.</small></footer>
+</main>
+<dialog id="dlg">
+<h2 id="heading" style="--c:#173b60"></h2>
+<label>Đường link Project (không bắt buộc)<input id="project" type="url" placeholder="https://chatgpt.com/g/..."></label>
+<label>Câu lệnh<textarea id="prompt" rows="7"></textarea></label>
+<small>Nếu có Project, dùng nút MỞ PROJECT để sao chép câu lệnh rồi dán và gửi trong Project. Nếu không, ChatGPT được mở với câu lệnh qua đường link thử nghiệm; khả năng tự gửi chưa được bảo đảm.</small>
+<p><button id="save">Lưu cấu hình</button> <button id="go">Mở ChatGPT</button> <button id="close">Đóng</button></p>
+<small id="status" role="status"></small>
+</dialog>
+<script>
+const groups=[
+['01. BÀI GIẢNG – PHỤNG VỤ','#176b55',[
+['📖','TIỂU SỬ VỊ THÁNH','Xác định ngày hiện tại tại Việt Nam. Tra cứu lịch phụng vụ TGP Sài Gòn, tìm lễ trọng, lễ kính hoặc lễ nhớ buộc vị thánh tiếp theo. Áp dụng MASTER MANUAL TIỂU SỬ VỊ THÁNH v1.2 nếu truy cập được; nếu không, báo rõ. Soạn 5 bản độc lập, mỗi bản 5 câu, 80–120 từ, kiểm chứng nguồn và chấm điểm riêng từng bản theo 100 điểm. Không gửi Gmail, không đổi TASK.'],
+['📝','BÀI GIẢNG 18G','Soạn bài giảng 18g cho ngày mai theo lịch phụng vụ và quy tắc Project nếu có.'],
+['👥','GIẢNG THIẾU NHI','Soạn bài giảng thiếu nhi theo Tin Mừng ngày lễ tiếp theo, có tương tác và hành động cụ thể.'],
+['✝','BÀI GIẢNG AN TÁNG','Hỏi tôi bài đọc và hoàn cảnh cần thiết để soạn bài giảng an táng.'],
+['📚','LỜI DẪN ĐẦU LỄ','Soạn lời dẫn đầu lễ ngày mai theo lịch phụng vụ.'],
+['♡','LỜI NGUYỆN TÍN HỮU','Soạn lời nguyện tín hữu ngày mai theo lịch phụng vụ.']]],
+['02. MỤC VỤ – SINH HOẠT','#2458a6',[
+['⚑','CÂU CHUYỆN DƯỚI CỜ','Soạn 3 câu chuyện dưới cờ theo chủ đề tháng hiện tại và quy tắc Project nếu có.'],
+['☀','CHẦU THÁNH THỂ','Soạn giờ chầu Thánh Thể cho thiếu nhi.'],
+['🎲','TRÒ CHƠI SINH HOẠT','Gợi ý trò chơi sinh hoạt Thiếu Nhi Thánh Thể.'],
+['▣','TỔ CHỨC SỰ KIỆN','Hỏi tôi loại sự kiện mục vụ cần tổ chức rồi lập kế hoạch.']]],
+['03. NGHIÊN CỨU THÁNH KINH','#8b5b22',[
+['📖','CHÚ GIẢI THÁNH KINH','Hỏi tôi đoạn Thánh Kinh cần chú giải, sử dụng nguồn học thuật uy tín.'],
+['文','GIẢI NGHĨA TỪ NGỮ','Hỏi tôi từ ngữ Thánh Kinh cần giải nghĩa, đối chiếu Việt, Anh, Hy Lạp, Do Thái khi phù hợp.'],
+['⌕','TRA CỨU THÁNH KINH','Hỏi tôi chủ đề hoặc câu Thánh Kinh cần tra cứu.'],
+['▤','NGHIÊN CỨU CHUYÊN ĐỀ','Hỏi tôi chuyên đề Thánh Kinh cần nghiên cứu.']]],
+['04. NGHIÊN CỨU GIÁO LÝ','#70529b',[
+['📘','TRA CỨU GIÁO LÝ','Hỏi tôi vấn đề Giáo Lý cần tra cứu, dẫn số GLHTCG và nguồn chính thức.'],
+['⚖','TRA CỨU GIÁO LUẬT','Hỏi tôi vấn đề Giáo Luật cần tra cứu, dẫn điều luật và nguồn chính thức.'],
+['▧','VĂN KIỆN GIÁO HỘI','Hỏi tôi văn kiện hoặc chủ đề cần tra cứu từ nguồn chính thức Giáo Hội.'],
+['?','GIẢI ĐÁP THẮC MẮC','Hỏi tôi thắc mắc về đức tin Công giáo và trả lời theo nguồn chính thức.']]]];
+const $=id=>document.getElementById(id);
+let active,config={};
+try{config=JSON.parse(localStorage.getItem('tlm-config')||'{}')}catch{}
+const all=groups.flatMap(g=>g[2]);
+function valid(s){try{const u=new URL(s);return u.origin==='https://chatgpt.com'&&!u.username&&!u.password}catch{return false}}
+function open(item){active=item;$('heading').textContent=item[1];$('project').value=config[item[1]]?.url||'';$('prompt').value=config[item[1]]?.prompt||item[2];$('status').textContent='';$('go').textContent=config[item[1]]?.url?'Mở Project':'Mở ChatGPT';$('dlg').showModal()}
+function save(){const url=$('project').value.trim();if(url&&!valid(url)){$('status').textContent='Chỉ chấp nhận link https://chatgpt.com';return false}config[active[1]]={url,prompt:$('prompt').value};try{localStorage.setItem('tlm-config',JSON.stringify(config));$('status').textContent='Đã lưu trên trình duyệt này.'}catch{$('status').textContent='Không lưu được lâu dài; cấu hình chỉ dùng trong phiên này.'}$('go').textContent=url?'Mở Project':'Mở ChatGPT';return true}
+function copyPrompt(s){if(navigator.clipboard?.writeText){navigator.clipboard.writeText(s).then(()=>$('status').textContent='Đã sao chép câu lệnh. Dán và gửi trong Project.').catch(()=>$('status').textContent='Chưa sao chép được: hãy chọn và sao chép câu lệnh thủ công.')}else{$('prompt').focus();$('prompt').select();$('status').textContent='Hãy sao chép phần câu lệnh đã chọn rồi dán và gửi trong Project.'}}
+function launch(item){const c=config[item[1]]||{prompt:item[2]};if(c.url&&valid(c.url)){open(item);return}window.open('https://chatgpt.com/?q='+encodeURIComponent(c.prompt),'_blank','noopener,noreferrer')}
+for(const [name,color,items] of groups){const section=document.createElement('section');section.style.setProperty('--c',color);const heading=document.createElement('h2');heading.textContent=name;section.append(heading);const grid=document.createElement('div');grid.className='grid';for(const item of items){const tile=document.createElement('div');tile.className='tile';const icon=document.createElement('span');icon.style.fontSize='30px';icon.textContent=item[0];const title=document.createElement('strong');title.textContent=item[1];const button=document.createElement('button');button.textContent='THỰC HIỆN';button.onclick=()=>launch(item);const edit=document.createElement('button');edit.textContent='⚙ Cấu hình';edit.style.background='#475569';edit.onclick=()=>open(item);tile.append(icon,title,button,edit);grid.append(tile)}section.append(grid);$('sections').append(section)}
+$('settings').onclick=()=>open(all[0]);$('save').onclick=save;$('close').onclick=()=>$('dlg').close();
+$('go').onclick=()=>{if(!save())return;const c=config[active[1]];if(c.url){copyPrompt(c.prompt);window.open(c.url,'_blank','noopener,noreferrer')}else{window.open('https://chatgpt.com/?q='+encodeURIComponent(c.prompt),'_blank','noopener,noreferrer')}};
+</script>
+</body>
+</html>
