@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173b60">
-<title>TRỢ LÝ LINH MỤC 1.19</title>
+<title>TRỢ LÝ LINH MỤC 1.18</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%22116%22%20height%3D%22116%22%20rx%3D%2223%22%20fill%3D%22%231755A6%22%2F%3E%3Cpath%20d%3D%22M60%2010%20C83%2029%2066%2044%2055%2054%20C47%2062%2048%2068%2051%2073%20C24%2056%2037%2039%2049%2028%20C57%2020%2061%2015%2060%2010Z%20M75%2031%20C95%2053%2072%2066%2063%2078%20C49%2064%2067%2052%2075%2031Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3Cpath%20d%3D%22M22%2068%20Q43%2063%2060%2082%20Q77%2063%2098%2068%20L108%2089%20Q81%2079%2060%2096%20Q39%2079%2012%2089Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cpath%20d%3D%22M12%2095%20Q38%2084%2060%20101%20Q82%2084%20108%2095%20L112%20102%20Q82%2092%2060%20110%20Q38%2092%208%20102Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3C%2Fsvg%3E">
 <style>
 *{box-sizing:border-box}
@@ -35,40 +35,11 @@ a{color:#173b60}
 .tile-actions{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:4px;width:100%}
 .tile-actions button{min-width:0;padding:10px 2px;min-height:42px;display:flex;align-items:center;justify-content:center;background:var(--c);font-size:clamp(10px,2.8vw,14px);white-space:nowrap}
 .tile-actions button svg{display:block;flex-shrink:0}
-
-/* v1.19 BENTO WORKSPACE: presentation only */
-body{background:#edf1f7;color:#23354e}
-main{max-width:1440px;padding:20px}
-header{background:transparent;color:#173b60;padding:14px 12px 18px;border-radius:0}
-header img{max-width:64px}
-h1{font-size:clamp(22px,3vw,30px);letter-spacing:.4px}
-header p{margin:6px 0;color:#64748b;font-size:13px}
-.notice{font-size:12px;line-height:1.6;margin:0 0 16px;background:#e6edf6}
-#sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
-#sections>section{min-width:0;background:white;border:1px solid #dce3ed;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px #20364b09;display:flex;flex-direction:column}
-#sections>section>h2{margin:0;background:white;color:var(--c);border-top:4px solid var(--c);border-bottom:1px solid #dce3ed;border-radius:0;padding:13px 12px;font-size:13px;line-height:1.4;min-height:52px;display:flex;align-items:center}
-#sections .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:10px;align-content:start}
-#sections .tile{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(94px,30%);grid-template-rows:auto auto;column-gap:7px;row-gap:2px;align-items:center;text-align:left;padding:8px;border:0;border-left:3px solid var(--c);border-radius:7px;background:#f1f5f9;min-height:65px}
-#sections .tile>span{grid-row:1/3;grid-column:1;font-size:19px!important;text-align:center}
-#sections .tile>strong{grid-column:2;grid-row:1;font-size:12px;line-height:1.35;overflow-wrap:anywhere;align-self:end}
-#sections .tile>small{grid-column:2;grid-row:2;font-size:10px;line-height:1.3;align-self:start}
-#sections .tile-actions,#sections .tile>button{grid-column:3;grid-row:1/3;align-self:center}
-#sections .tile-actions{grid-template-columns:minmax(0,1fr) 32px;gap:3px}
-#sections .tile-actions button{font-size:10px;white-space:normal;line-height:1.2;padding:6px 3px;min-height:42px}
-#sections .tile-actions button svg{width:17px;height:17px}
-#sections .tile.testing{background:#e9edf2;color:#475569;border-left-color:#94a3b8}
-#sections .tile.ready{color:#23354e}
-#sections .tile>button{font-size:11px;padding:10px 5px;min-height:42px}
-#sections>section:last-child{grid-column:span 2}
-#sections>section:last-child .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-footer{padding:18px}
-@media(max-width:1100px){#sections{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){main{padding:10px}#sections{grid-template-columns:minmax(0,1fr);gap:12px}#sections>section:last-child{grid-column:span 1}#sections>section:last-child .grid{grid-template-columns:minmax(0,1fr)}#sections .tile>strong{font-size:13px}#sections .tile>small{font-size:11px}}
 </style>
 </head>
 <body>
 <main>
-<header><img alt="Logo Trợ lý Linh mục" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%22116%22%20height%3D%22116%22%20rx%3D%2223%22%20fill%3D%22%231755A6%22%2F%3E%3Cpath%20d%3D%22M60%2010%20C83%2029%2066%2044%2055%2054%20C47%2062%2048%2068%2051%2073%20C24%2056%2037%2039%2049%2028%20C57%2020%2061%2015%2060%2010Z%20M75%2031%20C95%2053%2072%2066%2063%2078%20C49%2064%2067%2052%2075%2031Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3Cpath%20d%3D%22M22%2068%20Q43%2063%2060%2082%20Q77%2063%2098%2068%20L108%2089%20Q81%2079%2060%2096%20Q39%2079%2012%2089Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cpath%20d%3D%22M12%2095%20Q38%2084%2060%20101%20Q82%2084%20108%2095%20L112%20102%20Q82%2092%2060%20110%20Q38%2092%208%20102Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3C%2Fsvg%3E" style="width:88px;height:auto;border-radius:22%;display:block;margin:0 auto 12px"><h1>TRỢ LÝ LINH MỤC 1.19</h1><p>Bài giảng - Mục vụ - Kinh Thánh - Giáo Lý</p></header>
+<header><img alt="Logo Trợ lý Linh mục" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%22116%22%20height%3D%22116%22%20rx%3D%2223%22%20fill%3D%22%231755A6%22%2F%3E%3Cpath%20d%3D%22M60%2010%20C83%2029%2066%2044%2055%2054%20C47%2062%2048%2068%2051%2073%20C24%2056%2037%2039%2049%2028%20C57%2020%2061%2015%2060%2010Z%20M75%2031%20C95%2053%2072%2066%2063%2078%20C49%2064%2067%2052%2075%2031Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3Cpath%20d%3D%22M22%2068%20Q43%2063%2060%2082%20Q77%2063%2098%2068%20L108%2089%20Q81%2079%2060%2096%20Q39%2079%2012%2089Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cpath%20d%3D%22M12%2095%20Q38%2084%2060%20101%20Q82%2084%20108%2095%20L112%20102%20Q82%2092%2060%20110%20Q38%2092%208%20102Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3C%2Fsvg%3E" style="width:88px;height:auto;border-radius:22%;display:block;margin:0 auto 12px"><h1>TRỢ LÝ LINH MỤC 1.18</h1><p>Bài giảng - Mục vụ - Kinh Thánh - Giáo Lý</p></header>
 <p class="notice">Nhấn <strong>THỰC HIỆN</strong> để mở ChatGPT. Nếu nhân viên có PROJECT riêng, nhấn <strong>⚙ Cấu hình</strong> để đặt đường link. TIỂU SỬ VỊ THÁNH: hiển thị tối giản, kiểm định đầy đủ. Không cần cài tiện ích. Nhấn Enter trong ChatGPT để thực hiện. Mục có màu: đã cấu hình; mục xám: đang kiểm thử, vẫn bấm được.</p>
 <div id="sections"></div>
 <footer><button id="settings">⚙ QUẢN LÝ NHÂN VIÊN AI</button><p>Powered by ChatGPT</p></footer>
