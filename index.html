@@ -127,7 +127,7 @@ const tile=document.createElement('div');tile.className='tile ready';
 const icon=document.createElement('span');icon.style.fontSize='30px';icon.textContent=symbol;
 const title=document.createElement('strong');title.textContent=name;
 const state=document.createElement('small');state.textContent=schedule;
-const edit=document.createElement('button');edit.textContent='CHỈNH SỬA';edit.title='Mở trang quản lý TASK, chọn '+name;edit.onclick=()=>window.open('https://chatgpt.com/tasks','_blank','noopener,noreferrer');
+const edit=document.createElement('button');edit.textContent='CHỈNH SỬA';edit.title='Mở trực tiếp TASK '+name;edit.onclick=()=>window.open(name==='AI SOẠN THÔNG BÁO 2.0'?'https://chatgpt.com/scheduled?automationId=Automation_4415c78c07448191b61f4d6369dcfb9c&automationSource=cloud':'https://chatgpt.com/scheduled?automationId=Automation_85fc5f5b15708191a13160c5f603c88d&automationSource=cloud','_blank','noopener,noreferrer');
 tile.append(icon,title,state,edit);grid.append(tile);
 }
 section.append(grid);$('sections').append(section);
