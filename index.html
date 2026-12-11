@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173b60">
-<title>TRỢ LÝ LINH MỤC 1.18</title>
+<title>TRỢ LÝ LINH MỤC 1.19</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%22116%22%20height%3D%22116%22%20rx%3D%2223%22%20fill%3D%22%231755A6%22%2F%3E%3Cpath%20d%3D%22M60%2010%20C83%2029%2066%2044%2055%2054%20C47%2062%2048%2068%2051%2073%20C24%2056%2037%2039%2049%2028%20C57%2020%2061%2015%2060%2010Z%20M75%2031%20C95%2053%2072%2066%2063%2078%20C49%2064%2067%2052%2075%2031Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3Cpath%20d%3D%22M22%2068%20Q43%2063%2060%2082%20Q77%2063%2098%2068%20L108%2089%20Q81%2079%2060%2096%20Q39%2079%2012%2089Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cpath%20d%3D%22M12%2095%20Q38%2084%2060%20101%20Q82%2084%20108%2095%20L112%20102%20Q82%2092%2060%20110%20Q38%2092%208%20102Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3C%2Fsvg%3E">
 <style>
 *{box-sizing:border-box}
@@ -35,11 +35,39 @@ a{color:#173b60}
 .tile-actions{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:4px;width:100%}
 .tile-actions button{min-width:0;padding:10px 2px;min-height:42px;display:flex;align-items:center;justify-content:center;background:var(--c);font-size:clamp(10px,2.8vw,14px);white-space:nowrap}
 .tile-actions button svg{display:block;flex-shrink:0}
+
+/* v1.19 Kawaii Stickers */
+body{background:#fffaf1;color:#304056}
+header{background:white;color:#173b60;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:14px;padding:16px}
+header img{width:54px!important;margin:0!important;grid-row:span 2}
+header h1{font-size:clamp(18px,3vw,28px);margin:0;text-align:left}
+header p{margin:4px 0;font-size:13px;text-align:left;color:#64748b}
+.notice{background:#fff4df;font-size:13px}
+#sections section{--soft:#def5e9;--accent:#27866c}
+#sections section:nth-child(2){--soft:#e0efff;--accent:#397acb}
+#sections section:nth-child(3){--soft:#fff0d3;--accent:#b47d25}
+#sections section:nth-child(4){--soft:#f1e4ff;--accent:#9563c3}
+#sections section:nth-child(5){--soft:#ffe8e1;--accent:#cc7064}
+#sections h2{background:var(--soft);color:var(--accent);margin:18px 0 10px}
+#sections .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#sections section:last-child .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#sections .tile{background:white;border:1px solid #eddfca;border-radius:17px;padding:12px 8px;gap:8px;color:#304056;box-shadow:0 3px 8px #66522a10;min-width:0}
+#sections .tile.ready{border:2px solid var(--accent)}
+#sections .tile.testing span{filter:none}
+#sections .tile strong{font-size:14px;min-height:38px;display:grid;place-items:center}
+#sections .tile small{font-size:12px;color:#718096}
+#sections .tile.ready small{color:#15803d}
+#sections .tile.ready button{background:var(--accent)}
+#sections .tile-actions button:last-child{background:white;color:#536780;border:1px solid #eddfca}
+#sections .tile-actions button:first-child{font-size:12px}
+#sections .pencil-art{width:96px;height:96px;max-width:100%;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:auto}
+.pencil-art svg{width:96%;height:96%}
+@media(max-width:650px){main{padding:10px}#sections .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#sections .tile strong{font-size:12px}header img{width:42px!important}}
 </style>
 </head>
 <body>
 <main>
-<header><img alt="Logo Trợ lý Linh mục" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%22116%22%20height%3D%22116%22%20rx%3D%2223%22%20fill%3D%22%231755A6%22%2F%3E%3Cpath%20d%3D%22M60%2010%20C83%2029%2066%2044%2055%2054%20C47%2062%2048%2068%2051%2073%20C24%2056%2037%2039%2049%2028%20C57%2020%2061%2015%2060%2010Z%20M75%2031%20C95%2053%2072%2066%2063%2078%20C49%2064%2067%2052%2075%2031Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3Cpath%20d%3D%22M22%2068%20Q43%2063%2060%2082%20Q77%2063%2098%2068%20L108%2089%20Q81%2079%2060%2096%20Q39%2079%2012%2089Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cpath%20d%3D%22M12%2095%20Q38%2084%2060%20101%20Q82%2084%20108%2095%20L112%20102%20Q82%2092%2060%20110%20Q38%2092%208%20102Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3C%2Fsvg%3E" style="width:88px;height:auto;border-radius:22%;display:block;margin:0 auto 12px"><h1>TRỢ LÝ LINH MỤC 1.18</h1><p>Bài giảng - Mục vụ - Kinh Thánh - Giáo Lý</p></header>
+<header><img alt="Logo Trợ lý Linh mục" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%22116%22%20height%3D%22116%22%20rx%3D%2223%22%20fill%3D%22%231755A6%22%2F%3E%3Cpath%20d%3D%22M60%2010%20C83%2029%2066%2044%2055%2054%20C47%2062%2048%2068%2051%2073%20C24%2056%2037%2039%2049%2028%20C57%2020%2061%2015%2060%2010Z%20M75%2031%20C95%2053%2072%2066%2063%2078%20C49%2064%2067%2052%2075%2031Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3Cpath%20d%3D%22M22%2068%20Q43%2063%2060%2082%20Q77%2063%2098%2068%20L108%2089%20Q81%2079%2060%2096%20Q39%2079%2012%2089Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cpath%20d%3D%22M12%2095%20Q38%2084%2060%20101%20Q82%2084%20108%2095%20L112%20102%20Q82%2092%2060%20110%20Q38%2092%208%20102Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3C%2Fsvg%3E" style="width:88px;height:auto;border-radius:22%;display:block;margin:0 auto 12px"><h1>TRỢ LÝ LINH MỤC 1.19</h1><p>Bài giảng - Mục vụ - Kinh Thánh - Giáo Lý</p></header>
 <p class="notice">Nhấn <strong>THỰC HIỆN</strong> để mở ChatGPT. Nếu nhân viên có PROJECT riêng, nhấn <strong>⚙ Cấu hình</strong> để đặt đường link. TIỂU SỬ VỊ THÁNH: hiển thị tối giản, kiểm định đầy đủ. Không cần cài tiện ích. Nhấn Enter trong ChatGPT để thực hiện. Mục có màu: đã cấu hình; mục xám: đang kiểm thử, vẫn bấm được.</p>
 <div id="sections"></div>
 <footer><button id="settings">⚙ QUẢN LÝ NHÂN VIÊN AI</button><p>Powered by ChatGPT</p></footer>
@@ -134,6 +162,34 @@ section.append(grid);$('sections').append(section);
 }
 $('settings').onclick=()=>openConfig(all[0]);$('save').onclick=()=>save(false);$('close').onclick=()=>$('dlg').close();
 $('go').onclick=()=>save(true);
+
+/* v1.19 presentation only: local colored-pencil SVGs */
+{
+const shapes=[
+'<circle cx="50" cy="40" r="29" fill="#eac479"/><path d="M30 60 20 90 42 81 50 68 60 81 80 90 70 60" fill="#e89fa9"/><path d="m50 19 6 14 16 2-12 11 3 16-13-8-13 8 3-16-12-11 16-2Z" fill="#fff5dc"/>',
+'<path d="M20 40 77 30 87 48 30 57 39 89H68L78 53" fill="#eac479"/><path d="M53 60v21m-8-13h16M70 32V15h-12" fill="none" stroke-width="4"/><path d="m25 34 20-9 22 9-22 10Z" fill="#fff5dc"/>',
+'<rect x="20" y="14" width="60" height="72" rx="8" fill="#fff5dc"/><rect x="12" y="9" width="76" height="12" rx="6" fill="#eac479"/><rect x="12" y="76" width="76" height="12" rx="6" fill="#eac479"/><path d="M30 34h40m-40 10h40m-40 10h30m-30 10h40" fill="none"/><path d="M65 66v26l-7-5-7 5V66" fill="#e89fa9"/>',
+'<ellipse cx="50" cy="43" rx="31" ry="30" fill="none" stroke="#ac98c9" stroke-width="7" stroke-dasharray="1 8" stroke-linecap="round"/><path d="M50 32C30 13 17 39 50 61C83 39 70 13 50 32" fill="#e89fa9"/><path d="M50 74v22m-9-12h18" stroke-width="5"/>',
+'<ellipse cx="50" cy="86" rx="34" ry="8" fill="#eac479"/><rect x="32" y="42" width="36" height="43" rx="6" fill="#fff5dc"/><path d="M50 38Q25 25 50 4Q75 25 50 38" fill="#e89fa9"/><path d="M50 34Q40 25 50 16Q60 25 50 34" fill="#eac479"/>',
+'<path d="M26 10v80" stroke-width="5"/><path d="M30 17Q57 7 87 19L74 35 87 51Q57 40 30 50Z" fill="#e89fa9"/><path d="M52 23v20m-8-13h16" stroke="#fff5dc" stroke-width="4"/><ellipse cx="26" cy="90" rx="17" ry="5" fill="#eac479"/>',
+'<rect x="10" y="20" width="46" height="46" rx="8" fill="#83b1d2" transform="rotate(-12 33 43)"/><rect x="46" y="43" width="44" height="44" rx="8" fill="#e89fa9"/><path d="M22 33h.1m11 10h.1m11 10h.1m13 1h.1m22 0h.1m-22 22h.1m22 0h.1" stroke="#fff5dc" stroke-width="7" stroke-linecap="round"/><circle cx="77" cy="18" r="11" fill="#eac479"/>',
+'<path d="M50 65v26m-25 0h50" stroke-width="5"/><rect x="8" y="14" width="84" height="57" rx="5" fill="#eac479"/><rect x="14" y="20" width="72" height="45" fill="#94bda2"/><path d="M25 32h28m-28 10h45m-45 10h32" stroke="#fff5dc" stroke-width="3"/>',
+'<path d="M9 29Q29 20 50 34Q70 20 91 29V79Q70 71 50 86Q29 71 9 79Z" fill="#83b1d2"/><path d="M14 23Q33 16 50 30Q67 16 86 23V73Q67 66 50 80Q33 66 14 73Z" fill="#fff5dc"/><path d="M50 30v50M23 35l18 6m-18 5 18 6m-18 5 18 6m18-22 19-6m-19 17 19-6m-19 17 19-6" fill="none"/>',
+'<rect x="11" y="15" width="56" height="68" rx="5" fill="#ac98c9"/><text x="39" y="57" font-size="38" fill="#fff5dc" stroke="none" text-anchor="middle">A</text><rect x="53" y="48" width="38" height="37" rx="6" fill="#eac479"/><text x="72" y="75" font-size="29" stroke="none" text-anchor="middle">α</text>',
+'<path d="M8 35Q27 26 45 39Q63 26 81 35V78Q63 70 45 82Q27 70 8 78Z" fill="#fff5dc"/><path d="M45 39v43M18 45l19 5m-19 6 19 5" fill="none"/><path d="m76 59 16 20" stroke-width="9"/><circle cx="63" cy="42" r="23" fill="#83b1d2"/><circle cx="63" cy="42" r="17" fill="#fff5dc"/>',
+'<path d="M12 18h54q10 0 10 10v25q0 10-10 10H42L22 77V63H12Q3 63 3 53V28q0-10 9-10Z" fill="#83b1d2"/><circle cx="77" cy="72" r="19" fill="#eac479"/><text x="39" y="54" font-size="40" fill="#fff5dc" stroke="none" text-anchor="middle">?</text><path d="m67 72 6 6 13-14" stroke="#fff5dc" stroke-width="3" fill="none"/>',
+'<rect x="20" y="23" width="63" height="64" rx="5" fill="#eac479"/><rect x="13" y="13" width="65" height="68" rx="5" fill="#ac98c9"/><path d="M24 15v64M47 26v27m-10-18h20M32 65h30" stroke="#fff5dc" stroke-width="4" fill="none"/>',
+'<path d="M50 15v69M23 87h54M14 31h72" stroke="#eac479" stroke-width="6"/><path d="M24 31 9 62h30Zm52 0L61 62h30Z" fill="#fff5dc"/><path d="M7 61h34Q24 87 7 61ZM59 61h34Q76 87 59 61Z" fill="#eac479"/>',
+'<path d="M14 22h43l20 20v47H14Z" fill="#ac98c9"/><path d="M23 12h44l20 20v47H23Z" fill="#fff5dc"/><path d="M67 12v20h20M33 43h42m-42 11h42m-42 11h28" fill="none"/><circle cx="72" cy="74" r="14" fill="#e89fa9"/>',
+'<path d="M12 18h54q10 0 10 10v25q0 10-10 10H42L22 77V63H12Q3 63 3 53V28q0-10 9-10Z" fill="#ac98c9"/><text x="39" y="54" font-size="40" fill="#fff5dc" stroke="none" text-anchor="middle">?</text><rect x="55" y="55" width="37" height="37" rx="4" fill="#83b1d2"/><path d="M73 61v24m-8-16h16" stroke="#fff5dc" stroke-width="3"/>',
+'<path d="M25 43Q25 18 50 18Q75 18 75 43V58L88 72H12L25 58Z" fill="#eac479"/><circle cx="50" cy="79" r="8" fill="#eac479"/><circle cx="79" cy="78" r="14" fill="#94bda2"/><path d="m71 78 6 6 10-13" stroke="#fff5dc" stroke-width="3" fill="none"/>',
+'<rect x="12" y="23" width="76" height="65" rx="7" fill="#fff5dc"/><path d="M12 24h76v21H12Z" fill="#e89fa9"/><path d="M30 15v18m40-18v18" stroke-width="5"/><text x="49" y="75" font-size="33" fill="#83b1d2" stroke="none" text-anchor="middle">28</text><circle cx="81" cy="80" r="14" fill="#94bda2"/><path d="M81 70v10l7 4" stroke="#fff5dc" stroke-width="3" fill="none"/>'
+];
+document.querySelectorAll('#sections .tile').forEach((tile,i)=>{
+const icon=tile.firstElementChild;icon.classList.add('pencil-art');icon.removeAttribute('style');icon.setAttribute('aria-hidden','true');
+icon.innerHTML='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><filter id="pencil'+i+'"><feTurbulence type="fractalNoise" baseFrequency=".28" numOctaves="3" seed="'+(i+2)+'" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter><pattern id="grain'+i+'" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0M-2 2 2-2M3 7 7 3" stroke="#9b7865" stroke-width=".45" opacity=".24"/></pattern></defs><circle cx="50" cy="50" r="44" fill="#fff5dc" opacity=".6"/><g stroke="#9b7865" stroke-width="1.1" stroke-linejoin="round" filter="url(#pencil'+i+')">'+shapes[i]+'</g><circle cx="50" cy="50" r="46" fill="url(#grain'+i+')" opacity=".6"/></svg>';
+});
+}
 </script>
 </body>
 </html>
