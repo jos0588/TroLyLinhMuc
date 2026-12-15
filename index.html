@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#173b60">
-<title>TRỢ LÝ LINH MỤC 1.19</title>
+<title>TRỢ LÝ LINH MỤC 1.20</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%22116%22%20height%3D%22116%22%20rx%3D%2223%22%20fill%3D%22%231755A6%22%2F%3E%3Cpath%20d%3D%22M60%2010%20C83%2029%2066%2044%2055%2054%20C47%2062%2048%2068%2051%2073%20C24%2056%2037%2039%2049%2028%20C57%2020%2061%2015%2060%2010Z%20M75%2031%20C95%2053%2072%2066%2063%2078%20C49%2064%2067%2052%2075%2031Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3Cpath%20d%3D%22M22%2068%20Q43%2063%2060%2082%20Q77%2063%2098%2068%20L108%2089%20Q81%2079%2060%2096%20Q39%2079%2012%2089Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cpath%20d%3D%22M12%2095%20Q38%2084%2060%20101%20Q82%2084%20108%2095%20L112%20102%20Q82%2092%2060%20110%20Q38%2092%208%20102Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3C%2Fsvg%3E">
 <style>
 *{box-sizing:border-box}
@@ -63,12 +63,27 @@ header p{margin:4px 0;font-size:13px;text-align:left;color:#64748b}
 #sections .pencil-art{width:96px;height:96px;max-width:100%;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:auto}
 .pencil-art svg{width:96%;height:96%}
 @media(max-width:650px){main{padding:10px}#sections .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#sections .tile strong{font-size:12px}header img{width:42px!important}}
+
+/* SMART ON DEMAND FINAL */
+#homily5g{background:#1b1b1b;border:1px solid #303030;border-radius:22px;padding:20px;display:grid;gap:14px;margin:16px 0;color:#eee}
+#homily5g .date-row{display:flex;align-items:center;gap:10px}
+#homily5g .date-field{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:1px solid #393939;border-radius:12px;padding:16px;color:#eee;min-height:58px}
+#homily5g .date-field input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;color-scheme:dark}
+#homily5g .date-field input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+#homily5g .date-field:focus-within{outline:2px solid #aaa}
+#homily5g svg{width:20px;height:20px;flex-shrink:0}
+#homily5g .date-label{flex:1;font-size:clamp(13px,2.5vw,20px)}
+#homily5g button{border-radius:999px;font-weight:400;white-space:nowrap}
+#homily5g #homilyToggle{background:transparent;border:1px solid #393939;color:#eee;padding:12px 18px}
+#homily5g #homilyGo{background:#eee;color:#171717;display:flex;align-items:center;justify-content:center;gap:8px}
+@media(max-width:480px){#homily5g{padding:12px;gap:10px}#homily5g .date-field{padding:10px;gap:6px}#homily5g #homilyToggle{padding:10px}}
 </style>
 </head>
 <body>
 <main>
-<header><img alt="Logo Trợ lý Linh mục" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%22116%22%20height%3D%22116%22%20rx%3D%2223%22%20fill%3D%22%231755A6%22%2F%3E%3Cpath%20d%3D%22M60%2010%20C83%2029%2066%2044%2055%2054%20C47%2062%2048%2068%2051%2073%20C24%2056%2037%2039%2049%2028%20C57%2020%2061%2015%2060%2010Z%20M75%2031%20C95%2053%2072%2066%2063%2078%20C49%2064%2067%2052%2075%2031Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3Cpath%20d%3D%22M22%2068%20Q43%2063%2060%2082%20Q77%2063%2098%2068%20L108%2089%20Q81%2079%2060%2096%20Q39%2079%2012%2089Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cpath%20d%3D%22M12%2095%20Q38%2084%2060%20101%20Q82%2084%20108%2095%20L112%20102%20Q82%2092%2060%20110%20Q38%2092%208%20102Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3C%2Fsvg%3E" style="width:88px;height:auto;border-radius:22%;display:block;margin:0 auto 12px"><h1>TRỢ LÝ LINH MỤC 1.19</h1><p>Bài giảng - Mục vụ - Kinh Thánh - Giáo Lý</p></header>
+<header><img alt="Logo Trợ lý Linh mục" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%22116%22%20height%3D%22116%22%20rx%3D%2223%22%20fill%3D%22%231755A6%22%2F%3E%3Cpath%20d%3D%22M60%2010%20C83%2029%2066%2044%2055%2054%20C47%2062%2048%2068%2051%2073%20C24%2056%2037%2039%2049%2028%20C57%2020%2061%2015%2060%2010Z%20M75%2031%20C95%2053%2072%2066%2063%2078%20C49%2064%2067%2052%2075%2031Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3Cpath%20d%3D%22M22%2068%20Q43%2063%2060%2082%20Q77%2063%2098%2068%20L108%2089%20Q81%2079%2060%2096%20Q39%2079%2012%2089Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cpath%20d%3D%22M12%2095%20Q38%2084%2060%20101%20Q82%2084%20108%2095%20L112%20102%20Q82%2092%2060%20110%20Q38%2092%208%20102Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3C%2Fsvg%3E" style="width:88px;height:auto;border-radius:22%;display:block;margin:0 auto 12px"><h1>TRỢ LÝ LINH MỤC 1.20</h1><p>Bài giảng - Mục vụ - Kinh Thánh - Giáo Lý</p></header>
 <p class="notice">Nhấn <strong>THỰC HIỆN</strong> để mở ChatGPT. Nếu nhân viên có PROJECT riêng, nhấn <strong>⚙ Cấu hình</strong> để đặt đường link. TIỂU SỬ VỊ THÁNH: hiển thị tối giản, kiểm định đầy đủ. Không cần cài tiện ích. Nhấn Enter trong ChatGPT để thực hiện. Mục có màu: đã cấu hình; mục xám: đang kiểm thử, vẫn bấm được.</p>
+<div id="homily5g"><div class="date-row"><div class="date-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></svg><span class="date-label" id="homilyLabel"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><input type="date" id="homilyDate" aria-label="Chọn ngày lễ"></div><button id="homilyToggle" type="button">Ngày mai</button></div><button id="homilyGo" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C8 3 4 4 2 5v15c4-2 7-1 10 1 3-2 6-3 10-1V5c-2-1-6-2-10 1v15"/></svg> SOẠN BÀI GIẢNG 5G</button></div>
 <div id="sections"></div>
 <footer><button id="settings">⚙ QUẢN LÝ NHÂN VIÊN AI</button><p>Powered by ChatGPT</p></footer>
 </main>
@@ -189,6 +204,19 @@ document.querySelectorAll('#sections .tile').forEach((tile,i)=>{
 const icon=tile.firstElementChild;icon.classList.add('pencil-art');icon.removeAttribute('style');icon.setAttribute('aria-hidden','true');
 icon.innerHTML='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><filter id="pencil'+i+'"><feTurbulence type="fractalNoise" baseFrequency=".28" numOctaves="3" seed="'+(i+2)+'" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter><pattern id="grain'+i+'" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0M-2 2 2-2M3 7 7 3" stroke="#9b7865" stroke-width=".45" opacity=".24"/></pattern></defs><circle cx="50" cy="50" r="44" fill="#fff5dc" opacity=".6"/><g stroke="#9b7865" stroke-width="1.1" stroke-linejoin="round" filter="url(#pencil'+i+')">'+shapes[i]+'</g><circle cx="50" cy="50" r="46" fill="url(#grain'+i+')" opacity=".6"/></svg>';
 });
+}
+
+{
+const input=$('homilyDate'),label=$('homilyLabel'),toggle=$('homilyToggle');
+const vnToday=()=>new Date(Date.now()+25200000).toISOString().slice(0,10);
+const nextDay=d=>new Date(Date.parse(d+'T00:00:00Z')+86400000).toISOString().slice(0,10);
+const display=d=>d.split('-').reverse().join('/');
+const weekdays=['CHÚA NHẬT','THỨ HAI','THỨ BA','THỨ TƯ','THỨ NĂM','THỨ SÁU','THỨ BẢY'];
+function renderDate(){const t=vnToday(),n=nextDay(t),d=input.value||t;input.value=d;label.textContent=(d===t?'Hôm nay, ':d===n?'Ngày mai, ':'')+weekdays[new Date(d+'T12:00:00Z').getUTCDay()]+' '+display(d);toggle.textContent=d===t?'Ngày mai':'Hôm nay';}
+input.value=vnToday();renderDate();input.addEventListener('change',renderDate);input.addEventListener('click',()=>{try{input.showPicker()}catch{}});
+toggle.onclick=()=>{const t=vnToday();input.value=input.value===t?nextDay(t):t;renderDate()};
+$('homilyGo').onclick=()=>{renderDate();const prompt="Thực hiện SMART ON DEMAND FINAL 1.0 và SMART FULL RETRIEVAL FR01–FR06. Soạn bài giảng Thánh lễ 5g cho ngày [DATE] theo giờ Việt Nam; ngày này ưu tiên hơn ngày mặc định trong TASK. Truy xuất cấu hình TASK mới nhất bằng mcp__Automations__peek với jawbone_id Automation_9d6a56aca21c819192654140130c2167, không dùng get. Dùng JavaScript lấy automations[0].prompt, đọc từng phần khoảng 8000 ký tự qua các lần gọi riêng, kiểm tra thứ tự, tổng độ dài và mã kiểm tra nhất quán. Áp dụng đầy đủ P01–P10, GOLDEN, DH01–DH08 và định dạng hiện hành. Truy xuất nguyên văn Lời Chúa từ file CGKPV trong Library, đối chiếu nguồn phụng vụ và lịch TGP Sài Gòn, kiểm tra GOLDEN nguyên văn. Tự kiểm đếm, kiểm định và sửa lỗi. In đậm và viết hoa đề mục chính, không thêm tiêu đề thừa. Xuất đầy đủ ngày lễ, màu, Tin Mừng, Bài đọc 1, Bài đọc 2 nếu có, lời dẫn và 2 bài giảng trực tiếp trong hội thoại. Không gửi Gmail, không PROJECT, không chạy hoặc sửa TASK. Không dừng giữa các bước. Cuối kết quả tạo nút tương tác SOẠN THÊM 2 BÀI GIẢNG trong cùng hội thoại, giữ nguyên ngày lễ, bài đọc và lời dẫn, không lặp chủ đề hoặc hình ảnh minh họa, tiếp tục hiển thị nút sau mỗi lần soạn. Báo rõ giới hạn chưa khắc phục, không giả vờ đã kiểm chứng.".replace('[DATE]',display(input.value));window.open(taskUrl({url:'',prompt}),'_blank','noopener,noreferrer')};
+window.addEventListener('pageshow',renderDate);
 }
 </script>
 </body>
