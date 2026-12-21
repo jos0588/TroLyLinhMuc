@@ -65,7 +65,7 @@ h1 b{display:block;font-size:.44em;margin:3px auto 0;width:fit-content;letter-sp
 #sections section:not([hidden]){background:linear-gradient(130deg,#ffffff36,transparent 60%),var(--soft);border-radius:24px;padding:14px 14px 18px;display:grid;gap:12px;align-items:stretch}
 #sections h2{display:flex;align-items:center;justify-content:center;color:var(--deep);background:none;margin:0;font-size:clamp(17px,3vw,24px);font-weight:950;line-height:1.17;padding:0}
 #sections .grid{display:grid;grid-template-columns:1fr;gap:14px 12px;min-width:0}
-.tile{position:relative;isolation:isolate;display:grid;grid-template-columns:34% minmax(0,1fr);grid-template-rows:auto auto;align-items:center;align-content:center;column-gap:5px;min-width:0;min-height:119px;padding:9px 36px 9px 5px;background:linear-gradient(115deg,white 26%,#ffffffb5),var(--soft);border:1px solid var(--rim);border-radius:18px;box-shadow:0 4px var(--rim),0 7px 9px #18377517;container-type:inline-size}
+.tile{position:relative;isolation:isolate;display:grid;grid-template-columns:39% minmax(0,1fr);grid-template-rows:auto auto;align-items:center;align-content:center;column-gap:5px;min-width:0;min-height:119px;padding:9px 36px 9px 5px;background:linear-gradient(115deg,white 26%,#ffffff91),var(--soft);border:1px solid var(--rim);border-radius:18px;box-shadow:0 4px var(--rim),0 7px 9px #18377517;container-type:inline-size}
 .tile .art,h2 .art{background-image:url("pa07/cards.webp");background-repeat:no-repeat;pointer-events:none}
 .tile .art{grid-area:1/1/3/2;width:min(100%,var(--art-width));justify-self:center;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent,black 6% 94%,transparent),linear-gradient(transparent,black 7% 93%,transparent);mask-composite:intersect}
 .has-version .art{margin-top:17px}
@@ -91,24 +91,29 @@ footer{font-size:13px}
  .date-field{max-width:230px;margin:auto}
 }
 @media(min-width:960px){
- #sections section:not([hidden]){grid-template-columns:16% 1fr}
+ #sections section:not([hidden]){grid-template-columns:16% minmax(0,1fr)}
  #sections h2{align-items:flex-start;justify-content:space-between;flex-direction:column;font-size:min(1.87vw,28px);letter-spacing:-.035em;padding:0 0 0 3px}
- h2 .art{display:block;width:90%;max-width:175px;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse,black 57%,transparent 76%)}
+ h2 .art{display:block;width:85%;max-width:159px;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse,black 57%,transparent 76%)}
  #sections section[data-section="2"] .grid,#sections section[data-section="5"] .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .favorite-section h2{align-self:center}
 }
 @media(min-width:1180px){
  #sections .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
- .tile{min-height:141px}
+ .tile{min-height:129px}
 }
 @media(max-width:624px){
  header{background-size:100% 236%;min-height:80px}
- h1{font-size:4.15vw;max-width:37%}
+ h1{font-size:4.15vw;width:8em;text-wrap:balance;line-height:1.1}
  h1 b{font-size:11px}
  main{padding-inline:6px}header{margin-inline:-6px}
  #sections section:not([hidden]){padding:11px 9px 15px;border-radius:19px}
- .tile{min-height:105px;grid-template-columns:32% minmax(0,1fr);padding-right:40px}
+ .tile{min-height:105px;grid-template-columns:36% minmax(0,1fr);padding-right:40px}
  .tile .art{width:min(100%,var(--art-width))}
+ .date-label{font-size:11px}
+}
+@media(min-width:1180px) and (max-width:1299px){
+ .homily-tile{grid-template-columns:30% minmax(0,1fr)}
+ .date-field{padding:4px 2px}
  .date-label{font-size:11px}
 }
 @media(max-width:359px){.date-field{padding:4px 2px}.date-field svg:first-child{display:none}}
@@ -370,17 +375,17 @@ window.addEventListener('pageshow',renderDate);
  // Keep the source palette on the tile itself so cloneNode retains it in Favorites.
  // Source rectangles in the 1254px PA07 illustration sheet (x,y,width,height).
  const artwork=[
-  [208,176,138,128],[464,183,118,122],[709,175,140,134],[959,201,140,111],
+  [208,176,138,128],[464,183,118,122],[709,175,138,129],[959,201,140,111],
   [230,360,167,117],[566,357,166,119],[895,359,147,118],[232,500,172,118],
-  [566,503,150,114],[895,503,144,115],[236,678,126,141],[487,675,128,140],
-  [739,675,130,139],[988,675,132,140],[231,872,130,148],[486,878,135,140],
-  [739,878,127,141],[990,877,128,141],[215,1079,162,142],[552,1081,151,141],[891,1083,162,145]
+  [566,503,150,114],[895,503,144,115],[236,678,126,132],[487,675,128,135],
+  [739,675,121,136],[988,675,132,136],[233,872,126,137],[488,878,105,132],
+  [739,878,127,132],[990,877,128,134],[216,1084,155,136],[552,1084,151,135],[891,1083,162,139]
  ];
  const motifs=[[6,221,149,103],[13,440,190,183],[14,728,186,95],[11,919,193,107],[11,1117,185,112]];
  function paint(el,[x,y,w,h]){
   el.className='art';
   el.setAttribute('aria-hidden','true');
-  el.style.setProperty("--art-width",Math.round(104*w/h)+"px");
+  el.style.setProperty("--art-width",Math.round(110*w/h)+"px");
   el.style.aspectRatio=w+'/'+h;
   el.style.backgroundSize=125400/w+'% '+125400/h+'%';
   el.style.backgroundPosition=100*x/(1254-w)+'% '+100*y/(1254-h)+'%';
@@ -415,6 +420,8 @@ window.addEventListener('pageshow',renderDate);
   const art=tile.firstElementChild;
   art.replaceChildren();
   paint(art,artwork[n]);
+  // Exclude the sample version label from the first illustration.
+  if(n===0)art.style.clipPath='polygon(0 0,68% 0,68% 26%,100% 26%,100% 100%,0 100%)';
   const action=tile.querySelector('button');
   action.classList.add('launch');
   action.textContent=label;
