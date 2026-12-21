@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fff8e9">
-<title>TRỢ LÝ LINH MỤC 1.32</title>
+<meta name="theme-color" content="#f7fcff">
+<title>TRỢ LÝ LINH MỤC 1.33</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%22116%22%20height%3D%22116%22%20rx%3D%2223%22%20fill%3D%22%231755A6%22%2F%3E%3Cpath%20d%3D%22M60%2010%20C83%2029%2066%2044%2055%2054%20C47%2062%2048%2068%2051%2073%20C24%2056%2037%2039%2049%2028%20C57%2020%2061%2015%2060%2010Z%20M75%2031%20C95%2053%2072%2066%2063%2078%20C49%2064%2067%2052%2075%2031Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3Cpath%20d%3D%22M22%2068%20Q43%2063%2060%2082%20Q77%2063%2098%2068%20L108%2089%20Q81%2079%2060%2096%20Q39%2079%2012%2089Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cpath%20d%3D%22M12%2095%20Q38%2084%2060%20101%20Q82%2084%20108%2095%20L112%20102%20Q82%2092%2060%20110%20Q38%2092%208%20102Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3C%2Fsvg%3E">
 <style>
 *{box-sizing:border-box}
@@ -45,73 +45,80 @@ a{color:#173b60}
 .roster-release summary{display:list-item}
 .roster-release p{margin:0;padding:0 12px 14px;line-height:1.55;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
 #versionHistoryList .template-link{color:#166247;background:#f3faf6;border-color:#cee6d8;overflow-wrap:anywhere}
-/* PA03 v1.00 • individual interactive controls on a ruled notebook */
-:root{--ink:#101e47;--serif:Georgia,"Times New Roman",serif;--gutter:clamp(19px,4vw,39px)}
-body{background:#e3d6be;color:var(--ink)}
-main{max-width:1220px;position:relative;padding:0 0 0 var(--gutter);background:repeating-linear-gradient(#fffbef 0 26px,#e4dfd0 26px 27px);box-shadow:0 3px 25px #59472833;min-height:100vh}
-main:before{content:"";position:absolute;inset:0 auto 0 0;width:var(--gutter);background:radial-gradient(ellipse 69% 14% at 19% 52%,transparent 65%,#765534 68%,#dca74f 74%,#654324 81%,#2f2015 88%,transparent 96%),radial-gradient(circle at 72% 50%,#372512 0 12%,#c59c5e 14%,transparent 19%),linear-gradient(90deg,transparent 13%,#89633655 18%,transparent 72%);background-size:100% clamp(29px,5vw,48px)}
-header{position:relative}
-header img{display:block;width:100%;height:auto;mask-image:linear-gradient(#000 92%,transparent)}
-h1{position:absolute;left:0;top:0;z-index:1;margin:0;font:bold clamp(13px,3.7vw,18px) var(--serif)}
-h1 span{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
-h1 b{display:block;background:#fff9e8;border-radius:0 0 14px 0;padding:3px 8px;min-width:16vw;text-align:center}
+/* PA07 • Vườn nhỏ */
+:root{--ink:#10214b;--face:"Nunito","Arial Rounded MT Bold",system-ui,sans-serif}
+body{background:#f6fbfe;color:var(--ink);font-family:var(--face)}
+main{max-width:1480px;padding:0 10px 16px;background:white}
+header{display:grid;place-items:center;aspect-ratio:7.15;background:url("pa07/garden.webp") center/cover;margin:0 -10px}
+h1{margin:2% 0 0;color:#09245d;font-size:min(3.45vw,51px);font-weight:1000;line-height:1.05;letter-spacing:-.035em;text-align:center;text-shadow:0 2px white}
+h1 b{display:block;font-size:.44em;margin:3px auto 0;width:fit-content;letter-spacing:0}
 .notice{font-size:13px;line-height:1.6;text-align:center;margin:0 8px}
 .notice summary{cursor:pointer;display:list-item;width:fit-content;margin:auto;padding:4px 12px;color:#51402b}
 .notice p{background:#fff1cd;padding:12px;text-align:left;border-radius:10px}
-#sections{padding:0 clamp(8px,2vw,24px) 0 clamp(5px,1vw,14px)}
-#sections h2{font:bold clamp(16px,4.5vw,28px)/1.2 var(--serif);background:linear-gradient(175deg,#ffffff44,transparent),var(--tape,#ffdf68);color:var(--ink);padding:6px 15px;text-align:center;width:fit-content;max-width:84%;margin:17px auto 14px;position:relative;border-radius:7% 4% 9% 6%;box-shadow:0 2px 3px #65472630;transform:rotate(-.5deg)}
-#sections h2:before,#sections h2:after{content:'';position:absolute;top:25%;right:104%;width:clamp(18px,5vw,70px);height:50%;background:repeating-linear-gradient(90deg,#fff7 0 6px,transparent 6px 12px),repeating-linear-gradient(#fff7 0 6px,#79ade3 6px 12px);transform:rotate(-12deg)}
-#sections h2:after{left:104%;right:auto;transform:rotate(12deg);filter:hue-rotate(133deg)}
-[data-section="2"]{--tape:#cef28b}
-[data-section="3"]{--tape:#aedffb}
-[data-section="4"]{--tape:#d8c4fa}
-[data-section="5"]{--tape:#ffc6af}
-#sections .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:11px 20px}
-.tile{position:relative;isolation:isolate;background:linear-gradient(170deg,#ffffff54,transparent 55%,#ffffff42),var(--tint);border:1px solid #9269383b;box-shadow:0 3px 4px #754f262b,inset 0 0 10px #fff9;border-radius:15px 12px 17px 11px;display:grid;grid-template-columns:31% minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:6px;padding:8px 40px 8px 6px;min-height:96px;container-type:inline-size}
-.tile:before{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:url("pa03/paper.svg");opacity:.18;mix-blend-mode:multiply;z-index:-1}
-.tile .strip,.tile .sketch{grid-area:1/1/3/2;justify-self:center;mix-blend-mode:multiply;pointer-events:none}
-.strip{background:url("pa03/strips.webp") no-repeat;background-size:100% 600%;width:110%;aspect-ratio:324/146;clip-path:polygon(0 25%,20% 25%,20% 0,100% 0,100% 100%,0 100%);border-radius:10%;mask-image:linear-gradient(90deg,transparent,#000 7% 92%,transparent)}
-.sketch{width:min(95%,90px);aspect-ratio:1;background:url("pa03/art.webp") no-repeat;background-size:400% 400%}
-.has-version .strip{margin-top:18px}
+#sections{display:grid;gap:12px}
+[data-section="1"]{--soft:#c7eaff;--rim:#38a5ec;--deep:#09397d}
+[data-section="2"]{--soft:#cef6d6;--rim:#37bc69;--deep:#094c27}
+[data-section="3"]{--soft:#ffefaf;--rim:#efaf15;--deep:#714109}
+[data-section="4"]{--soft:#edd5fc;--rim:#b67ae5;--deep:#55207b}
+[data-section="5"]{--soft:#ffdad1;--rim:#f78369;--deep:#902718}
+.favorite-section{--soft:#fff5d8;--deep:#835309}
+#sections section:not([hidden]){background:linear-gradient(130deg,#ffffff36,transparent 60%),var(--soft);border-radius:24px;padding:14px 14px 18px;display:grid;gap:12px;align-items:stretch}
+#sections h2{display:flex;align-items:center;justify-content:center;color:var(--deep);background:none;margin:0;font-size:clamp(17px,3vw,24px);font-weight:950;line-height:1.17;padding:0}
+#sections .grid{display:grid;grid-template-columns:1fr;gap:14px 12px;min-width:0}
+.tile{position:relative;isolation:isolate;display:grid;grid-template-columns:34% minmax(0,1fr);grid-template-rows:auto auto;align-items:center;align-content:center;column-gap:5px;min-width:0;min-height:119px;padding:9px 36px 9px 5px;background:linear-gradient(115deg,white 26%,#ffffffb5),var(--soft);border:1px solid var(--rim);border-radius:18px;box-shadow:0 4px var(--rim),0 7px 9px #18377517;container-type:inline-size}
+.tile .art,h2 .art{background-image:url("pa07/cards.webp");background-repeat:no-repeat;pointer-events:none}
+.tile .art{grid-area:1/1/3/2;width:min(100%,var(--art-width));justify-self:center;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent,black 6% 94%,transparent),linear-gradient(transparent,black 7% 93%,transparent);mask-composite:intersect}
+.has-version .art{margin-top:17px}
+h2 .art{display:none}
 .tile-actions,.homily-tile>div{display:contents}
-.launch{grid-area:1/2;align-self:end;background:none;color:var(--ink);padding:3px 0;min-height:42px;text-align:center;font:bold clamp(18px,6.2cqw,29px)/1.12 var(--serif);overflow-wrap:anywhere;text-wrap:balance}
-.launch:after{content:'';position:absolute;inset:0;border-radius:14px}
+.launch{grid-area:1/2;align-self:end;background:none;color:var(--ink);padding:3px 0;min-height:42px;text-align:center;font:850 clamp(16px,7.7cqw,23px)/1.18 var(--face);overflow-wrap:anywhere;text-wrap:balance}
+.launch:after{content:'';position:absolute;inset:0;border-radius:17px}
 .tile:not(:has(small,.date-row)) .launch{grid-row:1/3;align-self:center}
 .tile small,.date-row{grid-area:2/2;align-self:start;text-align:center;min-width:0}
 .tile small{font-size:12px;pointer-events:none;color:#454655;line-height:1.35}
 .date-row{position:relative;z-index:1}
 .tile-actions button:last-child,.favorite-star{position:absolute;right:0;width:40px;height:42px;padding:0;display:grid;place-items:center;color:var(--ink);background:none;z-index:2}
 .tile-actions button:last-child{bottom:0}
-.favorite-star{top:0;font-size:27px}
-.tile-version{position:absolute;top:0;left:1px;font:bold 15px var(--serif);color:var(--ink);text-underline-offset:2px;z-index:2;padding:4px 8px 11px}
+.favorite-star{top:0;font-size:23px;color:var(--deep)}
+.tile-version{position:absolute;top:0;left:1px;font:800 13px var(--face);color:var(--deep);text-underline-offset:2px;z-index:2;padding:4px 8px 11px}
 #versionHistoryView{margin:12px}
 #versionHistoryView h2{overflow-wrap:anywhere}
 #versionHistoryList li{flex-wrap:wrap}
 footer{font-size:13px}
-@media(hover:hover){.launch:hover:after{box-shadow:inset 0 0 0 2px #6b4d3255}.tile-version:hover{color:#8e231d}}
-@media(min-width:768px){
- #sections .grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
- header img{aspect-ratio:1224/216}
- h1 b{min-width:0;padding:5px 12px}
- .tile{min-height:116px;padding-right:46px;padding-left:10px}
- .tile-version{font-size:17px}
- .favorite-star,.tile-actions button:last-child{width:46px;height:46px;font-size:32px}
- .date-field{max-width:260px;margin:auto}
- #sections h2{margin:26px auto 18px}
+@media(hover:hover){.launch:hover:after{box-shadow:inset 0 0 0 2px var(--rim)}.tile-version:hover{color:#8e231d}}
+@media(min-width:625px){
+ #sections .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .date-field{max-width:230px;margin:auto}
 }
-@media(max-width:359px){.tile{grid-template-columns:27% minmax(0,1fr)}.date-field{padding:4px 2px}.date-label{font-size:11px}.date-field svg:first-child{display:none}}
-.strip{mix-blend-mode:normal;mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent),linear-gradient(transparent,#000 19% 86%,transparent);mask-composite:intersect}
-.tile .sketch{width:min(85%,84px)}
-.has-version .sketch{margin-top:14px}
-.launch{font-size:clamp(18px,6.7cqw,30px)}
-@media(max-width:767px){.date-label{font-size:11px}.has-version .strip{margin-top:12px}}
+@media(min-width:960px){
+ #sections section:not([hidden]){grid-template-columns:16% 1fr}
+ #sections h2{align-items:flex-start;justify-content:space-between;flex-direction:column;font-size:min(1.87vw,28px);letter-spacing:-.035em;padding:0 0 0 3px}
+ h2 .art{display:block;width:90%;max-width:175px;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse,black 57%,transparent 76%)}
+ #sections section[data-section="2"] .grid,#sections section[data-section="5"] .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .favorite-section h2{align-self:center}
+}
+@media(min-width:1180px){
+ #sections .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .tile{min-height:141px}
+}
+@media(max-width:624px){
+ header{background-size:100% 236%;min-height:80px}
+ h1{font-size:4.15vw;max-width:37%}
+ h1 b{font-size:11px}
+ main{padding-inline:6px}header{margin-inline:-6px}
+ #sections section:not([hidden]){padding:11px 9px 15px;border-radius:19px}
+ .tile{min-height:105px;grid-template-columns:32% minmax(0,1fr);padding-right:40px}
+ .tile .art{width:min(100%,var(--art-width))}
+ .date-label{font-size:11px}
+}
+@media(max-width:359px){.date-field{padding:4px 2px}.date-field svg:first-child{display:none}}
 </style>
 </head>
 <body>
 <main>
 <header>
-<h1><span>TRỢ LÝ LINH MỤC</span> <b>v1.32</b></h1>
-<picture><source media="(min-width:768px)" srcset="pa03/desktop.webp"><img alt="" src="pa03/mobile.webp" width="976" height="346" fetchpriority="high"></picture>
+<h1><span>TRỢ LÝ LINH MỤC</span> <b>v1.33</b></h1>
+
 </header>
 <details class="notice"><summary>Hướng dẫn sử dụng</summary><p>Nhấn nút mang tên chức năng để mở ChatGPT. Nếu nhân viên có PROJECT riêng, nhấn <strong>⚙ Cấu hình</strong> để đặt đường link. Với LỜI DẪN ĐẦU LỄ, BÀI GIẢNG 5G và BÀI GIẢNG CN, chọn ngày lễ rồi bấm tên chức năng. BÀI GIẢNG CN mặc định chọn Chúa Nhật gần nhất từ hôm nay. Bấm số phiên bản để mở lịch sử. Không cần cài tiện ích. Nhấn Enter trong ChatGPT để thực hiện. Các mục đang kiểm thử vẫn có thể sử dụng.</p></details>
 <div id="sections"></div>
@@ -360,46 +367,63 @@ window.addEventListener('pageshow',renderDate);
   section.dataset.section=String(index+1);
   for(const tile of section.querySelectorAll('.tile[data-favorite-key]'))originals.set(tile.dataset.favoriteKey,tile);
  });
- // PA03: key the artwork by feature so favorites and Project ordering keep their own colors.
+ // Keep the source palette on the tile itself so cloneNode retains it in Favorites.
+ // Source rectangles in the 1254px PA07 illustration sheet (x,y,width,height).
+ const artwork=[
+  [208,176,138,128],[464,183,118,122],[709,175,140,134],[959,201,140,111],
+  [230,360,167,117],[566,357,166,119],[895,359,147,118],[232,500,172,118],
+  [566,503,150,114],[895,503,144,115],[236,678,126,141],[487,675,128,140],
+  [739,675,130,139],[988,675,132,140],[231,872,130,148],[486,878,135,140],
+  [739,878,127,141],[990,877,128,141],[215,1079,162,142],[552,1081,151,141],[891,1083,162,145]
+ ];
+ const motifs=[[6,221,149,103],[13,440,190,183],[14,728,186,95],[11,919,193,107],[11,1117,185,112]];
+ function paint(el,[x,y,w,h]){
+  el.className='art';
+  el.setAttribute('aria-hidden','true');
+  el.style.setProperty("--art-width",Math.round(104*w/h)+"px");
+  el.style.aspectRatio=w+'/'+h;
+  el.style.backgroundSize=125400/w+'% '+125400/h+'%';
+  el.style.backgroundPosition=100*x/(1254-w)+'% '+100*y/(1254-h)+'%';
+ }
  const cards={
-  'LỜI DẪN ĐẦU LỄ':['Lời dẫn đầu lễ',0,0],
-  'BÀI GIẢNG 5G':['Bài giảng 5G',1,1],
-  'BÀI GIẢNG CN':['Bài giảng CN',2,2],
-  'LỜI NGUYỆN TÍN HỮU':['Lời nguyện tín hữu',3,6],
-  'LỊCH BẬN LỄ SINH':['Lịch bận lễ sinh',4,4],
-  'CHIA LỊCH GIÚP LỄ':['Chia lịch giúp lễ',5,5],
-  'GIỜ CHẦU TAIZE':['Giờ chầu Taizé',3,3],
-  'CÂU CHUYỆN DƯỚI CỜ':['Câu chuyện dưới cờ',0,7],
-  'TRÒ CHƠI SINH HOẠT':['Trò chơi sinh hoạt',1,8],
-  'BÀI DẠY GIÁO LÝ':['Bài dạy giáo lý',4,9],
-  'CHÚ GIẢI THÁNH KINH':['Chú giải Thánh Kinh',2,10],
-  'GIẢI NGHĨA TỪ NGỮ':['Giải nghĩa từ ngữ',1,11],
-  'TRA CỨU THÁNH KINH':['Tra cứu Thánh Kinh',0,12],
-  'GIẢI ĐÁP THẮC MẮC – THÁNH KINH':['Giải đáp thắc mắc',4,13],
-  'TRA CỨU GIÁO LÝ':['Tra cứu giáo lý',3,14],
-  'TRA CỨU GIÁO LUẬT':['Tra cứu giáo luật',5,15],
-  'VĂN KIỆN GIÁO HỘI':['Văn kiện Giáo hội',4,16],
-  'GIẢI ĐÁP THẮC MẮC':['Giải đáp thắc mắc',1,17],
-  'AI SOẠN THÔNG BÁO 2.0':['AI soạn thông báo 2.0',0,18],
-  'CÂU CHUYỆN DƯỚI CỜ 2.1':['Câu chuyện dưới cờ 2.1',1,19],
-  'LINH MỤC ĐOÀN':['Linh mục đoàn',5,20]
+  'LỜI DẪN ĐẦU LỄ':['Lời dẫn đầu lễ',0],
+  'BÀI GIẢNG 5G':['Bài giảng 5G',1],
+  'BÀI GIẢNG CN':['Bài giảng CN',2],
+  'LỜI NGUYỆN TÍN HỮU':['Lời nguyện tín hữu',3],
+  'LỊCH BẬN LỄ SINH':['Lịch bận lễ sinh',4],
+  'CHIA LỊCH GIÚP LỄ':['Chia lịch giúp lễ',5],
+  'GIỜ CHẦU TAIZE':['Giờ chầu Taizé',6],
+  'CÂU CHUYỆN DƯỚI CỜ':['Câu chuyện dưới cờ',7],
+  'TRÒ CHƠI SINH HOẠT':['Trò chơi sinh hoạt',8],
+  'BÀI DẠY GIÁO LÝ':['Bài dạy giáo lý',9],
+  'CHÚ GIẢI THÁNH KINH':['Chú giải Thánh Kinh',10],
+  'GIẢI NGHĨA TỪ NGỮ':['Giải nghĩa từ ngữ',11],
+  'TRA CỨU THÁNH KINH':['Tra cứu Thánh Kinh',12],
+  'GIẢI ĐÁP THẮC MẮC – THÁNH KINH':['Giải đáp thắc mắc',13],
+  'TRA CỨU GIÁO LÝ':['Tra cứu giáo lý',14],
+  'TRA CỨU GIÁO LUẬT':['Tra cứu giáo luật',15],
+  'VĂN KIỆN GIÁO HỘI':['Văn kiện Giáo hội',16],
+  'GIẢI ĐÁP THẮC MẮC':['Giải đáp thắc mắc',17],
+  'AI SOẠN THÔNG BÁO 2.0':['AI soạn thông báo 2.0',18],
+  'CÂU CHUYỆN DƯỚI CỜ 2.1':['Câu chuyện dưới cờ 2.1',19],
+  'LINH MỤC ĐOÀN':['Linh mục đoàn',20]
  };
- const colors=['#ffdae5','#fff0a5','#cdeaff','#e4d8fc','#dcf7c4','#d3efff'];
  for(const tile of originals.values()){
   const key=tile.dataset.favoriteKey.startsWith('employee:')?tile.dataset.favoriteKey.slice(9):tile.dataset.favoriteName;
-  const [label,tint,n]=cards[key]||[tile.dataset.favoriteName,2,21];
-  tile.style.setProperty('--tint',colors[tint]);
+  const [label,n]=cards[key]||[tile.dataset.favoriteName,20];
+  tile.dataset.section=tile.closest('section').dataset.section;
   const art=tile.firstElementChild;
   art.replaceChildren();
-  art.setAttribute('aria-hidden','true');
-  art.className=n<6?'strip':'sketch';
-  art.style.backgroundPosition=n<6?'center '+n*20+'%':((n-6)%4*100/3)+'% '+(Math.floor((n-6)/4)*100/3)+'%';
+  paint(art,artwork[n]);
   const action=tile.querySelector('button');
   action.classList.add('launch');
   action.textContent=label;
  }
  originalSections.forEach((s,i)=>{
   s.querySelector('h2').textContent=['PHỤNG VỤ','MỤC VỤ – SINH HOẠT','NGHIÊN CỨU THÁNH KINH','NGHIÊN CỨU GIÁO LÝ','MỤC VỤ'][i]||s.querySelector('h2').textContent;
+  const motif=document.createElement('span');
+  paint(motif,motifs[i]);
+  s.querySelector('h2').append(motif);
  });
  const directory=originals.get('app:directory');if(directory)directory.parentElement.prepend(directory);
  let favorites=[];
@@ -441,4 +465,3 @@ window.addEventListener('pageshow',renderDate);
 </script>
 </body>
 </html>
-
