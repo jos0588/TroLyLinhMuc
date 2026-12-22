@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7fcff">
-<title>TRỢ LÝ LINH MỤC 1.43</title>
+<title>TRỢ LÝ LINH MỤC 1.44</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%22116%22%20height%3D%22116%22%20rx%3D%2223%22%20fill%3D%22%231755A6%22%2F%3E%3Cpath%20d%3D%22M60%2010%20C83%2029%2066%2044%2055%2054%20C47%2062%2048%2068%2051%2073%20C24%2056%2037%2039%2049%2028%20C57%2020%2061%2015%2060%2010Z%20M75%2031%20C95%2053%2072%2066%2063%2078%20C49%2064%2067%2052%2075%2031Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3Cpath%20d%3D%22M22%2068%20Q43%2063%2060%2082%20Q77%2063%2098%2068%20L108%2089%20Q81%2079%2060%2096%20Q39%2079%2012%2089Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cpath%20d%3D%22M12%2095%20Q38%2084%2060%20101%20Q82%2084%20108%2095%20L112%20102%20Q82%2092%2060%20110%20Q38%2092%208%20102Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3C%2Fsvg%3E">
 <style>
 *{box-sizing:border-box}
@@ -69,6 +69,8 @@ h1 b{display:block;font-size:.44em;margin:3px auto 0;width:fit-content;letter-sp
 .tile .art,h2 .art{background-image:url("pa07/cards.webp");background-repeat:no-repeat;pointer-events:none}
 .tile .art{border-radius:12%;grid-area:1/1/3/2;width:min(100%,var(--art-width));justify-self:center;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent,black 6% 94%,transparent),linear-gradient(transparent,black 7% 93%,transparent);mask-composite:intersect}
 .has-version .art{margin-top:17px}
+.tile .art.pa01{background-image:none;mask-image:none;-webkit-mask-image:none;min-width:0}
+.tile .art.pa01 img{display:block;width:100%;height:auto;object-fit:contain}
 h2 .art{display:none}
 .tile-actions,.homily-tile>div{display:contents}
 .launch{grid-area:1/2;align-self:end;background:none;color:var(--ink);padding:3px 0;min-height:42px;text-align:center;font:850 clamp(16px,7.7cqw,23px)/1.18 var(--face);overflow-wrap:anywhere;text-wrap:balance}
@@ -105,10 +107,16 @@ footer{font-size:13px}
  .tile{min-height:129px}
 }
 @media(max-width:624px){
- header{background-size:100% 236%;min-height:80px}
+ header{background-size:100% 236%;aspect-ratio:auto;width:calc(100% + 12px);height:max(80px,calc(100vw / 7.15));min-height:80px}
  h1{font-size:4.15vw;width:8em;text-wrap:balance;line-height:1.1}
  h1 b{font-size:11px}
- main{padding-inline:6px}header{margin-inline:-6px}
+ main{padding-inline:6px;width:100%;min-width:0}header{margin-inline:-6px;min-width:0}
+ #sections,#sections section:not([hidden]),#sections .grid{grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%}
+ #sections section:not([hidden]){overflow-wrap:anywhere}
+ .tile .launch,.date-row,.date-field,.date-label{min-width:0}
+ .date-label{overflow-wrap:anywhere}
+ .date-field input[type=date]{min-width:0;max-width:100%;padding:0}
+ #versionHistoryView{min-width:0;overflow-wrap:anywhere}
  #sections section:not([hidden]){padding:11px 9px 15px;border-radius:19px}
  .tile{min-height:105px;grid-template-columns:36% minmax(0,1fr);padding-right:40px}
  .tile .art{width:min(100%,var(--art-width))}
@@ -140,7 +148,7 @@ footer{font-size:13px}
 <body>
 <main>
 <header>
-<h1><span>TRỢ LÝ LINH MỤC</span> <b>v1.43</b></h1>
+<h1><span>TRỢ LÝ LINH MỤC</span> <b>v1.44</b></h1>
 
 </header>
 <details class="notice"><summary>Hướng dẫn sử dụng</summary><p>Nhấn nút mang tên chức năng để mở ChatGPT. Nếu nhân viên có PROJECT riêng, nhấn <strong>⚙ Cấu hình</strong> để đặt đường link. Với LỜI DẪN ĐẦU LỄ, BÀI GIẢNG 5G và BÀI GIẢNG CN, chọn ngày lễ rồi bấm tên chức năng. BÀI GIẢNG CN mặc định chọn Chúa Nhật gần nhất từ hôm nay. Bấm số phiên bản để mở lịch sử. Không cần cài tiện ích. Nhấn Enter trong ChatGPT để thực hiện. Các mục đang kiểm thử vẫn có thể sử dụng.</p></details>
@@ -483,6 +491,13 @@ for(const [prefix,template] of [['sunday',sundayV101],['prayer',prayerV101]]){
   el.style.backgroundSize=125400/w+'% '+125400/h+'%';
   el.style.backgroundPosition=100*x/(1254-w)+'% '+100*y/(1254-h)+'%';
  }
+ // PA01: separate illustrations cropped from the approved original demo.
+ const approvedArt={
+  'LỜI DẪN ĐẦU LỄ':'intro',
+  'BÀI GIẢNG 5G':'homily',
+  'BÀI GIẢNG CN':'sunday',
+  'LỜI NGUYỆN TÍN HỮU':'prayer'
+ };
  const cards={
   'LỜI DẪN ĐẦU LỄ':['Lời dẫn đầu lễ',0],
   'BÀI GIẢNG 5G':['Bài giảng 5G',1],
@@ -514,9 +529,16 @@ for(const [prefix,template] of [['sunday',sundayV101],['prayer',prayerV101]]){
   const art=tile.firstElementChild;
   art.replaceChildren();
   paint(art,artwork[n]);
-  if(n===1)Object.assign(art.style,{backgroundImage:'url("pa07/dawn.webp")',backgroundSize:'contain',backgroundPosition:'center',aspectRatio:'1'});
-  // Exclude the sample version label from the first illustration.
-  if(n===0)art.style.clipPath='polygon(0 0,68% 0,68% 26%,100% 26%,100% 100%,0 100%)';
+  if(approvedArt[key]){
+   art.classList.add('pa01');
+   art.style.removeProperty('background-size');
+   art.style.removeProperty('background-position');
+   art.style.removeProperty('aspect-ratio');
+   // Keep each card's existing art width and placement on desktop.
+   const img=document.createElement('img');
+   img.alt='';img.loading='eager';img.src='pa07/pa01/'+approvedArt[key]+'.webp';
+   art.append(img);
+  }else if(n===1)Object.assign(art.style,{backgroundImage:'url("pa07/dawn.webp")',backgroundSize:'contain',backgroundPosition:'center',aspectRatio:'1'});
   const action=tile.querySelector('button');
   action.classList.add('launch');
   action.textContent=label;
