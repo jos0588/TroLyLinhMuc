@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7fcff">
-<title>TRỢ LÝ LINH MỤC 1.62</title>
+<title>TRỢ LÝ LINH MỤC 1.63</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%22116%22%20height%3D%22116%22%20rx%3D%2223%22%20fill%3D%22%231755A6%22%2F%3E%3Cpath%20d%3D%22M60%2010%20C83%2029%2066%2044%2055%2054%20C47%2062%2048%2068%2051%2073%20C24%2056%2037%2039%2049%2028%20C57%2020%2061%2015%2060%2010Z%20M75%2031%20C95%2053%2072%2066%2063%2078%20C49%2064%2067%2052%2075%2031Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3Cpath%20d%3D%22M22%2068%20Q43%2063%2060%2082%20Q77%2063%2098%2068%20L108%2089%20Q81%2079%2060%2096%20Q39%2079%2012%2089Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cpath%20d%3D%22M12%2095%20Q38%2084%2060%20101%20Q82%2084%20108%2095%20L112%20102%20Q82%2092%2060%20110%20Q38%2092%208%20102Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3C%2Fsvg%3E">
 <style>
 *{box-sizing:border-box}
@@ -177,15 +177,22 @@ footer{font-size:13px}
  #sections section[data-section="4"] h2{font-size:min(1.68vw,25px);white-space:nowrap}
  #sections section[data-section="5"] h2 .art{max-width:132px}
 }
+#sections .tile,#sections .launch{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#sections .moving-card{position:fixed;z-index:1000;pointer-events:none;transform:scale(1.03);outline:2px solid #2684ee;box-shadow:0 12px 28px #12387844;opacity:.95}
+#sections .drop-slot{background:#eaf5ff;border:2px dashed #60a5e5;box-shadow:none}
+#sections .drop-slot>*{visibility:hidden}
+body.sorting,body.sorting *{cursor:grabbing!important}
+#orderToast{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#142e50;color:white;width:max-content;max-width:94%;border-radius:16px;padding:8px 14px;box-shadow:0 6px 22px #11244233;z-index:1100}
+#orderToast button{color:#ffdf80;background:transparent;font-weight:700}
 </style>
 </head>
 <body>
 <main>
 <header>
-<h1><span>TRỢ LÝ LINH MỤC</span> <b>v1.62</b></h1>
+<h1><span>TRỢ LÝ LINH MỤC</span> <b>v1.63</b></h1>
 
 </header>
-<details class="notice"><summary>Hướng dẫn sử dụng</summary><p>Nhấn nút mang tên chức năng để mở ChatGPT. Nếu nhân viên có PROJECT riêng, nhấn <strong>⚙ Cấu hình</strong> để đặt đường link. Với LỜI DẪN ĐẦU LỄ, BÀI GIẢNG 5G và BÀI GIẢNG CN, chọn ngày lễ rồi bấm tên chức năng. BÀI GIẢNG CN mặc định chọn Chúa Nhật gần nhất từ hôm nay. Bấm số phiên bản để mở lịch sử. Không cần cài tiện ích. Nhấn Enter trong ChatGPT để thực hiện. Các mục đang kiểm thử vẫn có thể sử dụng.</p></details>
+<details class="notice"><summary>Hướng dẫn sử dụng</summary><p>Nhấn nút mang tên chức năng để mở ChatGPT. Nếu nhân viên có PROJECT riêng, nhấn <strong>⚙ Cấu hình</strong> để đặt đường link. Với LỜI DẪN ĐẦU LỄ, BÀI GIẢNG 5G và BÀI GIẢNG CN, chọn ngày lễ rồi bấm tên chức năng. BÀI GIẢNG CN mặc định chọn Chúa Nhật gần nhất từ hôm nay. Bấm số phiên bản để mở lịch sử. Không cần cài tiện ích. Nhấn Enter trong ChatGPT để thực hiện. Các mục đang kiểm thử vẫn có thể sử dụng.</p><p>Kéo thẻ trong cùng danh mục để đổi thứ tự. Trên điện thoại, giữ thẻ 0,4 giây rồi kéo. Thả ngoài vùng thẻ hoặc nhấn Esc để hủy. Thứ tự được lưu riêng trên trình duyệt này. Để chuyển thứ tự và YÊU THÍCH sang thiết bị khác, sao chép liên kết rồi mở ở đó. Liên kết chỉ chứa bố cục tại thời điểm sao chép.<br><button id="copyOrder" type="button">Sao chép liên kết bố cục</button></p></details>
 <div id="sections"></div>
 <section id="versionHistoryView" hidden aria-labelledby="versionHistoryTitle">
 <button type="button" id="versionHistoryBack">← QUAY LẠI</button>
@@ -670,7 +677,7 @@ for(const [prefix,template] of [['evening',eveningV101],['sunday',sundayV102],['
   star.setAttribute('aria-pressed',String(on));let label=(on?'Bỏ yêu thích ':'Thêm yêu thích ')+tile.dataset.favoriteName;
   star.setAttribute('aria-label',label);star.title=label;
  }
- function toggle(key){favorites=favorites.includes(key)?favorites.filter(x=>x!==key):[key,...favorites];try{localStorage.setItem(favoriteKey,JSON.stringify(favorites))}catch{}render();}
+ function toggle(key){save([[grid,favorites.includes(key)?favorites.filter(x=>x!==key):[...favorites,key]]],false,true)}
  function makeStar(tile){const star=document.createElement('button');star.type='button';star.className='favorite-star';
   star.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 15 8.6 22.3 9.4 16.9 14.4 18.4 21.6 12 18 5.6 21.6 7.1 14.4 1.7 9.4 9 8.6Z"/></svg>';
   setStar(star,tile);star.onclick=()=>toggle(tile.dataset.favoriteKey);return star;}
@@ -695,6 +702,166 @@ for(const [prefix,template] of [['evening',eveningV101],['sunday',sundayV102],['
  for(const prefix of ['homily','intro','evening','sunday','prayer'])$(prefix+'Date').addEventListener('change',syncDates);window.addEventListener('pageshow',syncDates);
  function render(){for(const tile of originals.values())setStar(tile.querySelector('.favorite-star'),tile);grid.replaceChildren(...favorites.map(k=>cloneTile(originals.get(k))));section.hidden=!favorites.length;}
  render();
+ // v1.63 — Keep independent orders for each grid. Reuse the existing favorite keys.
+ const lists=[grid,...originalSections.map(s=>s.querySelector('.grid'))];
+ const keys=g=>Array.from(g.children,t=>t.dataset.favoriteKey);
+ const storageKey=g=>g===grid?favoriteKey:'tlm-order-'+g.parentNode.querySelector('h2').textContent.trim();
+ function applyOrder(g,order){
+  if(g===grid){favorites=order;render();return}
+  const tiles=new Map(Array.from(g.children,t=>[t.dataset.favoriteKey,t]));
+  for(const k of order)if(tiles.has(k)){g.append(tiles.get(k));tiles.delete(k)}
+  g.append(...tiles.values());
+ }
+ for(const g of lists.slice(1)){
+  try{const saved=JSON.parse(localStorage.getItem(storageKey(g)));if(Array.isArray(saved))applyOrder(g,saved)}catch{}
+ }
+ const toast=document.createElement('div');
+ toast.id='orderToast';toast.hidden=true;toast.setAttribute('role','status');document.body.append(toast);
+ let timer;
+ function notify(message,label,action){
+  clearTimeout(timer);toast.replaceChildren(message);toast.hidden=false;
+  if(action){
+   const button=document.createElement('button');button.textContent=label;
+   button.onclick=()=>{finish(false);toast.hidden=true;action()};toast.append(button);
+  }
+  if(label!=='Thử lại')timer=setTimeout(()=>toast.hidden=true,3000);
+ }
+ function save(changes,undo=true,quiet=false){
+  const previous=changes.map(([g])=>[g,keys(g)]);
+  const rollback=[];
+  try{
+   for(const [g,order] of changes){
+    const k=storageKey(g),old=localStorage.getItem(k);
+    localStorage.setItem(k,JSON.stringify(order));rollback.push([k,old]);
+   }
+  }catch{
+   for(const [k,v] of rollback)try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}
+   notify('Chưa lưu được bố cục.','Thử lại',()=>save(changes,undo,quiet));return;
+  }
+  for(const [g,order] of changes)applyOrder(g,order);
+  toast.hidden=true;
+  if(!quiet)notify(undo?(changes.length>1?'Đã áp dụng bố cục.':changes[0][0]===grid?'Đã lưu thứ tự yêu thích.':'Đã lưu thứ tự.'):'Đã hoàn tác.', 'Hoàn tác',undo?()=>save(previous,false):null);
+ }
+
+ let drag=null,blockClick=false;
+ function begin(e,point,touch){
+  if(drag){finish(false);return}
+  blockClick=false;
+  const tile=e.target.closest('.grid>.tile');
+  if(!tile||tile.parentNode.children.length<2||e.target.closest('a,input,select,.tile-version,.date-row,button:not(.launch)'))return;
+  const g=tile.parentNode,items=[...g.children],from=items.indexOf(tile);
+  drag={tile,g,items,from,to:from,touch,x:point.clientX,y:point.clientY};
+  if(touch)drag.timer=setTimeout(lift,400);
+ }
+ function lift(){
+  const d=drag,r=d.tile.getBoundingClientRect();
+  d.dx=d.x-r.left;d.dy=d.y-r.top;
+  const ghost=d.ghost=d.tile.cloneNode(true);
+  ghost.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+  ghost.removeAttribute('id');ghost.inert=true;ghost.classList.add('moving-card');
+  Object.assign(ghost.style,{width:r.width+'px',height:r.height+'px'});
+  d.g.parentNode.append(ghost);d.tile.classList.add('drop-slot');
+  document.body.classList.add('sorting');blockClick=true;
+  function scroll(){
+   if(drag!==d)return;
+   const rect=d.g.getBoundingClientRect();
+   if(d.x>=rect.left&&d.x<=rect.right){
+    const step=d.y<56&&rect.top<0?-10:d.y>innerHeight-56&&rect.bottom>innerHeight?10:0;
+    if(step){window.scrollBy(0,step);preview(d)}
+   }
+   d.frame=requestAnimationFrame(scroll);
+  }
+  preview(d);scroll();
+ }
+ function preview(d){
+  const {x,y,g,items,tile,ghost}=d;
+  ghost.style.left=x-d.dx+'px';ghost.style.top=y-d.dy+'px';
+  const rect=g.getBoundingClientRect();
+  d.inside=x>=rect.left&&x<=rect.right&&y>=rect.top&&y<=rect.bottom;
+  if(!d.inside)return;
+  const slots=[...g.children];
+  let best=Infinity,to=d.to;
+  slots.forEach((n,i)=>{
+   const dist=Math.hypot(n.offsetLeft+n.offsetWidth/2-(x+scrollX),n.offsetTop+n.offsetHeight/2-(y+scrollY));
+   if(dist<best){best=dist;to=i}
+  });
+  if(to===d.to)return;
+  d.to=to;
+  const before=items.map(n=>n.getBoundingClientRect());
+  const order=items.slice();order.splice(d.from,1);order.splice(to,0,tile);
+  g.insertBefore(tile,order[to+1]||null);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)items.forEach((n,i)=>{
+   if(n===tile)return;
+   n.getAnimations().filter(a=>a.id==='shift').forEach(a=>a.cancel());
+   const r=n.getBoundingClientRect(),dx=before[i].left-r.left,dy=before[i].top-r.top;
+   if(dx||dy)n.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{id:'shift',duration:150,easing:'ease-out'});
+  });
+ }
+ function move(e,point,touch){
+  const d=drag;if(!d||d.touch!==touch)return;
+  if(!d.ghost){
+   if(Math.hypot(point.clientX-d.x,point.clientY-d.y)<(touch?9:6))return;
+   if(touch)return finish(false);
+   lift();
+  }
+  if(e.cancelable)e.preventDefault();
+  d.x=point.clientX;d.y=point.clientY;preview(d);
+ }
+ function finish(commit,point){
+  const d=drag;if(!d)return;
+  drag=null;clearTimeout(d.timer);if(!d.ghost)return;
+  cancelAnimationFrame(d.frame);
+  if(point){d.x=point.clientX;d.y=point.clientY;preview(d)}
+  const start=d.ghost.getBoundingClientRect();
+  d.ghost.remove();d.tile.classList.remove('drop-slot');document.body.classList.remove('sorting');
+  if(d.to!==d.from){
+   const order=keys(d.g);
+   d.g.insertBefore(d.tile,d.items[d.from+1]||null);
+   if(commit&&d.inside){
+    save([[d.g,order]]);
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+     const target=d.g.children[d.to],end=target.getBoundingClientRect();
+     const dx=start.left+start.width/2-end.left-end.width/2,dy=start.top+start.height/2-end.top-end.height/2;
+     target.animate([{transform:'translate('+dx+'px,'+dy+'px) scale(1.03)'},{transform:'none'}],{duration:140,easing:'ease-out'});
+    }
+   }
+  }
+ }
+ host.addEventListener('mousedown',e=>{if(e.button===0&&!e.sourceCapabilities?.firesTouchEvents)begin(e,e,false)});
+ window.addEventListener('mousemove',e=>move(e,e,false));
+ window.addEventListener('mouseup',e=>{if(drag&&!drag.touch)finish(true,e)});
+ host.addEventListener('touchstart',e=>e.touches.length===1?begin(e,e.touches[0],true):finish(false),{passive:true});
+ host.addEventListener('touchmove',e=>move(e,e.touches[0],true),{passive:false});
+ window.addEventListener('touchend',e=>{if(drag?.touch){if(drag.ghost&&e.cancelable)e.preventDefault();finish(true,e.changedTouches[0])}},{passive:false});
+ window.addEventListener('touchcancel',()=>finish(false));
+ window.addEventListener('blur',()=>finish(false));
+ let viewportWidth=innerWidth;
+ window.addEventListener('resize',()=>{if(innerWidth!==viewportWidth)finish(false);viewportWidth=innerWidth});
+ host.addEventListener('contextmenu',e=>{if(drag?.touch)e.preventDefault()});
+ host.addEventListener('dragstart',e=>{if(drag)e.preventDefault()});
+ host.addEventListener('click',e=>{if(blockClick&&e.detail){e.preventDefault();e.stopImmediatePropagation();blockClick=false}},true);
+ window.addEventListener('keydown',e=>{if(e.key==='Escape')finish(false)});
+ // Stable transfer IDs. Only append new keys to this table.
+ const transferKeys=["employee:LỜI DẪN ĐẦU LỄ", "employee:BÀI GIẢNG 5G", "employee:BÀI GIẢNG 18G", "employee:BÀI GIẢNG CN", "employee:LỜI NGUYỆN TÍN HỮU", "app:lich-ban-le-sinh", "app:giup-le", "app:directory", "employee:GIỜ CHẦU TAIZE", "employee:CÂU CHUYỆN DƯỚI CỜ", "employee:TRÒ CHƠI SINH HOẠT", "employee:BÀI DẠY GIÁO LÝ", "employee:CHÚ GIẢI THÁNH KINH", "employee:GIẢI NGHĨA TỪ NGỮ", "employee:TRA CỨU THÁNH KINH", "employee:GIẢI ĐÁP THẮC MẮC – THÁNH KINH", "employee:TRA CỨU GIÁO LÝ", "employee:TRA CỨU GIÁO LUẬT", "employee:VĂN KIỆN GIÁO HỘI", "employee:GIẢI ĐÁP THẮC MẮC", "task:BÀI GIẢNG HÀNG NGÀY 2.3", "task:AI SOẠN THÔNG BÁO 2.0", "task:CÂU CHUYỆN DƯỚI CỜ 2.1"];
+ $('copyOrder').onclick=async()=>{
+  const link=location.origin+location.pathname+'#layout1='+lists.map(g=>keys(g).map(k=>transferKeys.indexOf(k).toString(36)).join('.')).join('_');
+  try{await navigator.clipboard.writeText(link);notify('Đã sao chép liên kết bố cục.')}
+  catch{prompt('Sao chép liên kết bố cục',link)}
+ };
+ function receiveOrder(){
+  if(!location.hash.startsWith('#layout1='))return;
+  const data=location.hash.slice(9);
+  history.replaceState(history.state,'',location.pathname+location.search);
+  const rows=data.split('_').map(s=>s?s.split('.').map(id=>transferKeys[parseInt(id,36)]):[]);
+  if(!/^[0-9a-z._]{1,512}$/.test(data)||rows.length!==lists.length||rows.some((row,i)=>{
+   const allowed=i?keys(lists[i]):[...originals.keys()];
+   return new Set(row).size!==row.length||row.some(k=>!allowed.includes(k))||(i&&row.length!==allowed.length);
+  }))return notify('Liên kết bố cục không phù hợp với phiên bản này.');
+  if(confirm('Áp dụng thứ tự mới cho tất cả danh mục và thay YÊU THÍCH hiện tại bằng '+rows[0].length+' thẻ?')){
+   finish(false);save(rows.map((row,i)=>[lists[i],row]));
+  }
+ }
+ window.addEventListener('hashchange',receiveOrder);receiveOrder();
 }
 </script>
 </body>
