@@ -186,15 +186,27 @@ footer{font-size:13px}
 body.sorting,body.sorting *{cursor:grabbing!important}
 #orderToast{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#142e50;color:white;width:max-content;max-width:94%;border-radius:16px;padding:8px 14px;box-shadow:0 6px 22px #11244233;z-index:1100}
 #orderToast button{color:#ffdf80;background:transparent;font-weight:700}
+#appVersion{font:inherit;color:inherit;background:transparent;padding:0 8px;line-height:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;position:relative}
+#appVersion::after{content:"";position:absolute;inset:-6px 0}
+#appHistory{width:min(92%,490px);color:#09245d}
+#appHistory form{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:1.12rem}
+#appHistory button{padding:8px 13px;font-size:15px}
+#appReleases{padding:0;margin:16px 0 0;list-style:none}
+#appReleases li{border-top:1px solid #c4ddf0;padding:14px 0 4px;line-height:1.5}
+#appReleases p{margin:4px 0;color:#273e55}
 </style>
 </head>
 <body>
 <main>
 <header>
-<h1><span>TRỢ LÝ LINH MỤC</span> <b>v1.68</b></h1>
+<h1><span>TRỢ LÝ LINH MỤC</span> <b><button id="appVersion" type="button" aria-haspopup="dialog" aria-controls="appHistory" aria-label="Lịch sử phiên bản v1.68">v1.68</button></b></h1>
 
 </header>
-<details class="notice"><summary>Hướng dẫn sử dụng</summary><p>Nhấn nút mang tên chức năng để mở ChatGPT. Nếu nhân viên có PROJECT riêng, nhấn <strong>⚙ Cấu hình</strong> để đặt đường link. Với LỜI DẪN ĐẦU LỄ, BÀI GIẢNG 5G và BÀI GIẢNG CN, chọn ngày lễ rồi bấm tên chức năng. BÀI GIẢNG CN mặc định chọn Chúa Nhật gần nhất từ hôm nay. Bấm số phiên bản để mở lịch sử. Không cần cài tiện ích. Nhấn Enter trong ChatGPT để thực hiện. Các mục đang kiểm thử vẫn có thể sử dụng.</p><p>Kéo thẻ trong cùng danh mục để đổi thứ tự. Trên điện thoại, giữ thẻ 0,4 giây rồi kéo. Thả ngoài vùng thẻ hoặc nhấn Esc để hủy. Thứ tự được lưu riêng trên trình duyệt này. Để chuyển thứ tự và YÊU THÍCH sang thiết bị khác, sao chép liên kết rồi mở ở đó. Liên kết chỉ chứa bố cục tại thời điểm sao chép.<br><button id="copyOrder" type="button">Sao chép liên kết bố cục</button></p></details><details class="notice"><summary>Lịch sử phiên bản · v1.66</summary><p>25/12/2026 · SMART RECOMMENDATION 1.0 thử nghiệm. Chỉ gắn ⭐ PA ĐỀ XUẤT sau khi khóa 5 PA. Tổng kết dự đoán sau khi xuất Word thành công. Áp dụng cho 5G, 18G và CN. Sửa giờ hiển thị BÀI GIẢNG HÀNG NGÀY thành 04:00 theo giờ Việt Nam. TASK không dùng đề xuất.</p><p>25/12/2026 · TRỢ LÝ LINH MỤC v1.65 · QTBG 1.1. Nối ý tự nhiên, lược câu thừa, tách tiêu đề khỏi chủ đề, kiểm từng phương án và dành thực hành cho kết bài. Bài giảng 5G v2.02, 18G v1.02, CN v1.03. TASK Bài giảng hàng ngày 2.3 dùng cùng quy tắc cho hai bài và khi soạn lại.</p></details>
+<details class="notice"><summary>Hướng dẫn sử dụng</summary><p>Nhấn nút mang tên chức năng để mở ChatGPT. Nếu nhân viên có PROJECT riêng, nhấn <strong>⚙ Cấu hình</strong> để đặt đường link. Với LỜI DẪN ĐẦU LỄ, BÀI GIẢNG 5G và BÀI GIẢNG CN, chọn ngày lễ rồi bấm tên chức năng. BÀI GIẢNG CN mặc định chọn Chúa Nhật gần nhất từ hôm nay. Bấm số phiên bản để mở lịch sử. Không cần cài tiện ích. Nhấn Enter trong ChatGPT để thực hiện. Các mục đang kiểm thử vẫn có thể sử dụng.</p><p>Kéo thẻ trong cùng danh mục để đổi thứ tự. Trên điện thoại, giữ thẻ 0,4 giây rồi kéo. Thả ngoài vùng thẻ hoặc nhấn Esc để hủy. Thứ tự được lưu riêng trên trình duyệt này. Để chuyển thứ tự và YÊU THÍCH sang thiết bị khác, sao chép liên kết rồi mở ở đó. Liên kết chỉ chứa bố cục tại thời điểm sao chép.<br><button id="copyOrder" type="button">Sao chép liên kết bố cục</button></p></details> 
+<dialog id="appHistory" aria-labelledby="appHistoryTitle">
+<form method="dialog"><strong id="appHistoryTitle">Lịch sử phiên bản</strong><button autofocus>Đóng</button></form>
+<ol id="appReleases"></ol>
+</dialog>
 <div id="sections"></div>
 <section id="versionHistoryView" hidden aria-labelledby="versionHistoryTitle">
 <button type="button" id="versionHistoryBack">← QUAY LẠI</button>
@@ -221,6 +233,24 @@ body.sorting,body.sorting *{cursor:grabbing!important}
 </dialog>
 <dialog id="warning"><h2 style="--c:#173b60">CẢNH BÁO</h2><p><strong>LINK HIỆN TẠI LÀ PHIÊN BẢN ỔN ĐỊNH.</strong></p><p>Vẫn thay thế?</p><button id="cancelChange">HỦY</button> <button id="confirmChange">OK</button></dialog>
 <script>
+(()=>{
+ // Add new releases here. Keep existing entries.
+ const releases=[
+  ['1.68','Thêm mục Bài giảng thiếu nhi v1.00 beta trước Lời nguyện thiếu nhi, với biểu tượng Thỏ Trắng và cuốn sổ Lời Chúa.']
+ ];
+ releases.sort(([a],[b])=>b.localeCompare(a,'en',{numeric:true}));
+ const trigger=document.getElementById('appVersion'),dialog=document.getElementById('appHistory');
+ trigger.textContent='v'+releases[0][0];
+ trigger.setAttribute('aria-label','Lịch sử phiên bản '+trigger.textContent);
+ document.title='TRỢ LÝ LINH MỤC '+releases[0][0];
+ for(const [version,note] of releases){
+  const item=document.createElement('li'),label=document.createElement('strong'),summary=document.createElement('p');
+  label.textContent='v'+version;summary.textContent=note;item.append(label,summary);
+  document.getElementById('appReleases').append(item);
+ }
+ trigger.onclick=()=>{dialog.showModal();dialog.scrollTop=0};
+})();
+
 // 1.28 — Sunday homily v1.00. Keep this release snapshot intact.
 const sundayV100="BÀI GIẢNG CN – NGƯỜI LỚN v1.00 cho ngày [DATE] theo giờ Việt Nam. Giữ đúng ngày cha chọn, xưng con. Chỉ soạn trong chat này, không Gmail, TASK, Project hay TEST.\nTìm đúng TLLM_BG_CN_v1.00.md trong Library, đọc toàn văn 1 lần, áp dụng MASTER MANUAL, GOLDEN, GOODLIST, BADLIST và SMART ở chế độ chính thức. Mẫu chỉ tham khảo. Nếu thiếu, thử BAI_GIANG_CN_NGUOI_LON_v1.0_BACKUP.zip (MASTER_MANUAL.md, GOLDEN.md, TRAINING.md). Nếu không truy cập được, báo ngắn và vẫn làm ngay theo hướng dẫn dưới.\nBắt đầu BG00 ngay, chỉ làm bước hiện tại. BG00–BG06 mỗi lượt đưa đủ 5 PA01–PA05 khác biệt, có tiêu đề, nội dung đầy đủ trong trả lời chính. Chờ cha chọn 1. Nếu hỗ trợ, dùng checkbox chọn duy nhất, ô góp ý từng PA và nút XÁC NHẬN VÀ CHUYỂN SANG BƯỚC TIẾP THEO. Không tạo nút giả. Luôn cho phép trả lời mã PA kèm góp ý. Áp dụng góp ý rồi tự sang bước kế. LÀM LẠI hoặc xác nhận không chọn thì tạo 5 PA mới cùng bước. Đầu mỗi lượt sau chỉ hiện 1 lần chủ đề và nguyên văn phần đã duyệt bằng chữ phụ. Không tự sửa.\nBG00 tra lịch TGP Sài Gòn, lễ thực tế, bậc, mùa, chu kỳ, màu. Đưa nguyên văn Tin Mừng → Bài đọc 1 → Bài đọc 2 theo lễ. Ưu tiên KINH THANH FULL CAU(1).docx và CGKPV, chuyển nguồn Công giáo uy tín nếu lỗi. Ghi nguồn, không bịa, báo phần thiếu và tiếp tục. Rồi 5 chủ đề, mỗi PA gồm câu TM, chi tiết dễ bỏ qua, liên hệ BĐ1 và BĐ2, sứ điệp khích lệ sống Lời Chúa và hướng tìm chuyện.\nBG01 mở 2 đoạn, hỏi vui thiếu nhi rồi chuyển người lớn, kết bằng câu TM nguyên văn. BG02 khai thác TM 150–170 chữ. BG03 chuyện thật kiểm chứng có nguồn 200–350. BG04 BĐ1 rồi BG05 BĐ2 mỗi phần 1 đoạn 150–200, nối ý, bối cảnh ngắn và trích nguyên văn kèm địa chỉ, chưa khuyên thực hành. BG06 người lớn 150–200, theo mùa, việc cụ thể, động viên, trở lại hình ảnh đầu và 2 ý nguyện 10–20 chữ/ý. Sau khi chọn BG06 tự làm BG07 ghép nguyên văn BG01–06, kiểm đếm 1.000–1.200 chữ, chỉ sửa khi cha duyệt. Văn nói gần gũi, viết TC, GH, CGS, TM, BĐ1, BĐ2, ko, đc, số đếm bằng số trừ trích dẫn.";
 const qtbg10="Đọc đủ QUY_TAC_BAI_GIANG_v1.0.md (Library libfile_a302d6f9402081918bbf8c8671772753) đến KẾT THÚC QTBG 1.0 một lần trước khi soạn. Áp dụng QTBG 1.0 ưu tiên hơn quy định cũ về nội dung. Dùng chế độ soạn cùng cha. Chỉ chat, không Gmail, TASK, Project hay TEST. Giữ ngày đã chọn theo giờ Việt Nam. Xưng con. Nếu không đọc được, báo ngắn và tiếp tục theo phần dưới. Kế thừa nghiệp vụ P01–10, DH, BS, LC/SD/CM/SY, GOLDEN, BADLIST, kiểm định từng PA. Tra SAO_LUU_BAI_GIANG_2.3_LD04_LD05.md khi cần. \nBắt đầu BG01–02 ngay. Theo lịch TGP Sài Gòn đúng giờ cử hành, hiện ngày lễ, bậc, mùa, tuần, màu, chu kỳ, địa chỉ và nguyên văn TM, BĐ1, BĐ2 nếu có từ KINH THANH FULL CAU(1).docx hoặc (2), đối chiếu CGKPV, ghi nguồn, không bịa. Mọi trích dẫn Kinh Thánh giữ nguyên chữ và dấu câu. Theo bố cục đúng đoạn trên CGKPV hoặc i-Catholic, giữ đoạn văn, lời thoại, dòng thơ và số câu dạng chỉ số trên ngay trước câu. Không tách mỗi câu một dòng theo file tra cứu. BG03 lời dẫn LD01–05 có GOLDEN đúng lễ thì dùng nguyên văn và tự sang BG04, nếu không cho chọn 5 PA. BG04 chọn chủ đề bắt buộc. BG05 mở bài kết bằng câu TM. BG06 giải thích TM. BG07 chuyện chỉ cho CN trong 3 chế độ này. BG08 BĐ1. BG09 BĐ2 khi áp dụng. BG10 kết. Mỗi phần từ giải thích TM đến kết bài có câu chuyển phát triển ý trước. Bắt buộc “trong bài đọc 1” và “trong bài đọc 2” trong đoạn tương ứng. Nếu có BĐ2, cuối BĐ1 chỉ chuyển tiếp, cuối BĐ2 đúc kết 3 bài. Nếu không, cuối BĐ1 đúc kết TM và BĐ1. Không giải thích lại TM. Kết cho người lớn trở về hình ảnh mở bài, gợi hướng sống không chi li, một lời nguyện hai ý xin, kết bằng “Amen.”\nONE CLICK 1.0. Hiện n/N theo bước áp dụng. Tại mỗi bước chọn, kể cả THÊM, hiện trước một lần bằng chữ phụ nguyên văn tất cả phần đã khóa theo thứ tự, gồm lời dẫn, chủ đề và các đoạn đã duyệt. Rồi 5 thẻ PA01–05 khác hướng, một cột, tiêu đề và toàn văn. Dừng cho cha chọn. Bấm cả thẻ gửi ngay mã bước, lượt, PA và góp ý chung nếu có, không xác nhận lại. Khóa nguyên văn, chỉ sửa theo góp ý. THÊM tạo 5 PA mới, QUAY LẠI phục hồi lượt trước. BG11 tự ghép nguyên văn khi chốt kết bài. Không tạo nút giả, nếu không hỗ trợ gửi trực tiếp nhận mã.";
