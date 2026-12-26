@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7fcff">
-<title>TRỢ LÝ LINH MỤC 1.71</title>
+<title>TRỢ LÝ LINH MỤC 1.72</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%22116%22%20height%3D%22116%22%20rx%3D%2223%22%20fill%3D%22%231755A6%22%2F%3E%3Cpath%20d%3D%22M60%2010%20C83%2029%2066%2044%2055%2054%20C47%2062%2048%2068%2051%2073%20C24%2056%2037%2039%2049%2028%20C57%2020%2061%2015%2060%2010Z%20M75%2031%20C95%2053%2072%2066%2063%2078%20C49%2064%2067%2052%2075%2031Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3Cpath%20d%3D%22M22%2068%20Q43%2063%2060%2082%20Q77%2063%2098%2068%20L108%2089%20Q81%2079%2060%2096%20Q39%2079%2012%2089Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cpath%20d%3D%22M12%2095%20Q38%2084%2060%20101%20Q82%2084%20108%2095%20L112%20102%20Q82%2092%2060%20110%20Q38%2092%208%20102Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3C%2Fsvg%3E">
 <style>
 *{box-sizing:border-box}
@@ -199,7 +199,7 @@ body.sorting,body.sorting *{cursor:grabbing!important}
 <body>
 <main>
 <header>
-<h1><span>TRỢ LÝ LINH MỤC</span> <b><button id="appVersion" type="button" aria-haspopup="dialog" aria-controls="appHistory" aria-label="Lịch sử phiên bản v1.71">v1.71</button></b></h1>
+<h1><span>TRỢ LÝ LINH MỤC</span> <b><button id="appVersion" type="button" aria-haspopup="dialog" aria-controls="appHistory" aria-label="Lịch sử phiên bản v1.72">v1.72</button></b></h1>
 
 </header>
 <details class="notice"><summary>Hướng dẫn sử dụng</summary><p>Nhấn nút mang tên chức năng để mở ChatGPT. Nếu nhân viên có PROJECT riêng, nhấn <strong>⚙ Cấu hình</strong> để đặt đường link. Với LỜI DẪN ĐẦU LỄ, BÀI GIẢNG 5G và BÀI GIẢNG CN, chọn ngày lễ rồi bấm tên chức năng. BÀI GIẢNG CN mặc định chọn Chúa Nhật gần nhất từ hôm nay. Bấm số phiên bản để mở lịch sử. Không cần cài tiện ích. Nhấn Enter trong ChatGPT để thực hiện. Các mục đang kiểm thử vẫn có thể sử dụng.</p><p>Kéo thẻ trong cùng danh mục để đổi thứ tự. Trên điện thoại, giữ thẻ 0,4 giây rồi kéo. Thả ngoài vùng thẻ hoặc nhấn Esc để hủy. Thứ tự được lưu riêng trên trình duyệt này. Để chuyển thứ tự và YÊU THÍCH sang thiết bị khác, sao chép liên kết rồi mở ở đó. Liên kết chỉ chứa bố cục tại thời điểm sao chép.<br><button id="copyOrder" type="button">Sao chép liên kết bố cục</button></p></details> 
@@ -236,6 +236,7 @@ body.sorting,body.sorting *{cursor:grabbing!important}
 (()=>{
  // Add new releases here. Keep existing entries.
  const releases=[
+  ['1.72','26/12/2026: Thêm Đọc KPV đầu mục Phụng vụ, mở Kinh Phụng Vụ trong thẻ mới.'],
   ['1.71','26/12/2026: Bài giảng Hôn phối dùng logo PA01 – Thánh giá, đôi nhẫn cưới và hoa ly.'],
   ['1.70','25/12/2026: Bài giảng Hôn phối v1.01 còn 7 bước. Bỏ lời dẫn lễ, liệt kê toàn bộ bài đọc khi đổi hoặc thêm, bỏ nhãn Đã cấu hình trên thẻ Hôn phối.'],
   ['1.69','25/12/2026: Thêm Bài giảng Hôn phối v1.0 FINAL, quy trình 8 bước, ONE CLICK, duyệt từng phần và Word A5.'],
@@ -443,6 +444,16 @@ const state=document.createElement('small');state.textContent=schedule;
 const edit=document.createElement('button');edit.textContent=name;edit.title='Mở trực tiếp TASK '+name;edit.onclick=()=>window.open('https://chatgpt.com/scheduled?automationId='+id+'&automationSource=cloud','_blank','noopener,noreferrer');
 tile.append(icon,state,edit);grid.append(tile);
 }
+const kpvTile=document.createElement('div');
+kpvTile.className='tile ready';
+kpvTile.dataset.favoriteKey='app:kpv';
+kpvTile.dataset.favoriteName='ĐỌC KPV';
+const kpvButton=document.createElement('button');
+kpvButton.textContent='Đọc KPV';
+kpvButton.title='Mở Kinh Phụng Vụ trong thẻ mới';
+kpvButton.onclick=()=>window.open('https://kinhphungvu.onrender.com/','_blank','noopener,noreferrer');
+kpvTile.append(document.createElement('span'),document.createElement('small'),kpvButton);
+$('sections').children[0].querySelector('.grid').prepend(kpvTile);
 const directory=document.createElement('div');directory.className='tile ready';directory.dataset.favoriteKey='app:directory';directory.dataset.favoriteName='LINH MỤC ĐOÀN';
 const directoryIcon=document.createElement('span'),directoryState=document.createElement('small'),directoryButton=document.createElement('button');
 directoryState.textContent='Tổng Giáo phận Sài Gòn';directoryButton.textContent='LINH MỤC ĐOÀN';
@@ -639,6 +650,7 @@ for(const [prefix,template] of [['evening',eveningV103],['sunday',sundayV104],['
   'GIẢI ĐÁP THẮC MẮC':'pa01-05'
  };
  const scriptureArt={
+  'ĐỌC KPV':'pa01-02',
   'CHÚ GIẢI THÁNH KINH':'pa01-02',
   'GIẢI NGHĨA TỪ NGỮ':'pa04-03-logos-lower',
   'TRA CỨU THÁNH KINH':'pa05-04',
@@ -654,6 +666,7 @@ for(const [prefix,template] of [['evening',eveningV103],['sunday',sundayV104],['
   el.replaceChildren(img);
  }
  const cards={
+  'ĐỌC KPV':['Đọc KPV',10],
   'LỜI DẪN ĐẦU LỄ':['Lời dẫn đầu lễ',0],
   'BÀI GIẢNG 5G':['Bài giảng 5G',1],
   'BÀI GIẢNG 18G':['Bài giảng 18G',2],
@@ -905,7 +918,7 @@ for(const [prefix,template] of [['evening',eveningV103],['sunday',sundayV104],['
  host.addEventListener('click',e=>{if(blockClick&&e.detail){e.preventDefault();e.stopImmediatePropagation();blockClick=false}},true);
  window.addEventListener('keydown',e=>{if(e.key==='Escape')finish(false)});
  // Stable transfer IDs. Only append new keys to this table.
- const transferKeys=["employee:LỜI DẪN ĐẦU LỄ", "employee:BÀI GIẢNG 5G", "employee:BÀI GIẢNG 18G", "employee:BÀI GIẢNG CN", "employee:LỜI NGUYỆN TÍN HỮU", "app:lich-ban-le-sinh", "app:giup-le", "app:directory", "employee:GIỜ CHẦU TAIZE", "employee:CÂU CHUYỆN DƯỚI CỜ", "employee:TRÒ CHƠI SINH HOẠT", "employee:BÀI DẠY GIÁO LÝ", "employee:CHÚ GIẢI THÁNH KINH", "employee:GIẢI NGHĨA TỪ NGỮ", "employee:TRA CỨU THÁNH KINH", "employee:GIẢI ĐÁP THẮC MẮC – THÁNH KINH", "employee:TRA CỨU GIÁO LÝ", "employee:TRA CỨU GIÁO LUẬT", "employee:VĂN KIỆN GIÁO HỘI", "employee:GIẢI ĐÁP THẮC MẮC", "task:BÀI GIẢNG HÀNG NGÀY 2.3", "task:AI SOẠN THÔNG BÁO 2.0", "task:CÂU CHUYỆN DƯỚI CỜ 2.1","employee:BÀI GIẢNG THIẾU NHI","employee:BÀI GIẢNG HÔN PHỐI"];
+ const transferKeys=["employee:LỜI DẪN ĐẦU LỄ", "employee:BÀI GIẢNG 5G", "employee:BÀI GIẢNG 18G", "employee:BÀI GIẢNG CN", "employee:LỜI NGUYỆN TÍN HỮU", "app:lich-ban-le-sinh", "app:giup-le", "app:directory", "employee:GIỜ CHẦU TAIZE", "employee:CÂU CHUYỆN DƯỚI CỜ", "employee:TRÒ CHƠI SINH HOẠT", "employee:BÀI DẠY GIÁO LÝ", "employee:CHÚ GIẢI THÁNH KINH", "employee:GIẢI NGHĨA TỪ NGỮ", "employee:TRA CỨU THÁNH KINH", "employee:GIẢI ĐÁP THẮC MẮC – THÁNH KINH", "employee:TRA CỨU GIÁO LÝ", "employee:TRA CỨU GIÁO LUẬT", "employee:VĂN KIỆN GIÁO HỘI", "employee:GIẢI ĐÁP THẮC MẮC", "task:BÀI GIẢNG HÀNG NGÀY 2.3", "task:AI SOẠN THÔNG BÁO 2.0", "task:CÂU CHUYỆN DƯỚI CỜ 2.1","employee:BÀI GIẢNG THIẾU NHI","employee:BÀI GIẢNG HÔN PHỐI", "app:kpv"];
  $('copyOrder').onclick=async()=>{
   const link=location.origin+location.pathname+'#layout1='+lists.map(g=>keys(g).map(k=>transferKeys.indexOf(k).toString(36)).join('.')).join('_');
   try{await navigator.clipboard.writeText(link);notify('Đã sao chép liên kết bố cục.')}
