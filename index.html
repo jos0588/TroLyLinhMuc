@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7fcff">
-<title>TRỢ LÝ LINH MỤC 1.79</title>
+<title>TRỢ LÝ LINH MỤC 1.80</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%22116%22%20height%3D%22116%22%20rx%3D%2223%22%20fill%3D%22%231755A6%22%2F%3E%3Cpath%20d%3D%22M60%2010%20C83%2029%2066%2044%2055%2054%20C47%2062%2048%2068%2051%2073%20C24%2056%2037%2039%2049%2028%20C57%2020%2061%2015%2060%2010Z%20M75%2031%20C95%2053%2072%2066%2063%2078%20C49%2064%2067%2052%2075%2031Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3Cpath%20d%3D%22M22%2068%20Q43%2063%2060%2082%20Q77%2063%2098%2068%20L108%2089%20Q81%2079%2060%2096%20Q39%2079%2012%2089Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cpath%20d%3D%22M12%2095%20Q38%2084%2060%20101%20Q82%2084%20108%2095%20L112%20102%20Q82%2092%2060%20110%20Q38%2092%208%20102Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3C%2Fsvg%3E">
 <style>
 *{box-sizing:border-box}
@@ -199,7 +199,7 @@ body.sorting,body.sorting *{cursor:grabbing!important}
 <body>
 <main>
 <header>
-<h1><span>TRỢ LÝ LINH MỤC</span> <b><button id="appVersion" type="button" aria-haspopup="dialog" aria-controls="appHistory" aria-label="Lịch sử phiên bản v1.79">v1.79</button></b></h1>
+<h1><span>TRỢ LÝ LINH MỤC</span> <b><button id="appVersion" type="button" aria-haspopup="dialog" aria-controls="appHistory" aria-label="Lịch sử phiên bản v1.80">v1.80</button></b></h1>
 
 </header>
 <details class="notice"><summary>Hướng dẫn sử dụng</summary><p>Nhấn nút mang tên chức năng để mở ChatGPT. Nếu nhân viên có PROJECT riêng, nhấn <strong>⚙ Cấu hình</strong> để đặt đường link. Với LỜI DẪN ĐẦU LỄ, BÀI GIẢNG 5G và BÀI GIẢNG CN, chọn ngày lễ rồi bấm tên chức năng. BÀI GIẢNG CN mặc định chọn Chúa Nhật gần nhất từ hôm nay. Bấm số phiên bản để mở lịch sử. Không cần cài tiện ích. Nhấn Enter trong ChatGPT để thực hiện. Các mục đang kiểm thử vẫn có thể sử dụng.</p><p>Kéo thẻ trong cùng danh mục để đổi thứ tự. Trên điện thoại, giữ thẻ 0,4 giây rồi kéo. Thả ngoài vùng thẻ hoặc nhấn Esc để hủy. Thứ tự được lưu riêng trên trình duyệt này. Để chuyển thứ tự và YÊU THÍCH sang thiết bị khác, sao chép liên kết rồi mở ở đó. Liên kết chỉ chứa bố cục tại thời điểm sao chép.<br><button id="copyOrder" type="button">Sao chép liên kết bố cục</button></p></details> 
@@ -236,6 +236,7 @@ body.sorting,body.sorting *{cursor:grabbing!important}
 (()=>{
  // Add new releases here. Keep existing entries.
  const releases=[
+  ['1.80','29/12/2026: HOTFIX khởi tạo danh mục sau nâng cấp BNGS; di trú cấu hình theo khóa tên ổn định, giữ URL/cấu hình tùy chỉnh; liên kết nút soạn theo đúng phiên bản hiện hành. Giữ toàn bộ GOLDEN, chức năng và TASK v2.5.'],
   ['1.79','29/12/2026: BNGS – 7 GOLDEN, 6 GOODLIST; SMART TEST 1.3 tóm tắt từng bài đọc. Lời dẫn v1.04, 5G v2.05, 18G v1.05, CN v1.06, Thiếu nhi v1.06 (giữ quy tắc riêng), TASK v2.5. Không đổi Hôn phối hoặc nghiệp vụ khác.'],
   ['1.78','29/12/2026: QTBG 1.2 – bổ sung nguồn tư tưởng cho bước chọn chủ đề: 1 PA Giáo hoàng, 4 PA chú giải Công giáo; BĐ1/BĐ2 củng cố Tin Mừng. 5G v2.04, 18G v1.04, CN v1.05, Thiếu nhi v1.05, Hôn phối v1.02 (bản phát hành), TASK v2.4. Giữ nguyên các bước khác.'],
   ['1.77',"27/12/2026: Bài giảng thiếu nhi v1.04 – BGTN10A GỢI Ý KỂ CHUYỆN: đọc toàn bài đã khóa, 10 PA tối đa 100 chữ, ba cấp độ thu hút – kịch tính – cao trào nối nhân quả; bốn nút ONE CLICK theo thể loại, tránh trùng, trước xuất Word."],
@@ -360,13 +361,17 @@ defaults[itemKey(taize)].url="https://chatgpt.com/g/g-p-6b16cbdbe99c8191af075244
 original[itemKey(taize)]={...defaults[itemKey(taize)]};
 // Migrate only known shipped prompts; keep custom prompts and all saved URLs.
 const topicMigrations=[
- [homilyV204,[homilyV203,homilyV202,homilyV201,homilyV200,homilyV102,homilyV101]],
- [eveningV104,[eveningV103,eveningV102,eveningV101,eveningV100]],
- [sundayV105,[sundayV104,sundayV103,sundayV102,sundayV101,sundayV100]],
- [kidsV105,[kidsV104,kidsV103,kidsV102,kidsV101,kidsFinal,kidsBeta]],
- [weddingV102,[weddingV101,weddingV100]]
+ ['BÀI GIẢNG 5G',homilyV205,[homilyV204,homilyV203,homilyV202,homilyV201,homilyV200,homilyV102,homilyV101]],
+ ['BÀI GIẢNG 18G',eveningV105,[eveningV104,eveningV103,eveningV102,eveningV101,eveningV100]],
+ ['BÀI GIẢNG CN',sundayV106,[sundayV105,sundayV104,sundayV103,sundayV102,sundayV101,sundayV100]],
+ ['BÀI GIẢNG THIẾU NHI',kidsV106,[kidsV105,kidsV104,kidsV103,kidsV102,kidsV101,kidsFinal,kidsBeta]],
+ ['BÀI GIẢNG HÔN PHỐI',weddingV102,[weddingV101,weddingV100]]
 ];
-for(const [next,prior] of topicMigrations){const key=itemKey(all.find(i=>i[2]===next));for(const data of [original,config]){const entry=data[key];if(entry&&prior.includes(entry.prompt))entry.prompt=next;}}
+const introMigrations=[['LỜI DẪN ĐẦU LỄ',introV104,[introV103,introV102]]];
+for(const [key,next,prior] of [...topicMigrations,...introMigrations]){
+ if(!Object.hasOwn(defaults,key))continue;
+ for(const data of [original,config]){const entry=data[key];if(entry&&prior.includes(entry.prompt))entry.prompt=next;}
+}
 // Migrate only the previous shipped Taize prompt; preserve custom prompts and URLs.
 if(config[itemKey(taize)]?.prompt===taizeV102||config[itemKey(taize)]?.prompt===taizeV101||config[itemKey(taize)]?.prompt===taizeV100||config[itemKey(taize)]?.prompt==="Thực hiện GIỜ CHẦU TAIZE cho kỳ tổ chức tiếp theo trong PROJECT [TLLM] GIỜ CHẦU TAIZE.\n\nĐọc đầy đủ 3 tài liệu chính thức hiện hành trong Sources: MASTER MANUAL, GOLDEN OUTPUT và GOLDEN TEMPLATE; nếu không truy cập được, báo rõ và dừng.\n\nThực hiện tuần tự 5 bước, bắt đầu BƯỚC 1, có nút chọn dưới từng phương án, chờ lựa chọn trước khi chuyển bước.\n\nSau BƯỚC 5, sao chép trực tiếp GOLDEN TEMPLATE để xuất Word đủ 12 đề mục, bảo toàn font nhúng, Styles, Heading, Bullet, Numbering, khổ giấy, lề, Header, Footer và hình ảnh.\n\nGiữ nguyên nội dung đã chọn, kiểm chứng nguồn, kiểm đếm, kiểm tra tính toàn vẹn của định dạng, render và kiểm tra trực quan trước khi giao file.\n\nTuân thủ toàn bộ quy tắc chuyên môn trong MASTER MANUAL hiện hành. Không huấn luyện lại, không đổi tên PROJECT.")config[itemKey(taize)]={...config[itemKey(taize)],prompt:taize[2]};
 function persist(){try{localStorage.setItem('tlm-original-v116',JSON.stringify(original));localStorage.setItem('tlm-config',JSON.stringify(config));return true}catch{return false}}
@@ -374,7 +379,7 @@ persist();
 function valid(s){try{const u=new URL(s);return u.origin==='https://chatgpt.com'&&!u.username&&!u.password}catch{return false}}
 function baseline(item){const k=itemKey(item);return original[k]||defaults[k]}
 function current(item){const k=itemKey(item);return {...baseline(item),...config[k]}}
-function effectivePrompt(item,c){if(item[1]==='BÀI GIẢNG THIẾU NHI')return kidsV105;const prompt=typeof c?.prompt==='string'?c.prompt:baseline(item).prompt;return topicMigrations.some(([next])=>item[2]===next)?applyTopic12(prompt):prompt}
+function effectivePrompt(item,c){if(item[1]==='BÀI GIẢNG THIẾU NHI')return kidsV106;const prompt=typeof c?.prompt==='string'?c.prompt:baseline(item).prompt;return topicMigrations.some(([key])=>itemKey(item)===key)?applyTopic12(prompt):prompt}
 function previewTaize(){
  $('tzCopyBox').hidden=active!==taize;
  if(active===taize){$('tzCopy').textContent='Sao chép prompt tháng '+monthText();$('tzResolved').value=taizePrompt($('prompt').value)}
@@ -585,7 +590,7 @@ const input=$('homilyDate'),label=$('homilyLabel');
 const vnToday=()=>new Date(Date.now()+25200000).toISOString().slice(0,10);
 function renderDate(){const d=input.value||vnToday();input.value=d;label.textContent=dateWithWeekday(d);}
 input.value=vnToday();renderDate();input.addEventListener('change',renderDate);input.addEventListener('click',()=>{try{input.showPicker()}catch{}});
-$('homilyGo').onclick=()=>{renderDate();const prompt=homilyV203.replace('[DATE]',dateWithWeekday(input.value));window.open(taskUrl({url:'',prompt}),'_blank','noopener,noreferrer')};
+$('homilyGo').onclick=()=>{renderDate();const prompt=homilyV205.replace('[DATE]',dateWithWeekday(input.value));window.open(taskUrl({url:'',prompt}),'_blank','noopener,noreferrer')};
 window.addEventListener('pageshow',renderDate);
 }
 
@@ -598,7 +603,7 @@ $('introGo').onclick=()=>{renderDate();const prompt=all.find(item=>item[1]==='L�
 window.addEventListener('pageshow',renderDate);
 }
 
-for(const [prefix,template] of [['evening',eveningV103],['sunday',sundayV104],['kids',kidsV103],['prayer',prayerV102]]){
+for(const [prefix,template] of [['evening',eveningV105],['sunday',sundayV106],['kids',kidsV106],['prayer',prayerV102]]){
  const input=$(prefix+'Date'),label=$(prefix+'Label');
  function sundayDefault(){
   const vn=new Date(Date.now()+7*3600000);
