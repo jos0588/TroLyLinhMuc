@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7fcff">
-<title>TRỢ LÝ LINH MỤC 1.85</title>
+<title>TRỢ LÝ LINH MỤC 1.86</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%22116%22%20height%3D%22116%22%20rx%3D%2223%22%20fill%3D%22%231755A6%22%2F%3E%3Cpath%20d%3D%22M60%2010%20C83%2029%2066%2044%2055%2054%20C47%2062%2048%2068%2051%2073%20C24%2056%2037%2039%2049%2028%20C57%2020%2061%2015%2060%2010Z%20M75%2031%20C95%2053%2072%2066%2063%2078%20C49%2064%2067%2052%2075%2031Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3Cpath%20d%3D%22M22%2068%20Q43%2063%2060%2082%20Q77%2063%2098%2068%20L108%2089%20Q81%2079%2060%2096%20Q39%2079%2012%2089Z%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Cpath%20d%3D%22M12%2095%20Q38%2084%2060%20101%20Q82%2084%20108%2095%20L112%20102%20Q82%2092%2060%20110%20Q38%2092%208%20102Z%22%20fill%3D%22%23FFD43B%22%2F%3E%3C%2Fsvg%3E">
 <style>
 *{box-sizing:border-box}
@@ -202,7 +202,7 @@ body.sorting,body.sorting *{cursor:grabbing!important}
 <body>
 <main>
 <header>
-<h1><span>TRỢ LÝ LINH MỤC</span> <b><button id="appVersion" type="button" aria-haspopup="dialog" aria-controls="appHistory" aria-label="Lịch sử phiên bản v1.85">v1.85</button></b></h1>
+<h1><span>TRỢ LÝ LINH MỤC</span> <b><button id="appVersion" type="button" aria-haspopup="dialog" aria-controls="appHistory" aria-label="Lịch sử phiên bản v1.86">v1.86</button></b></h1>
 
 </header>
 <details class="notice"><summary>Hướng dẫn sử dụng</summary><p>Nhấn nút mang tên chức năng để mở ChatGPT. Nếu nhân viên có PROJECT riêng, nhấn <strong>⚙ Cấu hình</strong> để đặt đường link. Với LỜI DẪN ĐẦU LỄ, BÀI GIẢNG 5G và BÀI GIẢNG CN, chọn ngày lễ rồi bấm tên chức năng. BÀI GIẢNG CN mặc định chọn Chúa Nhật gần nhất từ hôm nay. Bấm số phiên bản để mở lịch sử. Không cần cài tiện ích. Nhấn Enter trong ChatGPT để thực hiện. Các mục đang kiểm thử vẫn có thể sử dụng.</p><p>Kéo thẻ trong cùng danh mục để đổi thứ tự. Trên điện thoại, giữ thẻ 0,4 giây rồi kéo. Thả ngoài vùng thẻ hoặc nhấn Esc để hủy. Thứ tự được lưu riêng trên trình duyệt này. Để chuyển thứ tự và YÊU THÍCH sang thiết bị khác, sao chép liên kết rồi mở ở đó. Liên kết chỉ chứa bố cục tại thời điểm sao chép.<br><button id="copyOrder" type="button">Sao chép liên kết bố cục</button></p></details> 
@@ -239,6 +239,7 @@ body.sorting,body.sorting *{cursor:grabbing!important}
 (()=>{
  // Add new releases here. Keep existing entries.
  const releases=[
+  ['1.86','29/12/2026 · BẢN VĂN KINH THÁNH 2.01. Toàn bộ mục trích Lời Chúa và TASK 2.08 dùng KINH_THANH_FULL_CAU_v2.0.md. Giữ nguồn lịch, bố cục phụng vụ và quy trình soạn.'],
   ['1.85','29/12/2026 · SMART RECOMMENDATION v1.04 học từ bản duyệt trước Word. 5G v2.09, 18G v1.09, CN và Thiếu nhi v1.10, Hôn phối v1.04.'],
   ['1.84','29/12/2026 · CT07 kiểm riêng từng PA trước khi hiển thị. 5G v2.08, 18G v1.08, CN v1.09, Thiếu nhi v1.09, Hôn phối v1.03. Giữ nguyên QTBG 1.2 và số bước.'],
   ['1.83','29/12/2026 · Bấm số phiên bản trong TỰ ĐỘNG để xem NHẬT KÝ. Bổ sung lịch sử BÀI GIẢNG HÀNG NGÀY từ v2.0 đến v2.7. Hai mục còn lại bắt đầu ghi từ lần nâng cấp tới.'],
@@ -444,7 +445,7 @@ $('warning').addEventListener('cancel',()=>{pending=null});
 $('confirmChange').onclick=()=>{const p=pending;pending=null;$('warning').close();if(p)commit(p.next,p.go)};
 $('restore').onclick=restore;
 function copyPrompt(s){if(navigator.clipboard?.writeText){navigator.clipboard.writeText(s).then(()=>$('status').textContent='Đã sao chép câu lệnh. Dán và gửi trong Project.').catch(()=>$('status').textContent='Chưa sao chép được: hãy chọn và sao chép câu lệnh thủ công.')}else{$('prompt').focus();$('prompt').select();$('status').textContent='Hãy sao chép phần câu lệnh đã chọn rồi dán và gửi trong Project.'}}
-const scriptureRule="BẢN VĂN KINH THÁNH 2.0 — Thay mọi chỉ dẫn nguồn cũ khi trích Lời Chúa. KHÔNG BAO GIỜ ĐƯỢC PHÉP THIẾU BẢN VĂN KINH THÁNH. Lấy nguyên văn từ KINH THANH FULL CAU(2).docx trong Library (libfile_2f156fbf5ac08191ae48e5e33fd443a6), dự phòng (1) hoặc SMART BACKUP cùng bản. Tìm địa chỉ rồi đọc đủ từng khoảng, kể cả qua trang. Đối chiếu đúng lễ trên https://i-catholic.org/lich-phung-vu/YYYY-MM-DD để chia đoạn, đặt số câu dạng chỉ số trên và bổ sung đúng lời mở đầu phụng vụ đã xác minh nếu thiếu, không lặp, không thay chữ của file. Ghi rõ nguồn. Kiểm đủ từng câu và phần câu bắt buộc. Không dùng tóm tắt hay liên kết thay toàn văn. Nếu thiếu, tự tra tiếp, không bịa. Khi chưa đủ, báo rõ phần thiếu, không chốt, xuất hoặc gửi bản thiếu.";
+const scriptureRule="BẢN VĂN KINH THÁNH 2.01 · Khi cần trích Kinh Thánh, kể cả trong các bước tiếp theo, ưu tiên chỉ dẫn này hơn tài liệu, mẫu và nguồn cũ. Lấy nguyên văn duy nhất từ KINH_THANH_FULL_CAU_v2.0.md (Library libfile_daa0e350973481919801231cf7195265). Tìm đúng mã in đậm như **Ga 3,16**, đọc đủ khoảng cần dùng, bỏ định dạng Markdown và ghi chú 〔 〕. Phân biệt Et 1,1đ, Đn 3,24* và Đn 3,24. Tra ghi chú câu gộp. Không tự điền câu trống. Chỉ dùng SMART BACKUP nếu có đúng bản Markdown v2.0 và báo khi dùng. Với bài phụng vụ, đối chiếu đúng lễ trên https://i-catholic.org/lich-phung-vu/YYYY-MM-DD để chia đoạn, đặt số câu dạng chỉ số trên và bổ sung đúng lời mở đầu phụng vụ đã xác minh nếu thiếu, không lặp, không thay chữ của file. Ghi rõ nguồn. Kiểm đủ từng câu và phần câu bắt buộc. Không dùng tóm tắt hay liên kết thay toàn văn. Nếu thiếu, tra lại đúng bản, không bịa. Khi chưa đủ, báo rõ phần thiếu, không chốt, xuất hoặc gửi bản thiếu.";
 // Apply at launch so saved templates and version snapshots remain intact.
 const homilyWordRule="Khi cha chọn WORD, mọi bài giảng dùng duy nhất bản sao MAU BAI GIANG A5.dotx (Library libfile_dd80bfdc98b881918e80ec300a6a25f8), xuất .docx A5 theo QTBG BG11, thay mọi chỉ dẫn mẫu cũ. Thay toàn bộ ví dụ. Tiêu đề, bảng (mùa, tuần 2 chữ số hoặc – nếu không xác định, ngày, địa chỉ TM, đối tượng). Quy tắc ô NGÀY ghi THỨ 2 đến THỨ 7 theo ngày phụng vụ của bài giảng. Với Chúa Nhật, ghi CN (A), CN (B) hoặc CN (C) theo đúng chu kỳ bài đọc của Chúa Nhật đang cử hành, kể cả lễ chiều thứ Bảy cử hành theo Chúa Nhật. Xác định năm phụng vụ theo lịch, lưu ý đổi chu kỳ từ Chúa Nhật I Mùa Vọng. Riêng lễ cố định theo ngày và bản lễ riêng theo ngày (như 17–24/12 Mùa Vọng khi dùng bản văn theo ngày) chỉ ghi dd/mm, kể cả khi trùng Chúa Nhật nếu cử hành chính lễ cố định. Câu Lời Chúa chủ đề cha duyệt riêng (thiếu thì hỏi, không tự lấy câu kết mở bài), DẪN, bài giảng. Giữ [K] đúng 2 lần ở đầu mở bài và đầu kết bài. Giữ kiểu, bảng, dấu đầu dòng. Kiểm từng trang.";
 function homilyWordPrompt(prompt){
@@ -459,6 +460,10 @@ function scripturePrompt(prompt){
   .replaceAll('Ưu tiên KINH THANH FULL CAU(1).docx và CGKPV, chuyển nguồn Công giáo uy tín nếu lỗi.','Áp dụng BẢN VĂN KINH THÁNH 2.0.')
   .replaceAll('đối chiếu nguyên văn CGKPV trong Library và GOLDEN','kiểm tra bản văn theo quy tắc dưới đây và đối chiếu GOLDEN trong Library')
   .replaceAll('Truy xuất nguyên văn Lời Chúa từ file CGKPV trong Library','Truy xuất nguyên văn Lời Chúa theo quy tắc dưới đây')
+  .replaceAll('KINH THANH FULL CAU(2).docx libfile_2f156fbf5ac08191ae48e5e33fd443a6','theo nguồn Markdown bên dưới')
+  .replace(/KINH[ _]TH[AÁ]NH[ _]FULL[ _]C[AÂ]U(?:\([12]\))?\.docx/giu,'KINH_THANH_FULL_CAU_v2.0.md')
+  .replace(/libfile_(?:2f156fbf5ac08191ae48e5e33fd443a6|53e4ebfdfe3481918f72b6c0d5f2dfe0|ed3c5539f4088191950110baab460432)/g,'libfile_daa0e350973481919801231cf7195265')
+  .replace(/BẢN VĂN KINH THÁNH 2\.0(?!\d)/g,'BẢN VĂN KINH THÁNH 2.01')
   +'\n'+scriptureRule;
 }
 function taskUrl(c){const u=new URL(c.url&&valid(c.url)?c.url:'https://chatgpt.com/');u.pathname=u.pathname.replace(/\/c\/[^/]+\/?$/,'');u.search='';u.hash='';u.searchParams.set('q',c.template?c.prompt:scripturePrompt(c.prompt));return u.toString()}
@@ -531,7 +536,7 @@ for(const [symbol,name,schedule,id] of [
 const tile=document.createElement('div');tile.className='tile ready';tile.dataset.favoriteKey='task:'+name;tile.dataset.favoriteName=name;
 const icon=document.createElement('span');icon.style.fontSize='30px';icon.textContent=symbol;
 const state=document.createElement('small');state.textContent=schedule;
-const edit=document.createElement('button');edit.textContent=name==='BÀI GIẢNG HÀNG NGÀY 2.3'?'BÀI GIẢNG HÀNG NGÀY 2.7':name;edit.title='Mở trực tiếp TASK '+edit.textContent;edit.onclick=()=>window.open('https://chatgpt.com/scheduled?automationId='+id+'&automationSource=cloud','_blank','noopener,noreferrer');
+const edit=document.createElement('button');edit.textContent=name==='BÀI GIẢNG HÀNG NGÀY 2.3'?'BÀI GIẢNG HÀNG NGÀY 2.08':name;edit.title='Mở trực tiếp TASK '+edit.textContent;edit.onclick=()=>window.open('https://chatgpt.com/scheduled?automationId='+id+'&automationSource=cloud','_blank','noopener,noreferrer');
 tile.append(icon,state,edit);grid.append(tile);
 }
 const kpvTile=document.createElement('div');
@@ -584,6 +589,7 @@ const versionHistory=Object.freeze(Object.fromEntries(Object.entries({"ĐỌC KP
  // Prepend one entry per new task version. Keep stable saved favorite keys.
  const taskJournal={
   'task:BÀI GIẢNG HÀNG NGÀY 2.3':[
+   ['v2.08','29/12/2026','Trích Kinh Thánh từ KINH_THANH_FULL_CAU_v2.0.md cho cả bài tự động và soạn lại.'],
    ['v2.7','29/12/2026','Mỗi tệp LD01–LD06 chứa đủ quy tắc và mẫu dùng riêng. LD02 tích hợp kho GOLDEN và từ điển.'],
    ['v2.6','29/12/2026','Chuyển bước soạn lời dẫn và nút soạn lại sang bộ Markdown LD01–LD06. Ưu tiên LD04 v2.1 cho Bát Nhật Giáng Sinh.'],
    ['v2.5','29/12/2026','Bổ sung 7 lời dẫn GOLDEN cho Bát Nhật Giáng Sinh. Kiểm tra đúng bản lễ khi soạn, kiểm định và soạn lại.'],
@@ -807,7 +813,7 @@ for(const [prefix,template] of [['evening',eveningV109],['sunday',sundayV110],['
   'TRA CỨU GIÁO LUẬT':['Tra cứu giáo luật',15],
   'VĂN KIỆN GIÁO HỘI':['Văn kiện Giáo hội',16],
   'GIẢI ĐÁP THẮC MẮC':['Giải đáp thắc mắc',17],
-  'BÀI GIẢNG HÀNG NGÀY 2.3':['BÀI GIẢNG HÀNG NGÀY','pa03-02','v2.7'],
+  'BÀI GIẢNG HÀNG NGÀY 2.3':['BÀI GIẢNG HÀNG NGÀY','pa03-02','v2.08'],
   'AI SOẠN THÔNG BÁO 2.0':['THÔNG BÁO HÀNG TUẦN','pa03-03','v2.0'],
   'CÂU CHUYỆN DƯỚI CỜ 2.1':['CÂU CHUYỆN DƯỚI CỜ','pa04-04','v2.1'],
   'LINH MỤC ĐOÀN':['Linh mục đoàn',18]
