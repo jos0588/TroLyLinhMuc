@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<script src="scope.js"></script><style>html:not(.pc-generation-started) #overnight-warning-banner,html:not(.pc-generation-started) #duplicate-warning-container,html:not(.pc-generation-started) #top-alert-banner,html:not(.pc-generation-started) #final-warnings-card,html:not(.pc-generation-started) #afternoon-month-warnings,html:not(.pc-generation-started) #morning-month-warnings,html:not(.pc-generation-started) #wz-special-link{display:none!important}</style>
+<script src="calendar.js"></script><script src="scope.js"></script><style>html:not(.pc-generation-started) #overnight-warning-banner,html:not(.pc-generation-started) #duplicate-warning-container,html:not(.pc-generation-started) #top-alert-banner,html:not(.pc-generation-started) #final-warnings-card,html:not(.pc-generation-started) #afternoon-month-warnings,html:not(.pc-generation-started) #morning-month-warnings,html:not(.pc-generation-started) #wz-special-link{display:none!important}</style>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CHIA LỊCH GIÚP LỄ 5.00</title>
+  <title>CHIA LỊCH GIÚP LỄ 5.01</title>
   <!-- Local Tailwind CSS -->
   <script src="tailwind.js"></script>
   <!-- Local SheetJS (xlsx) for Excel Parsing & Template Generation -->
@@ -159,7 +159,7 @@ if(!window.XLSX?.write||!window.XLSX?.read||!window.plannerStore){
           ✝️
         </div>
         <div>
-          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">CHIA LỊCH GIÚP LỄ 5.00</h1>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">CHIA LỊCH GIÚP LỄ 5.01</h1>
           <p class="text-xs sm:text-sm text-amber-100">Áp dụng cho giúp lễ bao gồm cả nam lẫn nữ - Tự động cân bằng phiên giúp lễ - Xuất kết quả Excel</p>
         </div>
       </div>
@@ -3993,7 +3993,7 @@ function settingSnapshot(){return{config:g.config,frozen:g.frozen,signature:g.si
 function load(){try{let v=JSON.parse(plannerStorage.getItem(KEY));if(v&&validConfig(v.config)){g.config=v.config;g.frozen=v.frozen;g.signature=v.signature}}catch{}if(!g.config)g.config=defaults();sundayStartDate=g.config.start;sundayWeeksCount=g.config.weeks;if(!g.frozen&&K.some(k=>Object.keys(source(k)||{}).length))g.frozen=copy(g.config)}
 function persist(){if(window.cellStartup?.pending||plannerStore.locked)return;plannerStorage.setItem(KEY,JSON.stringify(settingSnapshot()))}
 function validConfig(c){if(!c||!dt(c.start)||![0,1].includes(dt(c.start).getDay())||![4,5].includes(c.weeks))return false;for(const key of ['morning','evening','sunday'])if(!Array.isArray(c[key])||c[key].length>40||c[key].some(r=>!r||typeof r.id!=='string'||!/^[-\w]+$/.test(r.id)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time)||!Number.isInteger(r.people)||r.people<1||r.people>100))return false;return Array.isArray(c.requests)&&c.requests.length<300&&c.requests.every(r=>r&&typeof r.id==='string'&&/^[-\w]+$/.test(r.id)&&(r.type!=='change'||typeof r.source==='string'&&/^[-\w]+$/.test(r.source))&&['add','change'].includes(r.type)&&Number.isInteger(r.day)&&r.day>=1&&r.day<=6&&/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time)&&Number.isInteger(r.people)&&r.people>0&&r.people<=100)}
-g.daily=(day,c=g.config)=>{let rows=(day===0?c.sunday.map((r,i)=>({...r,kind:'sunday',label:'Lễ '+(i+1),shift:'CN_'+r.time.replace(':','g'),key:r.time})):['morning','evening'].flatMap(k=>c[k].map((r,i)=>({...r,kind:k==='morning'?'morning':'afternoon',label:(k==='morning'?'Sáng':'Chiều')+(c[k].length>1?' '+(i+1):''),shift:i===0?'T'+(day+1)+(k==='morning'?'_Sang':'_Chieu'):'G_'+day+'_'+r.id,key:'T'+(day+1)+(i===0?'':'__'+r.id)}))));for(const q of c.requests.filter(r=>r.day===day)){if(q.type==='change'){const r=rows.find(r=>r.id===q.source);if(r)Object.assign(r,{time:q.time,people:q.people,special:true})}else rows.push({...q,kind:+q.time.slice(0,2)<12?'morning':'afternoon',label:'Lễ thêm',shift:'G_'+day+'_'+q.id,key:'T'+(day+1)+'__'+q.id,special:true})}rows.sort((a,b)=>a.time.localeCompare(b.time));const morning=rows.filter(r=>r.kind==='morning'||r.kind==='sunday'&&r.time<'12:00'),afternoon=rows.filter(r=>r.kind==='afternoon'||r.kind==='sunday'&&r.time>='12:00');const ordinal={};for(const r of rows){r.order=(ordinal[r.kind]||0)+1;ordinal[r.kind]=r.order;r.ruleKey=day+'|'+r.kind+'|'+r.order;r.firstMorning=r===morning[0];r.lastAfternoon=r===afternoon.at(-1);r.lastSunday=day===0&&r===rows.at(-1);if(day===0)r.label='Lễ '+r.order}return rows};
+g.daily=dailyServices;
 g.jobs=(c=g.frozen||g.config)=>{let jobs=[];for(let n=0;n<c.weeks*7;n++){let date=dayadd(c.start,n),day=dt(date).getDay(),w=Math.floor(n/7)+1;for(const r of g.daily(day,c))jobs.push({...r,date,day,w,need:r.people,uid:w+'|'+r.kind+'|'+r.key,ids:((source(r.kind)[w]||{})[r.key]||[]).slice()})}return jobs};
 g.signatureNow=()=>JSON.stringify([g.config,servers.map(s=>[s.id,s.name,s.gender,g.heightGroupOf(s)]),busyMap]);
 // Canonical groups: 0 THẤP, 1 T.BÌNH, 2 CAO; missing or invalid stays unknown.
@@ -4584,7 +4584,7 @@ const oldSearch=setGlobalSearch;setGlobalSearch=function(i,v){searchNames[i]=v;d
 renderAll=function(){if(!g.ready)return;g.busy();if(CELL)wzRender();else if(typeof pcShowReview==='function')void 0;g.results();updateHistoryButtons()};
 if(CELL){const resetBefore=cellResetPlannerMemory;cellResetPlannerMemory=function(){resetBefore();g.config=defaults();g.frozen=null;g.signature=null;plannerStorage.removeItem(KEY)}};
 g.resetForFresh=()=>{g.config=defaults();g.frozen=null;g.signature=null};g.reloadSettings=()=>{sundayStartDate=plannerStorage.getItem('altar_sunday_start_date')||sundayStartDate;g.config=null;g.frozen=null;g.signature=null;load()};
-load();window.addEventListener('DOMContentLoaded',()=>{load();const subtitle='Lịch giúp lễ nam/nữ - Tự động cân bằng phiên giúp lễ - Xuất kết quả Excel';for(const h of document.querySelectorAll('header h1')){h.textContent='CHIA LỊCH GIÚP LỄ 5.00';const p=h.parentElement.querySelector('p');if(p)p.textContent=subtitle}document.title='CHIA LỊCH GIÚP LỄ 5.00';
+load();window.addEventListener('DOMContentLoaded',()=>{load();const subtitle='Lịch giúp lễ nam/nữ - Tự động cân bằng phiên giúp lễ - Xuất kết quả Excel';for(const h of document.querySelectorAll('header h1')){h.textContent='CHIA LỊCH GIÚP LỄ 5.01';const p=h.parentElement.querySelector('p');if(p)p.textContent=subtitle}document.title='CHIA LỊCH GIÚP LỄ 5.01';
 if(CELL){const one=document.querySelector('[data-wz-step="1"]');one.innerHTML='<div class="wz-box">'+prep()+'</div>';const busy=document.querySelector('[data-wz-step="3"]'),datePanel=document.querySelector('[data-wz-step="4"]');busy.dataset.wzStep='4';datePanel.dataset.wzStep='3';busy.before(datePanel);datePanel.innerHTML='<div id="g-setup"></div>';document.querySelector('[data-wz-step="2"] details summary').textContent='Danh sách hiện có';const sample=document.querySelector('[data-wz-step="2"] button[onclick="downloadExcelTemplate()"]');sample?.remove();document.querySelector('[data-wz-step="2"] button[onclick*="standalone-excel-input"]').textContent='↑ Tải lên DANH SÁCH và LỊCH BẬN';}else{document.getElementById('pc-guide-1').innerHTML=prep();const busy=document.getElementById('pc-guide-3'),dates=document.getElementById('pc-guide-4');busy.before(dates);dates.querySelector('h2').innerHTML='<span>3</span> Chọn thời gian và giờ lễ';busy.querySelector('h2').innerHTML='<span>4</span> Lịch bận';[...dates.children].slice(1).forEach(el=>el.hidden=true);dates.insertAdjacentHTML('beforeend','<div id="g-setup"></div>');document.querySelector('#pc-guide-2 button[onclick="downloadExcelTemplate()"]')?.remove();document.querySelector('#pc-guide-2 button[onclick*="standalone-excel-input"]').textContent='Tải lên DANH SÁCH và LỊCH BẬN';document.querySelector('#matrix-tbody').closest('table').parentElement.hidden=true;busy.insertAdjacentHTML('beforeend','<div id="g-busy-pc"></div>');for(const kind of ['final',...K]){const tab=document.getElementById('tab-'+kind);[...tab.children].forEach(el=>el.hidden=true);tab.insertAdjacentHTML('beforeend','<div id="g-result-'+kind+'"></div>')}}
 document.body.insertAdjacentHTML('beforeend','<dialog id="g-editor"><div id="g-editor-content"></div></dialog>');g.ready=true;if(CELL)wzRenderBusy=g.busy;g.setup();renderAll();historyCurrent=captureHistory();
 if(!window.cellStartup?.pending)persist();});
@@ -4633,7 +4633,7 @@ body>main.four-main{display:grid;grid-template-columns:270px minmax(0,1fr);align
  const btn=(label,fn,cls='')=>{const b=el('button',cls,label);b.type='button';b.onclick=fn;return b};
  const panels=[2,4,3,5].map(i=>$('pc-guide-'+i)),results=$('pc-results'),launch=$('start-schedule-button'),nav=el('aside','four-nav'),work=el('div','four-work'),top=el('div','four-top'),links=el('div','four-links'),foot=el('div','four-foot'),list=el('div','four-list'),busy=el('div','four-mobile'),summary=el('div','merged-view');
  let page=0,person=0,kind='morning',query='';
- const mast=document.querySelector('body>header');mast.className='four-head';mast.innerHTML='<a href="#" onclick="parent.home();return false">← Quản lý lễ sinh</a><h1>CHIA LỊCH GIÚP LỄ <small>5.00</small></h1>';
+ const mast=document.querySelector('body>header');mast.className='four-head';mast.innerHTML='<a href="#" onclick="parent.home();return false">← Quản lý lễ sinh</a><h1>CHIA LỊCH GIÚP LỄ <small>5.01</small></h1>';
  const tabs=document.querySelector('.pc-main-tabs');tabs.closest('.sticky')?.classList.add('four-original');tabs.hidden=true;
  const menu=btn('',()=>{links.hidden=!links.hidden;menu.setAttribute('aria-expanded',String(!links.hidden))},'four-menu');
  nav.append(menu,links);main.classList.add('four-main');work.append(top,...Array.from(main.children),foot);main.append(nav,work);

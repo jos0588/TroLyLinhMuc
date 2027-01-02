@@ -83,6 +83,13 @@ function card(x){
 }
 function move(n){let a=new Date(day+'T00:00Z');a.setUTCDate(a.getUTCDate()+n);pick(a.toISOString().slice(0,10))}
 function pick(d){if(d){day=d;focusId=back=null;render()}}
+function emptyDay(all){
+ if(mode)return '<section>Chưa có buổi sinh hoạt.</section>'
+ if(!all.length)return '<section>Chưa có phiên được phân công. Hãy kiểm tra lịch trong CHIA LỊCH.</section>'
+ const dates=[...new Set(all.map(x=>x.r.d))]
+ const nearest=dates.reduce((a,b)=>Math.abs(Date.parse(b)-Date.parse(day))<Math.abs(Date.parse(a)-Date.parse(day))?b:a)
+ return `<section>Không có phiên ngày ${fmt(day)}.<p>Lịch đã nạp từ ${fmt(dates[0])} đến ${fmt(dates.at(-1))}.</p><button class="go" onclick="pick('${nearest}')">Xem ngày ${fmt(nearest)}</button></section>`
+}
 function daily(){
  let all=records(),rows=all.filter(x=>mode||x.r.d===day),missing=all.filter(x=>x.r.d<date()&&!x.final&&due(x.r))
  if(focusId===null)focusId=(mode?rows.filter(x=>x.draft):rows.filter(x=>due(x.r)&&(!x.final||x.draft))).pop()?.id??-1
@@ -91,7 +98,7 @@ function daily(){
  (mode?'<button class="wide go" onclick="fresh()">＋ Điểm danh buổi mới</button>':`<div class=dates><button onclick="move(-1)">‹</button><label>${fmt(day)}<input type=date value="${day}" onchange="pick(this.value)" onclick="this.showPicker?.()"></label><button onclick="move(1)">›</button></div>
  ${day!==date()?'<button onclick="pick(date())">Hôm nay</button>':''}
  ${missing.length?`<details class=notice><summary>Còn ${missing.length} phiên trước hôm nay chưa điểm danh</summary>${missing.map(x=>`<button onclick="pick('${x.r.d}');focusId='${x.id}';render()">${fmt(x.r.d)} · ${x.r.t}</button>`).join('')}</details>`:''}`)+
- '<div class=stack>'+(rows.map(card).join('')||'<section>Chưa có dữ liệu. Kiểm tra danh sách và lịch trong CHIA LỊCH.</section>')+'</div>'
+ '<div class=stack>'+(rows.map(card).join('')||emptyDay(all))+'</div>'
 }
 
 function jump(id){back={y:scrollY};focusId=id;day=lookup(id).r.d;stats=false;render();$(id)?.scrollIntoView({block:'center'})}
@@ -118,7 +125,7 @@ function report(){
  ${arr.map(({p,c,list},i)=>`<button class=line onclick="expandRow(${i})"><span class=${p.gender==='Nam'?'boy':'girl'}>${opened===p.id?'−':'+'} ${esc(p.name)}</span>${c.map(v=>'<span>'+v+'</span>').join('')}</button>${opened===p.id?'<div class=detail>'+list.map(({id,r,s})=>`<button onclick="jump('${id}')"><span>${fmt(r.d)} · ${r.t} ${mode?esc(r.title):''}</span><span>${labels[s]} ›</span></button>`).join('')+'</div>':''}`).join('')||'<p>Chưa có kết quả phù hợp.</p>'}</section>`
 }
 function render(){
- app.innerHTML=`<header><div class="row acct"><button onclick="home()">‹ Trang chính</button><b>ĐIỂM DANH <small>v5.00</small></b><button onclick="exportFile()">Xuất file</button></div><small id=queue></small><nav>${['PHIÊN GIÚP LỄ','SINH HOẠT'].map((t,i)=>`<button class="${mode===i?'on':''}" onclick="change(${i})">${t}</button>`).join('')}</nav></header>
+ app.innerHTML=`<header><div class="row acct"><button onclick="home()">‹ Trang chính</button><b>ĐIỂM DANH <small>v5.01</small></b><button onclick="exportFile()">Xuất file</button><span id=queue></span></div>${sample()?'<div class="sampleTag">ĐANG SỬ DỤNG DỮ LIỆU MẪU</div>':''}<nav>${['PHIÊN GIÚP LỄ','SINH HOẠT'].map((t,i)=>`<button class="${mode===i?'on':''}" onclick="change(${i})">${t}</button>`).join('')}</nav></header>
  ${stats?'<button class=wide onclick="stats=false;focusId=null;render()">← Điểm danh</button>'+report():daily()+'<button class="wide report" onclick="stats=true;back=null;render();scrollTo(0,0)">Thống kê theo tên　›</button>'}
  <footer><small>Trắng · Có mặt　Đỏ · Không phép　Cam · Có phép</small></footer>`
  statusLine()

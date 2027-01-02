@@ -48,10 +48,10 @@ window.seedPlan=(bytes,raw)=>{
  if(!bytes&&raw===undefined){
  data.busyMap={};data.servers=JSON.parse(JSON.stringify(INITIAL_SERVERS))
  data.servers[2].name='C11'
- data.parish.frozen=null;data.parish.signature=null
+ fillSample(data,new Date(Date.now()+25200000).toISOString().slice(0,10))
  }
  validatePlan(data)
- const when=data.parish.config.start,ids=new Map(data.servers.map(s=>[s.id,s]))
- const jobs=data.parish.frozen?g.jobs().map(j=>({d:j.date,t:j.time,list:j.ids.map(id=>ids.get(id)).filter(Boolean).map(parent.person)})).filter(j=>j.list.length):[]
+ const when=data.parish.config.start
+ const jobs=parent.rebuildJobs(data)
  return {v:1,id:'p:'+when.slice(0,7),when,at:Date.now(),payload:{data,jobs,step:0,busyAt:new Date(Date.now()+25200000).toISOString().slice(0,10)}}
 }
