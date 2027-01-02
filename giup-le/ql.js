@@ -6,13 +6,18 @@ var space='',token='',email='',db={},out={},meta={},folders={},online=true,busy=
 let toastTimer,delays={},profile='',client
 function notify(s){clearTimeout(toastTimer);$('toast').hidden=false;$('toast').textContent=s;toastTimer=setTimeout(()=>$('toast').hidden=true,4500)}
 function signIn(){
- app.innerHTML=`<header><h1>QUẢN LÝ LỄ SINH</h1><small>TRỢ LÝ LINH MỤC · v1.04</small></header><section><h3>Google Drive</h3><p>Đăng nhập để mở danh sách, lịch và kết quả điểm danh của tài khoản.</p>
- <button class="wide go" onclick="login()">Đăng nhập Google</button></section><section><a href="index.html">Chia lịch giúp lễ 4.00 trên thiết bị</a></section><footer><a href="../">‹ Trợ lý Linh mục</a></footer>`
+ app.innerHTML=`<a href="../">‹ Trợ lý Linh mục</a><h1 class="headline">QUẢN LÝ LỄ SINH <small>v5.00</small></h1><section><h3>Google Drive</h3><p>Đăng nhập để mở danh sách, lịch và kết quả điểm danh của tài khoản.</p>
+ <button class="wide go" onclick="login()">Đăng nhập Google</button></section><section><a href="index.html">Chia lịch giúp lễ 5.00 trên thiết bị</a></section>`
 }
 let syncError='',needsDrive=false,readFailed=false
 const grantMessage='Chưa có quyền Google Drive. Bấm “Cấp quyền Drive”, chọn đúng tài khoản và cho phép truy cập các tệp của ứng dụng.'
 function login(consent=false){
- if(!window.google?.accounts?.oauth2)return notify('Chưa tải được Google. Kiểm tra mạng và thử lại.')
+ if(!window.google?.accounts?.oauth2){
+ if(!navigator.onLine)return notify('Cần mạng để đăng nhập Google.')
+ let script=document.createElement('script');script.src='https://accounts.google.com/gsi/client'
+ script.onload=()=>notify('Đã kết nối. Vui lòng bấm đăng nhập lại.');script.onerror=()=>notify('Chưa tải được Google. Hãy thử lại.')
+ document.head.append(script);return
+ }
  client=google.accounts.oauth2.initTokenClient({client_id:defaultClientId,scope:'openid email https://www.googleapis.com/auth/drive.file',include_granted_scopes:false,error_callback:()=>notify('Không mở được đăng nhập Google'),callback:async r=>{
  if(!r.access_token)return notify('Chưa được cấp quyền Google.')
  try{
@@ -20,7 +25,7 @@ function login(consent=false){
  if(!u.sub||!u.email||profile&&profile!==u.sub)throw Error('Vui lòng dùng đúng tài khoản ban đầu.')
  token=r.access_token;profile=u.sub;email=u.email
  needsDrive=typeof r.scope==='string'&&!r.scope.split(/\s+/).includes('https://www.googleapis.com/auth/drive.file')
- if(!space){space='ql100:'+profile+':';try{read()}catch{space='';throw Error('Dữ liệu trên máy chưa đọc được. Không ghi đè.')}await refresh();home()}else{await refresh();home()}
+ if(!space){space='ql100:'+profile+':';try{read();remember()}catch{space='';throw Error('Dữ liệu trên máy chưa đọc được. Không ghi đè.')}await refresh();home()}else{await refresh();home()}
  }catch(e){notify(e.message)}
  }})
  client.requestAccessToken(consent?{prompt:'consent',login_hint:email}:{})
@@ -31,15 +36,16 @@ function persist(){
  localStorage[k]=JSON.stringify({db,out,meta,counter:counter+1});counter++;return true}
  catch(e){alert('Không lưu được trên thiết bị. '+e.message);return false}
 }
-function put(id,payload,when=date(),manual=false,delay=0){
- let value={v:1,id,when,payload,at:Date.now(),rev:crypto.randomUUID(),manual}
+function put(id,payload,when=date(),delay=0){
+ let value={v:1,id,when,payload,at:Date.now(),rev:crypto.randomUUID()}
+ if(!valid(value,id)){notify('Dữ liệu chưa hợp lệ. Chưa lưu thay đổi.');return false}
  let prior=db[id],pending=out[id];db[id]=value;out[id]=value.rev;clearTimeout(delays[id])
  if(!persist()){if(prior)db[id]=prior;else delete db[id];if(pending)out[id]=pending;else delete out[id];return false}statusLine()
  delays[id]=setTimeout(flush,delay);return true
 }
 async function api(url,opt={},auth=token){
  let res
- try{res=await fetch(url,{...opt,headers:{Authorization:'Bearer '+auth,...opt.headers}})}
+ try{res=await fetch(url,{signal:AbortSignal.timeout(30000),...opt,headers:{Authorization:'Bearer '+auth,...opt.headers}})}
  catch{throw Error('Không kết nối được với Google. Kiểm tra mạng rồi thử lại.')}
  if(!res.ok){
  let err=(await res.json().catch(()=>({})))?.error
@@ -82,56 +88,81 @@ async function refresh(){
  try{
  if(needsDrive)throw Error(grantMessage)
  if(!token)throw Error('Vui lòng đăng nhập lại.')
- let latest=new Map()
- for(let f of await list("appProperties has { key='ql' and value='100' }")){
- let a=f.appProperties;if(!latest.has(a.key))latest.set(a.key,f)}
- for(let [id,f] of latest){
- if(!/^(p:|titles$|a:)/.test(id)||out[id]||meta[id]?.id===f.id)continue
- let v=await api(cloud+'/'+f.id+'?alt=media')
- if(!check(v,id))throw Error('Bản lưu không hợp lệ. Giữ dữ liệu trên máy.')
- if(!db[id]||v.at>=db[id].at||v.payload.final&&!db[id].payload.final){db[id]=v;meta[id]=f}}
+ const seen=new Set(),bad=new Set(),updates=[]
+ for(const f of await list("appProperties has { key='ql' and value='100' }")){
+  const id=f.appProperties?.key
+  if(!/^(p:|titles$|a:)/.test(id)||seen.has(id)||out[id])continue
+  if(meta[id]?.id===f.id&&valid(db[id],id)){seen.add(id);continue}
+  let v
+  try{v=await api(cloud+'/'+f.id+'?alt=media')}catch(e){if(!(e instanceof SyntaxError)&&e.status!==404)throw e}
+  if(!valid(v,id)||f.appProperties.rev&&f.appProperties.rev!==v.rev){bad.add(id);continue}
+  seen.add(id);updates.push([id,v,f])
+ }
+ if([...bad].some(id=>!seen.has(id)))throw Error('Có bản sao lưu hỏng. Giữ dữ liệu trên máy, chưa khởi tạo mới.')
+ if(bad.size)notify('Đã dùng bản hợp lệ trước đó vì bản mới bị lỗi.')
+ for(const [id,v,f] of updates)if(!out[id]){db[id]=v;meta[id]=f}
  online=persist()
  readFailed=!online;syncError=online?'':'Không lưu được trên thiết bị. Kiểm tra dung lượng hoặc đóng các thẻ khác và tải lại.'
  }catch(e){readFailed=true;online=false;syncError=e.message;notify(syncError)}
  finally{busy=false;if(online)flush()}
 }
 async function upload(v){
- let pid=await folder(v),stamp=vn().replaceAll('-','.').replace('T','_').replaceAll(':','.'),name=(v.manual?'MANUSAVE_':'AUTOSAVE_')+stamp+'.json'
- let previous=(await list("appProperties has { key='key' and value='"+v.id+"' } and appProperties has { key='ql' and value='100' }"))[0]
+ let pid=await folder(v),stamp=vn().replaceAll('-','.').replace('T','_').replaceAll(':','.'),name='AUTOSAVE_'+stamp+'.json'
+ let history=(await list("appProperties has { key='key' and value='"+v.id+"' } and appProperties has { key='ql' and value='100' }")),previous=history[0]
  if(previous?.appProperties.rev===v.rev)return previous
  let other=previous&&previous.id!==meta[v.id]?.id&&previous.appProperties.done==='true'
  if(other&&v.id.startsWith('a:')&&!v.payload.final){
  let prior=await api(cloud+'/'+previous.id+'?alt=media')
- if(!check(prior,v.id)||!prior.payload.final)throw Error('Cần tải lại buổi điểm danh')
+ if(!valid(prior,v.id)||!prior.payload.final)throw Error('Cần tải lại buổi điểm danh')
  v.payload.final=prior.payload.final;v.payload.conflict=previous.name
  }
  let done=v.id.startsWith('a:')&&!!v.payload.final&&!v.payload.draft
- let info={name,parents:[pid],appProperties:{ql:'100',key:v.id,rev:v.rev,done:String(done)}}
+ let conflict=!!(previous&&previous.id!==meta[v.id]?.id||v.payload.conflict)
+ let info={name,parents:[pid],appProperties:{ql:'100',key:v.id,rev:v.rev,done:String(done),...(conflict&&previous?{preserve:previous.id}:{}),retention:conflict||done||v.payload.final?'keep':v.id.startsWith("p:")?"plan":"draft"}}
  let boundary='ql'+crypto.randomUUID(),body='--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(info)+'\r\n--'+boundary+'\r\nContent-Type: application/json\r\n\r\n'+JSON.stringify(v)+'\r\n--'+boundary+'--'
  let file=await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,appProperties,createdTime',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body})
  if(!file.id||file.appProperties?.rev!==v.rev)throw Error('Chưa xác nhận được tệp trên Drive')
- let warning=done&&(other||v.payload.conflict)
- if(warning)alert('ĐÃ SAO LƯU. Lưu ý: ĐÃ CÓ SẴN FILE ĐIỂM DANH '+(v.payload.conflict||previous.name))
- else notify('Đã sao lưu · '+file.name)
+ if(!conflict&&history.length)try{await prune(history,file,v)}catch{notify('Giữ lại bản cũ vì chưa kiểm tra được Drive.')}
+ let warning=done&&conflict
+ if(warning)alert('ĐÃ SAO LƯU. Lưu ý: ĐÃ CÓ SẴN FILE ĐIỂM DANH '+(v.payload.conflict||previous?.name||''))
+ else notify('Đã sao lưu · '+file.name+(conflict?' · Đã giữ cả hai bản.':''))
  return file
 }
 async function flush(){
- if(busy||needsDrive||!token||!navigator.onLine||!Object.keys(out).length)return
- busy=true
+ if(busy||readFailed||needsDrive||!token||!navigator.onLine||!Object.keys(out).length)return
+ busy=true;statusLine()
  try{for(let id of Object.keys(out)){
- let v=db[id];if(!check(v,id))throw Error('Chưa sao lưu: dữ liệu chưa hợp lệ')
+ let v=db[id];if(!valid(v,id))throw Error('Chưa sao lưu: dữ liệu chưa hợp lệ')
  let f=await upload(v);meta[id]=f;if(out[id]===v.rev)delete out[id];if(!persist())throw Error('Chưa lưu được trạng thái đồng bộ trên máy.')
  }if(!readFailed)syncError='';online=!readFailed}
  catch(e){online=false;syncError=e.message;notify(e.message+' · Đang chờ sao lưu')}
  finally{busy=false;statusLine();if(page==='home')home();if(online&&Object.keys(out).length)setTimeout(flush,1500)}
 }
-function statusLine(){if($('queue'))$('queue').textContent=Object.keys(out).length?'Chờ sao lưu':'';$('sync').textContent=Object.keys(out).length?'Chờ sao lưu':' '}
-addEventListener('online',()=>flush());setInterval(flush,30000)
+function syncLabel(){
+ let pending=Object.keys(out).length?' · Chờ sao lưu':''
+ return (!navigator.onLine?'Ngoại tuyến · Lưu trên máy':needsDrive?'Cần cấp quyền Drive':!token?'Đăng nhập lại để đồng bộ':busy?'Đang đồng bộ':!online?'Chưa đồng bộ':pending?'Đã lưu trên máy':'Đã đồng bộ')+pending
+}
+function statusLine(){for(let id of ['queue','sync','cloudState'])if($(id))$(id).textContent=syncLabel()+(id!=='cloudState'&&sample()?' · Dữ liệu mẫu':'')}
+async function refreshPending(){
+ busy=true
+ try{await list("appProperties has { key='ql' and value='100' }");readFailed=false}
+ catch(e){syncError=e.message}
+ finally{busy=false;statusLine();if(!readFailed)flush()}
+}
+function resume(){
+ statusLine()
+ if(!space||busy||page==='init'||!navigator.onLine)return
+ if(page==='home'&&token&&!needsDrive)reconnect()
+ else if(readFailed&&token&&!needsDrive&&Object.keys(out).length)refreshPending();else flush()
+}
+addEventListener('offline',statusLine);addEventListener('online',resume)
+addEventListener('focus',()=>{if(Object.keys(out).length)resume()})
+setInterval(()=>{if(readFailed&&page==='home')resume();else if(readFailed&&navigator.onLine&&token&&!needsDrive&&Object.keys(out).length&&!busy)refreshPending();else flush()},30000)
 
 function allPlans(){return Object.values(db).filter(v=>v.id.startsWith('p:')).sort((a,b)=>b.at-a.at)}
 function initialPlan(){return allPlans()[0]?.payload}
 function roster(){return initialPlan()?.data.servers||[]}
-function acceptPlan(data,jobs,step,manual,immediate){
+function acceptPlan(data,jobs,step,immediate){
  let ss=data.servers,prev=initialPlan(),when=data.parish.config.start
  if(!/^\d{4}-\d\d-\d\d$/.test(when))return false;
  if(!ss.length||ss.some(s=>!s.name.trim()||/[<>]/.test(s.name)||!['Nam','Nữ'].includes(s.gender))||new Set(ss.map(s=>norm(s.name))).size!==ss.length||new Set(ss.map(s=>s.id)).size!==ss.length){notify('Kiểm tra tên trùng, tên trống hoặc giới tính.');return false}
@@ -140,10 +171,9 @@ function acceptPlan(data,jobs,step,manual,immediate){
  let ids=new Map(ss.map(s=>[s.id,s]))
  let slots=jobs.map(j=>({d:j.d,t:j.t,list:j.ids.map(k=>ids.get(k)).filter(Boolean).map(person)}))
  if(!slots.length&&old?.jobs.length)slots=old.jobs;slots=slots.filter(j=>j.list.length)
- return put(id,{data,jobs:slots,busyAt,step},when,manual,immediate?0:6000)
+ return put(id,{data,jobs:slots,busyAt,step},when,immediate?0:6000)
 }
 function person(s){return {id:String(s.id),name:s.name,gender:s.gender}}
-function manualPlan(){if(!frame.contentWindow.snapshot?.(true))notify('Chưa có danh sách hợp lệ hoặc đang chia lịch.')}
 function home(){
  if(page==='plan'&&frame.contentWindow.g?.running)return notify('Vui lòng đợi chia lịch hoàn tất.')
  if(page==='plan'){if(frame.contentWindow.snapshot?.()===false&&!confirm('Chưa thể lưu thay đổi này. Vẫn rời trang?'))return;frame.src='about:blank'}
@@ -151,34 +181,146 @@ function home(){
  let v=allPlans()[0],last=Object.values(db).filter(x=>x.id.startsWith('a:')&&x.payload.final).sort((a,b)=>b.at-a.at)[0]
  let row=(label,value,item,pending=false)=>`<div class="row stat"><b>${!item?'○':pending||out[item.id]||!meta[item.id]?'◷':'✅'} ${label}</b><span>${value}</span></div>`
  let icon=path=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="36" height="35" rx="6"/><path d="${path}"/></svg>`
- app.innerHTML=`<header><h1>QUẢN LÝ LỄ SINH</h1><div class="row acct"><span>${esc(email)}</span><button onclick="logout()">Đăng xuất</button></div></header>
- <section><div class=row><h3>Google Drive</h3><button onclick="reconnect()">${needsDrive?'Cấp quyền Drive':!token?'Đăng nhập lại':!online?'Thử lại':'Đồng bộ'}</button></div>
- <small>${syncError?esc(syncError):!token?'Hết phiên đăng nhập':!online||!navigator.onLine?'Chưa đồng bộ được':Object.keys(out).length?'Có dữ liệu chờ sao lưu':'Đã kiểm tra đồng bộ'}</small>
- ${!online&&!p?'<p class="notice">Chưa kiểm tra được bản sao lưu trên Drive. <a href="index.html" target="_blank" rel="noopener">Chia lịch 4.00 trên thiết bị</a> chỉ lưu trên máy, không tự đồng bộ.</p>':''}
+ if(!p&&online&&token&&!busy&&!readFailed&&navigator.onLine)return initialize()
+ app.innerHTML=`<div class="row account"><a href="../">‹ Trợ lý Linh mục</a><details><summary>${esc(email)}</summary><button onclick="logout()">Đăng xuất</button></details></div>
+ <h1 class="headline">QUẢN LÝ LỄ SINH <small>v5.00</small></h1>
+ ${sample()?'<p class="notice">Đang sử dụng dữ liệu mẫu.</p>':''}
+ <div class="dashboard"><div class=tiles><button onclick="openModule('att')">${icon('M17 5h14v8H17z M15 26l7 6 12-13')}ĐIỂM DANH</button><button onclick="openModule('plan')">${icon('M16 4v9M32 4v9M6 19h36M17 26h2m10 0h2M17 34h2m10 0h2')}CHIA LỊCH</button></div>
+ <section class="drive"><div class=row><h3>Google Drive</h3><button onclick="reconnect()">${needsDrive?'Cấp quyền Drive':!token?'Đăng nhập lại':!online?'Thử lại':'Đồng bộ'}</button></div>
+ <small id="cloudState">${syncLabel()}</small>
+ ${syncError?'<p class=notice>'+esc(syncError)+'</p>':''}
+ <details ${driveOpen?'open':''} ontoggle="driveOpen=this.open"><summary>Dữ liệu trên Drive</summary>
  ${row('DANH SÁCH',p?'<b class=boy>'+n+' nam</b> · <b class=girl>'+(roster().length-n)+' nữ</b>':'Chưa có',v)}
  ${row('LỊCH BẬN',p?fmt(p.busyAt):'—',v)}
  ${row('LỊCH GIÚP LỄ',p?.jobs.length?'Tháng '+v.when.slice(5,7)+'/'+v.when.slice(0,4):'Chưa chia',p?.jobs.length?v:null)}
  ${row('ĐIỂM DANH',last?fmt(last.when):'—',last,Object.keys(out).some(k=>k.startsWith('a:')))}
- </section><div class=tiles><button onclick="openModule('att')">${icon('M17 5h14v8H17z M15 26l7 6 12-13')}ĐIỂM DANH</button><button onclick="openModule('plan')">${icon('M16 4v9M32 4v9M6 19h36M17 26h2m10 0h2M17 34h2m10 0h2')}CHIA LỊCH</button></div>
- <footer><a href="../">‹ Trợ lý Linh mục</a><small>v1.04</small></footer>`
+</details>
+ </section></div><div class="row export">${p?'<button onclick="exportFile()">↓ XUẤT FILE</button>':'<a href="index.html">Chia lịch trên thiết bị</a>'}<small id="cacheState"></small></div>`
+ showCache()
 }
 function logout(){
  if(Object.keys(out).length&&!confirm('Còn dữ liệu chưa đồng bộ, sẽ lưu trên thiết bị đến lần đăng nhập tiếp theo. Đăng xuất?'))return
  if(busy)return notify('Đang đồng bộ. Vui lòng đợi.')
- token='';location.reload()
+ localStorage.removeItem('ql-session');token='';location.reload()
 }
 async function reconnect(){if(busy)return;if(needsDrive||!token)return login(needsDrive);await refresh();home()}
 async function openModule(which){
  if(busy)return notify('Đang đồng bộ, vui lòng đợi.')
  if(which==='plan'&&!initialPlan()&&(needsDrive||!token))return login(needsDrive)
  page='loading';app.innerHTML='<section>Đang kiểm tra dữ liệu mới nhất…</section>'
- await refresh()
+ if(token&&navigator.onLine)await refresh()
+ if(!initialPlan()){home();return}
  if(which==='plan'){
- if(!initialPlan()&&!online){home();return notify(syncError||'Hãy thử đồng bộ lại hoặc dùng bản trên thiết bị.')}
- if(!initialPlan()&&localStorage.altar_state_v370&&!localStorage[space+'planner:altar_state_v370']&&confirm('Nhập một bản sao từ CHIA LỊCH 4.00 trên máy này vào '+email+'? Bản gốc vẫn được giữ.'))localStorage[space+'planner:altar_state_v370']=localStorage.altar_state_v370
  page='plan';app.hidden=true;plan.hidden=false;frame.src='planner.html';statusLine()
  }else{page='att';begin()}
 }
 addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
-signIn()
 
+let driveOpen=true,cacheReady=false
+function sample(){return roster().some(s=>String(s.id).startsWith('sample')&&/^[A-Z]\d+$/.test(s.name))}
+function remember(){localStorage['ql-session']=JSON.stringify({profile,email})}
+function valid(v,id){
+ try{
+ if(typeof id!=="string"||!check(v,id)||!id||/"(?:__proto__|prototype|constructor)"\s*:/.test(JSON.stringify(v)))return false
+ if(typeof v.when!=='string'||new Date(v.when).toISOString().slice(0,10)!==v.when)return false
+ const x=v.payload,people=l=>Array.isArray(l)&&l.length&&l.every(p=>typeof p.name==='string'&&p.name.trim()&&!/[<>]/.test(p.name)&&/^[-\w]+$/.test(p.id)&&['Nam','Nữ'].includes(p.gender))
+ const slot=r=>/^\d{4}-\d\d-\d\d$/.test(r.d)&&/^([01]\d|2[0-3]):[0-5]\d$/.test(r.t)&&people(r.list)
+ if(id.startsWith('p:')){
+ let d=x.data,c=d.parish.config
+ return Number.isInteger(x.step??0)&&(x.step??0)>=0&&(x.step??0)<=4&&['schedule','sundayMonthSchedule','afternoonMonthSchedule','morningMonthSchedule'].every(k=>d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))&&id==='p:'+v.when.slice(0,7)&&c.start===v.when&&[4,5].includes(c.weeks)&&['morning','evening','sunday','requests'].every(k=>Array.isArray(c[k]))&&d.busyMap&&people(d.servers)&&new Set(d.servers.map(p=>p.id)).size===d.servers.length&&x.jobs.every(slot)&&/^\d{4}-\d\d-\d\d$/.test(x.busyAt)
+ }
+ return id==='titles'||x.discarded===true||!!(x.draft||x.final)&&[x.draft,x.final].filter(Boolean).every(r=>slot(r)&&[0,1].includes(r.k)&&typeof r.title==='string'&&r.marks&&Object.values(r.marks).every(n=>[0,1,2].includes(n)))
+ }catch{return false}
+}
+async function prune(history,file,v){
+ const planKey=v.id.startsWith('p:'),keep=planKey?4:0
+ const protectedIds=new Set(history.map(f=>f.appProperties.preserve).filter(Boolean))
+ const eligible=history.filter(f=>!protectedIds.has(f.id)&&f.appProperties.key===v.id&&f.appProperties.retention===(planKey?'plan':'draft')&&f.appProperties.done==='false'&&/^AUTOSAVE_\d{4}\.\d\d\.\d\d_\d\d\.\d\d\.\d\d\.json$/.test(f.name)&&f.id!==file.id)
+ if(eligible.length<=keep)return
+ const verify=async f=>{const item=await api(cloud+'/'+f.id+'?alt=media');return valid(item,v.id)&&item.rev===f.appProperties.rev&&!item.payload.final&&!item.payload.conflict}
+ let saved=await api(cloud+'/'+file.id+'?alt=media')
+ if(saved.rev!==v.rev||!valid(saved,v.id)||JSON.stringify(saved)!==JSON.stringify(v))return
+ for(const f of eligible.slice(0,keep))if(!await verify(f))return
+ for(const f of eligible.slice(keep,keep+5)){
+ if(!await verify(f))continue
+ await api(cloud+'/'+f.id+'?fields=id,trashed',{method:'PATCH',headers:{'Content-Type':'application/json'},body:'{"trashed":true}'})
+ }
+}
+function exportFile(){
+ if(page==='plan'&&!frame.contentWindow.snapshot?.())return notify('Chờ chia lịch hoàn tất hoặc kiểm tra dữ liệu.')
+ if(!initialPlan())return
+ if(Object.entries(db).some(([id,v])=>!valid(v,id)))return notify('Có dữ liệu chưa hợp lệ. Kiểm tra trước khi xuất.')
+ let records=Object.values(db).map(({v,id,when,at,payload})=>({v,id,when,at,payload}))
+ let a=document.createElement('a')
+ a.download='BACKUP_'+vn().replaceAll('-','.').replace('T','_').replaceAll(':','.')+'.json'
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'QLLS',version:5,records})],{type:'application/json'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function initialize(){
+ page='init'
+ app.innerHTML=`<a href="../">‹ Trợ lý Linh mục</a><h1 class="headline">QUẢN LÝ LỄ SINH <small>v5.00</small></h1>
+ <section class="setup"><h3>KHỞI TẠO DỮ LIỆU</h3><p>Drive chưa có bản chia lịch cho ${esc(email)}.</p>
+ <p id="invalid" role="alert"></p>
+ <input hidden type=file id="source" accept=".xlsx,.json" onchange="if(this.files[0])seed(this.files[0]);this.value=''">
+ <button class="wide go" onclick="$('source').click()">NHẬP DỮ LIỆU CÓ SẴN</button>
+ <small>Chọn bản sao lưu JSON hoặc Excel có dữ liệu khôi phục.</small>
+ <button class="wide" onclick="seed()">SỬ DỤNG DỮ LIỆU MẪU</button>
+ <button onclick="logout()">Đăng xuất</button></section>`
+}
+async function seed(file){
+ if(busy||page!=='init')return
+ if(!token||needsDrive){login(needsDrive);return}
+ busy=true
+ let error=$('invalid'),box=document.createElement('iframe')
+ error.textContent='Đang chuẩn bị…';box.hidden=true
+ try{
+ await new Promise((ok,no)=>{let timer=setTimeout(no,20000);box.onload=()=>{clearTimeout(timer);ok()};box.src='planner.html#seed';document.body.append(box)})
+ const w=box.contentWindow
+ if(!w.g?.validateSettingsState)throw Error('engine')
+ let items
+ if(!file)items=[w.seedPlan()]
+ else{
+ if(file.size>50000000)throw Error()
+ if(/\.xlsx$/i.test(file.name))items=[w.seedPlan(await file.arrayBuffer())]
+ else{
+ const raw=JSON.parse(await file.text())
+ if(raw.format==='QLLS'&&raw.version===5)items=raw.records
+ else if(raw.v===1&&raw.id?.startsWith('p:'))items=[raw]
+ else items=[w.seedPlan(null,raw)]
+ }}
+ const next={...db},queue={...out}
+ if(!Array.isArray(items))throw Error()
+ for(const item of items){
+ let {v,id,when,payload,at}=item
+ const row={v,id,when,payload,at,rev:crypto.randomUUID()}
+ if(next[id]||!valid(row,id))throw Error()
+ if(id.startsWith('p:'))w.validatePlan(payload.data)
+ next[id]=row;queue[id]=row.rev
+ }
+ if(!Object.keys(next).some(k=>k.startsWith('p:')))throw Error()
+ if(token&&navigator.onLine){
+ let live
+ try{live=await list("appProperties has { key='ql' and value='100' }")}
+ catch(e){error.textContent='Chưa kiểm tra được Drive. '+e.message;return}
+ if(live.some(f=>f.appProperties?.key?.startsWith('p:'))){busy=false;await refresh();home();return}
+ }
+ const old=[db,out];db=next;out=queue
+ if(!persist()){[db,out]=old;throw Error('storage')}
+ busy=false;home();flush()
+ }catch(e){error.textContent=e?.message==='storage'?'Không đủ bộ nhớ hoặc dữ liệu đã thay đổi.':!file||e?.message==='engine'?'Không thể tải bộ khởi tạo. Vui lòng thử lại.':'File không hợp lệ. Vui lòng chọn lại.'}
+ finally{box.remove();busy=false}
+}
+function showCache(){if($('cacheState'))$('cacheState').textContent=cacheReady?'Sẵn sàng dùng ngoại tuyến':'Chưa xác nhận bộ nhớ ngoại tuyến'}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{cacheReady=true;showCache()}).catch(showCache)
+function boot(){
+ try{
+ const u=JSON.parse(localStorage['ql-session']||'null')
+ if(u?.profile&&u.email){
+ profile=u.profile;email=u.email;space='ql100:'+profile+':';read()
+ if(initialPlan()&&(!navigator.onLine||Object.keys(out).length)){online=false;home();return}
+ profile=email=space='';db={};out={};meta={};counter=0
+ }
+ }catch{space=profile=email='';notify('Không thể đọc dữ liệu trên thiết bị.')}
+ signIn()
+}
+boot()

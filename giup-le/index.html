@@ -4,7 +4,7 @@
 <script src="storage.js"></script><style>html:not(.pc-generation-started) #overnight-warning-banner,html:not(.pc-generation-started) #duplicate-warning-container,html:not(.pc-generation-started) #top-alert-banner,html:not(.pc-generation-started) #final-warnings-card,html:not(.pc-generation-started) #afternoon-month-warnings,html:not(.pc-generation-started) #morning-month-warnings,html:not(.pc-generation-started) #wz-special-link{display:none!important}</style>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CHIA LỊCH GIÚP LỄ 4.00</title>
+  <title>CHIA LỊCH GIÚP LỄ 5.00</title>
   <!-- Local Tailwind CSS -->
   <script src="tailwind.js"></script>
   <!-- Local SheetJS (xlsx) for Excel Parsing & Template Generation -->
@@ -159,7 +159,7 @@ if(!window.XLSX?.write||!window.XLSX?.read||!window.plannerStore){
           ✝️
         </div>
         <div>
-          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">CHIA LỊCH GIÚP LỄ 4.00</h1>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">CHIA LỊCH GIÚP LỄ 5.00</h1>
           <p class="text-xs sm:text-sm text-amber-100">Áp dụng cho giúp lễ bao gồm cả nam lẫn nữ - Tự động cân bằng phiên giúp lễ - Xuất kết quả Excel</p>
         </div>
       </div>
@@ -4049,6 +4049,10 @@ function pcSetReviewGender(id,gender){const s=servers.find(s=>s.id===id);if(!s||
 let pcBooted=false,cellStartupChoosing=false;
 function pcInitialize(){if(pcBooted)return;pcBooted=true;initData();historyCurrent=captureHistory();historyReady=true;updateHistoryButtons();}
 function plannerRefreshStartup(){
+ if(window.cellStartup.pending&&plannerStore.status==='old'&&!cellStartupChoosing){
+  if(document.readyState==='loading')return;
+  queueMicrotask(()=>{if(cellStartup.pending&&plannerStore.status==='old')cellChooseStartup('keep')});return
+ }
  const root=document.getElementById('cell-startup-gate');if(!root)return;const state=window.cellStartup,error=state.status==='error';root.hidden=!state.pending;
  if(!state.pending){document.documentElement.classList.remove('cell-startup-pending');return}
  document.documentElement.classList.add('cell-startup-pending');document.getElementById('cell-startup-title').textContent=error?'Chưa đọc được dữ liệu đã lưu.':'Phát hiện dữ liệu đã nhập trước đây.';
@@ -4757,7 +4761,7 @@ const oldSearch=setGlobalSearch;setGlobalSearch=function(i,v){searchNames[i]=v;d
 renderAll=function(){if(!g.ready)return;g.busy();if(CELL)wzRender();else if(typeof pcShowReview==='function')pcShowReview();g.results();updateHistoryButtons()};
 if(CELL){const resetBefore=cellResetPlannerMemory;cellResetPlannerMemory=function(){resetBefore();g.config=defaults();g.frozen=null;g.signature=null;plannerStorage.removeItem(KEY)}};
 g.resetForFresh=()=>{g.config=defaults();g.frozen=null;g.signature=null};g.reloadSettings=()=>{sundayStartDate=plannerStorage.getItem('altar_sunday_start_date')||sundayStartDate;g.config=null;g.frozen=null;g.signature=null;load()};
-load();window.addEventListener('DOMContentLoaded',()=>{load();const subtitle='Lịch giúp lễ nam/nữ - Tự động cân bằng phiên giúp lễ - Xuất kết quả Excel';for(const h of document.querySelectorAll('header h1')){h.textContent='CHIA LỊCH GIÚP LỄ 4.00';const p=h.parentElement.querySelector('p');if(p)p.textContent=subtitle}document.title='CHIA LỊCH GIÚP LỄ 4.00';
+load();window.addEventListener('DOMContentLoaded',()=>{load();const subtitle='Lịch giúp lễ nam/nữ - Tự động cân bằng phiên giúp lễ - Xuất kết quả Excel';for(const h of document.querySelectorAll('header h1')){h.textContent='CHIA LỊCH GIÚP LỄ 5.00';const p=h.parentElement.querySelector('p');if(p)p.textContent=subtitle}document.title='CHIA LỊCH GIÚP LỄ 5.00';
 if(CELL){const one=document.querySelector('[data-wz-step="1"]');one.innerHTML='<div class="wz-box">'+prep()+'</div>';const busy=document.querySelector('[data-wz-step="3"]'),datePanel=document.querySelector('[data-wz-step="4"]');busy.dataset.wzStep='4';datePanel.dataset.wzStep='3';busy.before(datePanel);datePanel.innerHTML='<div id="g-setup"></div>';document.querySelector('[data-wz-step="2"] details summary').textContent='Danh sách hiện có';const sample=document.querySelector('[data-wz-step="2"] button[onclick="downloadExcelTemplate()"]');sample?.remove();document.querySelector('[data-wz-step="2"] button[onclick*="standalone-excel-input"]').textContent='↑ Tải lên DANH SÁCH và LỊCH BẬN';}else{document.getElementById('pc-guide-1').innerHTML=prep();const busy=document.getElementById('pc-guide-3'),dates=document.getElementById('pc-guide-4');busy.before(dates);dates.querySelector('h2').innerHTML='<span>3</span> Chọn thời gian và giờ lễ';busy.querySelector('h2').innerHTML='<span>4</span> Lịch bận';[...dates.children].slice(1).forEach(el=>el.hidden=true);dates.insertAdjacentHTML('beforeend','<div id="g-setup"></div>');document.querySelector('#pc-guide-2 button[onclick="downloadExcelTemplate()"]')?.remove();document.querySelector('#pc-guide-2 button[onclick*="standalone-excel-input"]').textContent='Tải lên DANH SÁCH và LỊCH BẬN';document.querySelector('#matrix-tbody').closest('table').parentElement.hidden=true;busy.insertAdjacentHTML('beforeend','<div id="g-busy-pc"></div>');for(const kind of ['final',...K]){const tab=document.getElementById('tab-'+kind);[...tab.children].forEach(el=>el.hidden=true);tab.insertAdjacentHTML('beforeend','<div id="g-result-'+kind+'"></div>')}}
 document.body.insertAdjacentHTML('beforeend','<dialog id="g-editor"><div id="g-editor-content"></div></dialog>');g.ready=true;if(CELL)wzRenderBusy=g.busy;g.setup();renderAll();historyCurrent=captureHistory();
 if(!window.cellStartup?.pending)persist();});
@@ -4806,7 +4810,7 @@ body>main.four-main{display:grid;grid-template-columns:270px minmax(0,1fr);align
  const btn=(label,fn,cls='')=>{const b=el('button',cls,label);b.type='button';b.onclick=fn;return b};
  const panels=[2,4,3,5].map(i=>$('pc-guide-'+i)),results=$('pc-results'),launch=$('start-schedule-button'),nav=el('aside','four-nav'),work=el('div','four-work'),top=el('div','four-top'),links=el('div','four-links'),foot=el('div','four-foot'),list=el('div','four-list'),busy=el('div','four-mobile'),summary=el('div','merged-view');
  let page=0,person=0,kind='morning',query='';
- const mast=document.querySelector('body>header');mast.className='four-head';mast.innerHTML='<a href="../">← Trợ lý Linh mục</a><h1>CHIA LỊCH GIÚP LỄ <small>4.00</small></h1>';
+ const mast=document.querySelector('body>header');mast.className='four-head';mast.innerHTML='<a href="../">← Trợ lý Linh mục</a><h1>CHIA LỊCH GIÚP LỄ <small>5.00</small></h1>';
  const tabs=document.querySelector('.pc-main-tabs');tabs.closest('.sticky')?.classList.add('four-original');tabs.hidden=true;
  const menu=btn('',()=>{links.hidden=!links.hidden;menu.setAttribute('aria-expanded',String(!links.hidden))},'four-menu');
  nav.append(menu,links);main.classList.add('four-main');work.append(top,...Array.from(main.children),foot);main.append(nav,work);

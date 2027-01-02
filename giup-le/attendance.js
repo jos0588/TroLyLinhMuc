@@ -22,10 +22,10 @@ function fresh(){
  if(!roster().length)return notify('Nhập danh sách trong CHIA LỊCH trước.')
  let cn=new Date(date()+'T12:00Z').getUTCDay()===0,id='a:'+crypto.randomUUID(),t=cn?'07:30':vn().slice(11,16)
  let draft={d:date(),t,title:titles().find(a=>a===(cn?'LỄ CN 07:30':'HỌP LỄ SINH'))||'',list:roster().map(person),k:1,marks:{}}
- focusId=id;put(id,{id,draft},draft.d,false,8000);render()
+ focusId=id;put(id,{id,draft},draft.d,8000);render()
 }
 function lookup(id){return records().find(x=>x.id===id)}
-function storeDraft(x,r,delay=4000){return put(x.id,{id:x.id,draft:r,final:x.final,conflict:x.conflict},r.d||date(),false,delay)}
+function storeDraft(x,r,delay=4000){return put(x.id,{id:x.id,draft:r,final:x.final,conflict:x.conflict},r.d||date(),delay)}
 function mark(id,i){
  let x=lookup(id);if(!x||!due(x.r)||x.final&&!x.draft)return
  let r=structuredClone(x.r),a=r.list[i]
@@ -38,14 +38,14 @@ function cancel(id){
  else put(id,{id,discarded:true},x.r.d||date())
  focusId=null;render()
 }
-function complete(id,manual=false){
+function complete(id){
  let x=lookup(id),r=structuredClone(x.r)
  if(!r.title.trim()||!r.d||!r.t)return notify('Cần ngày, giờ và tiêu đề.')
  if(!due(r))return notify('Chưa đến giờ điểm danh.')
  r.title=r.title.trim()
- if(!manual&&mode&&records().some(y=>y.id!==id&&y.r.d===r.d&&y.r.t===r.t&&norm(y.r.title)===norm(r.title))&&!confirm('Đã có buổi cùng ngày, giờ và tiêu đề. Vẫn lưu thành buổi riêng?'))return
- if(mode&&!titles().some(t=>norm(t)===norm(r.title))&&!manual&&(!x.final||x.final.title!==r.title))put('titles',[...titles(),r.title])
- if(!put(id,{id,final:r,conflict:x.conflict},r.d,manual))return
+ if(mode&&records().some(y=>y.id!==id&&y.r.d===r.d&&y.r.t===r.t&&norm(y.r.title)===norm(r.title))&&!confirm('Đã có buổi cùng ngày, giờ và tiêu đề. Vẫn lưu thành buổi riêng?'))return
+ if(mode&&!titles().some(t=>norm(t)===norm(r.title))&&(!x.final||x.final.title!==r.title))put('titles',[...titles(),r.title])
+ if(!put(id,{id,final:r,conflict:x.conflict},r.d))return
  focusId=mode?-1:null
  if(back)return goBack()
  render();if(!navigator.onLine||!token)notify('Chưa sao lưu Drive. Đã lưu trên thiết bị.')
@@ -66,7 +66,7 @@ function grid(x){
  let v=r.marks[p.id]||0
  return `<button aria-label="${esc(p.name)} · ${labels[v]}" class="${v?['','red','orange'][v]:p.gender==='Nam'?'boy':'girl'} ${back&&opened===p.id?'flag':''}" onclick="mark('${x.id}',${i})" ${lock?'disabled':''}>${esc(p.name)}</button>`}).join('')}</div>
  <div class=legend><small>${count(r,0)}/${r.list.length} có mặt</small><small>🔴 ${count(r,1)} không phép</small><small>🟠 ${count(r,2)} có phép</small></div>
- ${!due(r)?'<p>Chưa đến giờ</p>':lock?`<div class=tools><button onclick="edit('${x.id}')">Mở khóa để sửa</button><button onclick="complete('${x.id}',true)">Sao lưu online</button></div>`:`<button class="go wide" onclick="complete('${x.id}')">Hoàn tất điểm danh</button>`}
+ ${!due(r)?'<p>Chưa đến giờ</p>':lock?`<div class=tools><button onclick="edit('${x.id}')">Mở khóa để sửa</button></div>`:`<button class="go wide" onclick="complete('${x.id}')">Hoàn tất điểm danh</button>`}
  ${x.draft?`<button class=wide onclick="cancel('${x.id}')">${x.final?'Hủy chỉnh sửa':'Bỏ bản nháp'}</button>`:''}`
 }
 function fields(x){
@@ -118,9 +118,9 @@ function report(){
  ${arr.map(({p,c,list},i)=>`<button class=line onclick="expandRow(${i})"><span class=${p.gender==='Nam'?'boy':'girl'}>${opened===p.id?'−':'+'} ${esc(p.name)}</span>${c.map(v=>'<span>'+v+'</span>').join('')}</button>${opened===p.id?'<div class=detail>'+list.map(({id,r,s})=>`<button onclick="jump('${id}')"><span>${fmt(r.d)} · ${r.t} ${mode?esc(r.title):''}</span><span>${labels[s]} ›</span></button>`).join('')+'</div>':''}`).join('')||'<p>Chưa có kết quả phù hợp.</p>'}</section>`
 }
 function render(){
- app.innerHTML=`<header><div class="row acct"><button onclick="home()">‹ Trang chính</button><b>ĐIỂM DANH</b></div><nav>${['PHIÊN GIÚP LỄ','SINH HOẠT'].map((t,i)=>`<button class="${mode===i?'on':''}" onclick="change(${i})">${t}</button>`).join('')}</nav></header>
+ app.innerHTML=`<header><div class="row acct"><button onclick="home()">‹ Trang chính</button><b>ĐIỂM DANH <small>v5.00</small></b><button onclick="exportFile()">Xuất file</button></div><small id=queue></small><nav>${['PHIÊN GIÚP LỄ','SINH HOẠT'].map((t,i)=>`<button class="${mode===i?'on':''}" onclick="change(${i})">${t}</button>`).join('')}</nav></header>
  ${stats?'<button class=wide onclick="stats=false;focusId=null;render()">← Điểm danh</button>'+report():daily()+'<button class="wide report" onclick="stats=true;back=null;render();scrollTo(0,0)">Thống kê theo tên　›</button>'}
- <footer><small>Trắng · Có mặt　Đỏ · Không phép　Cam · Có phép</small><small id=queue></small></footer>`
+ <footer><small>Trắng · Có mặt　Đỏ · Không phép　Cam · Có phép</small></footer>`
  statusLine()
 }
 setInterval(()=>{if(page!=='att'||document.activeElement.matches('input,select'))return

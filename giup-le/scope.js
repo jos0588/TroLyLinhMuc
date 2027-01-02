@@ -1,6 +1,7 @@
 if(!parent.space)throw Error('Hãy mở từ Quản lý lễ sinh');
 // Read-only boot: never equate an unreadable store with an empty store.
 (function(){
+ const localStorage=location.hash==='#seed'?{getItem(k){return this[k]??null},setItem(k,v){this[k]=v},removeItem(k){delete this[k]}}:window.localStorage;
  const PRIMARY='altar_state_v370',BACKUP='altar_backup_state_v370';
  const fields=['altar_servers','altar_busy','altar_schedule','altar_slots','altar_sunday_weeks','altar_sunday_start_date','altar_sunday_month_schedule','altar_sunday_solver_version','altar_afternoon_month_schedule','altar_afternoon_solver_version','altar_sunday_archive','altar_morning_month_schedule','altar_morning_solver_version','altar_morning_targets','altar_parish_calendar_3612'];
  const jsonFields=['altar_servers','altar_busy','altar_schedule','altar_sunday_month_schedule','altar_afternoon_month_schedule','altar_sunday_archive','altar_morning_month_schedule','altar_morning_targets','altar_parish_calendar_3612'];
