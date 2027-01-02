@@ -1,24 +1,28 @@
-// The network, Google authorization and pending local edits are separate signals.
+// Single account and connection control. Token is deliberately memory-only.
 function statusLine(){
- const offline=!navigator.onLine,pending=Object.keys(out).length
- const failed=!offline&&(needsDrive||!!token&&(!online||!!syncError)&&!busy)
- const state=offline?'offline':failed?'error':'online'
- const text=offline?'OFFLINE':failed?'LỖI DRIVE':'ONLINE'
- const reason=offline?'Đã ngắt kết nối mạng.':needsDrive?'Chưa được cấp quyền Drive.':!token?'Chưa kết nối Drive.':busy?'Đang đồng bộ…':syncError||(!online?'Chưa đồng bộ được.':pending?'Đang chờ sao lưu.':'Đã đồng bộ với Google Drive.')
- const ready=!!initialPlan()
- const options=ready?'Có thể chia lịch, điểm danh, xem thống kê và xuất tệp trên máy.':offline?'Cần tải dữ liệu lần đầu khi có mạng.':'Đăng nhập Google và nạp dữ liệu để bắt đầu.'
- const hint=!ready?'':offline?'Khi có mạng, ứng dụng sẽ tự gửi thay đổi nếu quyền Drive còn hiệu lực.':!token||needsDrive?'Về trang chính và kết nối Drive để gửi và nhận dữ liệu.':failed?'Thay đổi lưu trên máy. Thử đồng bộ lại ở trang chính.':'Tự sao lưu trên Drive khi có thay đổi.'
- const detail=[reason,options,hint,pending?pending+' mục đang chờ đồng bộ.':''].filter(Boolean)
- const slot=document.getElementById(page==='plan'?'sync':page==='att'?'queue':'network')
+ const offline=!navigator.onLine,pending=Object.keys(out).length,ready=!!initialPlan()
+ const state=offline?'offline':token&&!needsDrive&&online&&!syncError&&!busy?'online':'error'
+ const description=offline?'OFFLINE':busy?'Đang đồng bộ':state==='online'?'Đã kết nối Drive':needsDrive?'Cần cấp quyền Drive':!token?'Chưa kết nối Drive':'Lỗi kết nối Drive'
+ const slot=$('network')||$('queue')||$('sync')
  if(slot){
-  if(!slot.querySelector('details'))slot.innerHTML='<details class="connection"><summary><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8Q12 0 22 8M5 12Q12 6 19 12M8 16Q12 12 16 16M12 20h.01"/><path class="slash" d="M2 2L22 22"/></svg><strong></strong></summary><div role="status"></div></details>'
-  const badge=slot.firstElementChild
-  badge.dataset.state=state
-  badge.querySelector('strong').textContent=text+(pending?' · '+pending:!offline&&!token&&ready?' · !':'')
-  badge.querySelector('summary').setAttribute('aria-label',text+' · '+reason+' Xem chi tiết')
-  badge.querySelector('div').innerHTML=detail.map(t=>'<p>'+esc(t)+'</p>').join('')
+  if(!slot.querySelector('details'))slot.innerHTML='<details class="connection"><summary><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path fill="#0F9D58" d="M8 2h8L8 16H0z"/><path fill="#F4B400" d="M16 2l8 14h-8L8 2z"/><path fill="#4285F4" d="M0 16h24l-4 6H4z"/></svg><i class="connection-dot"></i><span class="account-email"></span></summary><div role="status"></div></details>'
+  const badge=slot.firstElementChild;badge.dataset.state=state
+  badge.querySelector('.account-email').textContent=email||'Google Drive'
+  badge.querySelector('summary').title=description+' · '+email
+  badge.querySelector('summary').setAttribute('aria-label',description+' · '+email+' · Xem chi tiết')
+  const p=initialPlan(),v=allPlans()[0],n=roster().filter(s=>s.gender==='Nam').length
+  const last=Object.values(db).filter(x=>x.id.startsWith('a:')&&x.payload.final).sort((a,b)=>b.at-a.at)[0]
+  const newest=Object.values(meta).sort((a,b)=>Date.parse(b.createdTime)-Date.parse(a.createdTime))[0]
+  const row=(k,val)=>'<div class="row stat"><b>'+k+'</b><span>'+val+'</span></div>'
+  badge.querySelector('div').innerHTML='<strong>'+esc(email||'Google Drive')+'</strong><p class="connection-state">'+esc(description)+'</p>'+
+   '<p>Internet: '+(offline?'Mất kết nối':'Có kết nối')+' · '+pending+' mục chờ sao lưu</p>'+
+   '<p>'+esc(syncError|| (ready?'Có thể chia lịch, điểm danh, thống kê và xuất file trên máy.':'Cần đăng nhập và khởi tạo dữ liệu.'))+'</p>'+
+   '<p>'+ (state==='online'?'Tự động sao lưu khi thay đổi.':'Dữ liệu lưu trên máy; tự gửi khi có mạng và quyền Drive còn hiệu lực.')+'</p>'+
+   (newest?.createdTime?'<p>Sao lưu gần nhất: '+esc(new Date(newest.createdTime).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}))+'</p>':'')+
+   (ready?row('DANH SÁCH','<b class=boy>'+n+' nam</b> · <b class=girl>'+(roster().length-n)+' nữ</b>')+row('LỊCH BẬN',esc(p.busyAt?fmt(p.busyAt):'Chưa cập nhật'))+row('LỊCH GIÚP LỄ',p.jobs.length?'Tháng '+v.when.slice(5,7)+'/'+v.when.slice(0,4):'Chưa chia')+row('ĐIỂM DANH',last?fmt(last.when):'CHƯA THỰC HIỆN'):'')+
+   (profile?'<button class="wide" onclick="reconnect()">'+(needsDrive?'Cấp quyền Drive':!token?'Kết nối Drive':'Đồng bộ lại')+'</button>':'')+
+   (page==='home'&&profile?'<button class="wide" onclick="switchData('+(!demo)+')">'+(demo?'Dùng dữ liệu thật':'Thử dữ liệu mẫu')+'</button><button class="wide" onclick="logout()">Đăng xuất</button>':'')
  }
- if($('cloudState'))$('cloudState').textContent=syncLabel()
  if($('samplePlan'))$('samplePlan').hidden=!sample()
 }
 document.addEventListener('click',e=>{for(const badge of document.querySelectorAll('.connection[open]'))if(!badge.contains(e.target))badge.open=false})
