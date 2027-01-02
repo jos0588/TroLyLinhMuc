@@ -168,7 +168,7 @@ function report(){
 }
 function render(){
  const x=view==='record'?lookup(focusId):null
- app.innerHTML=`<div class="row account"><button class="backlink" onclick="home()">‹ Quản lý lễ sinh</button><span id="queue"></span></div><div class="row"><h1 class="headline">ĐIỂM DANH <small>v5.02</small></h1><button class="minor" onclick="exportFile()">Xuất file</button></div>
+ app.innerHTML=`<div class="row account"><button class="backlink" onclick="home()">‹ Quản lý lễ sinh</button><span id="queue"></span></div><div class="row"><h1 class="headline">ĐIỂM DANH <small>v5.03</small></h1><button class="minor" onclick="exportFile()">Xuất file</button></div>
  ${sample()?'<div class="sampleTag">ĐANG SỬ DỤNG DỮ LIỆU MẪU</div>':''}
  ${view==='dashboard'?dashboard():`<button class="backlink" onclick="${back?'goBack()':view==='record'?'view=\'history\';week=weekOf(day);render()':'begin()'}">‹ ${back?'Thống kê':view==='record'?'Lịch sử':'Điểm danh'}</button>`+
  (view==='stats'?report():view==='history'?history():x?`<section class="record-card"><div class=row><h2>${esc(kindTitle[mode])}</h2><strong>${fmt(x.r.d)} · ${x.r.t}</strong></div>${mode&&x.draft?fields(x):''}${mode&&x.final&&!x.draft?'<h3>'+esc(x.r.title)+'</h3>':''}${grid(x)}</section>`:'<section>Không tìm thấy phiên.</section>')}`

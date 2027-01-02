@@ -1,4 +1,4 @@
-const cacheName='ql-ls-502-1'
+const cacheName='ql-ls-503-1'
 const files='quan-ly.html calendar.js status.js ql.js ql.css attendance.js planner.html bridge.js scope.js index.html storage.js xlsx.js tailwind.js about.html privacy.html terms.html policy.css app.webmanifest icon192.png icon512.png'.split(' ')
 self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(files.map(f=>new Request(new URL(f,self.registration.scope),{cache:'reload'}))))))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{

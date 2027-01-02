@@ -6,8 +6,8 @@ var space='',token='',email='',db={},out={},meta={},folders={},online=true,busy=
 let toastTimer,delays={},profile='',client
 function notify(s){clearTimeout(toastTimer);$('toast').hidden=false;$('toast').textContent=s;toastTimer=setTimeout(()=>$('toast').hidden=true,4500)}
 function signIn(){
- app.innerHTML=`<a href="../">‹ Trợ lý Linh mục</a><div class="row heading501"><h1 class="headline">QUẢN LÝ LỄ SINH <small>v5.02</small></h1><span id="network"></span></div><section><h3>Google Drive</h3><p>Đăng nhập để mở danh sách, lịch và kết quả điểm danh của tài khoản.</p>
- <button class="wide go" onclick="login()">Đăng nhập Google</button></section><section><a href="index.html">Chia lịch giúp lễ 5.02 trên thiết bị</a></section>`
+ app.innerHTML=`<a href="../">‹ Trợ lý Linh mục</a><div class="row heading501"><h1 class="headline">QUẢN LÝ LỄ SINH <small>v5.03</small></h1><span id="network"></span></div><section><h3>Google Drive</h3><p>Đăng nhập để mở danh sách, lịch và kết quả điểm danh của tài khoản.</p>
+ <button class="wide go" onclick="login()">Đăng nhập Google</button></section><section><a href="index.html">Chia lịch giúp lễ 5.03 trên thiết bị</a></section>`
 }
 let demo=false,expiresAt=0
 let syncError='',needsDrive=false,readFailed=false
@@ -185,9 +185,15 @@ function home(){
  let icon=path=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="36" height="35" rx="6"/><path d="${path}"/></svg>`
  if(!p&&online&&token&&!busy&&!readFailed&&navigator.onLine){if(demo){initialize();seed();return}return initialize()}
  app.innerHTML=`<div class="row account"><a href="../">‹ Trợ lý Linh mục</a><span id="network"></span></div>
- <h1 class="headline">QUẢN LÝ LỄ SINH <small>v5.02</small></h1>
+ <h1 class="headline">QUẢN LÝ LỄ SINH <small>v5.03</small></h1>
  ${sample()?'<p class="notice">ĐANG SỬ DỤNG DỮ LIỆU MẪU</p>':''}
  <div class="dashboard clean-dashboard"><div class=tiles><button onclick="openModule('att')">${icon('M17 5h14v8H17z M15 26l7 6 12-13')}ĐIỂM DANH</button><button onclick="openModule('plan')">${icon('M16 4v9M32 4v9M6 19h36M17 26h2m10 0h2M17 34h2m10 0h2')}CHIA LỊCH</button></div></div>
+ <section class="drive management"><h3>DỮ LIỆU QUẢN LÝ</h3>
+ ${row('DANH SÁCH',p?'<b class=boy>'+n+' nam</b> · <b class=girl>'+(roster().length-n)+' nữ</b>':'Chưa có',v)}
+ ${row('LỊCH BẬN',p?.busyAt?esc(fmt(p.busyAt)):'Chưa cập nhật',v)}
+ ${row('LỊCH GIÚP LỄ',p?.jobs.length?'Tháng '+v.when.slice(5,7)+'/'+v.when.slice(0,4):'Chưa chia',p?.jobs.length?v:null)}
+ ${row('ĐIỂM DANH',last?fmt(last.when):'Chưa thực hiện',last,Object.keys(out).some(k=>k.startsWith('a:')))}
+ </section>
  <div class="row export">${p?'<button onclick="exportFile()">↓ XUẤT FILE</button>':'<a href="index.html">Chia lịch trên thiết bị</a>'}<small id="cacheState"></small></div>`
  showCache();statusLine()
 }
@@ -252,7 +258,7 @@ function exportFile(){
 }
 function initialize(){
  page='init'
- app.innerHTML=`<a href="../">‹ Trợ lý Linh mục</a><div class="row heading501"><h1 class="headline">QUẢN LÝ LỄ SINH <small>v5.02</small></h1><span id="network"></span></div>
+ app.innerHTML=`<a href="../">‹ Trợ lý Linh mục</a><div class="row heading501"><h1 class="headline">QUẢN LÝ LỄ SINH <small>v5.03</small></h1><span id="network"></span></div>
  <section class="setup"><h3>KHỞI TẠO DỮ LIỆU</h3><p>Drive chưa có bản chia lịch cho ${esc(email)}.</p>
  <p id="invalid" role="alert"></p>
  <input hidden type=file id="source" accept=".xlsx,.json" onchange="if(this.files[0])seed(this.files[0]);this.value=''">
