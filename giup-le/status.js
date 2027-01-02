@@ -10,6 +10,14 @@ function statusLine(){
   badge.querySelector('.account-email').textContent=email||'Google Drive'
   badge.querySelector('summary').title=description+' · '+email
   badge.querySelector('summary').setAttribute('aria-label',description+' · '+email+' · Xem chi tiết')
+  const sync=page==='home'&&$('homeSync')
+  if(sync){
+   sync.disabled=offline||busy
+   sync.textContent=offline?'Offline':busy?'Đang đồng bộ…':needsDrive||!token?'Kết nối Drive':state==='online'?'Đồng bộ':'Thử lại'
+   sync.title=description
+   $('cloudCheck').style.display=state==='online'?'':'none'
+   sync.closest('section').dataset.state=state
+  }
   const newest=Object.values(meta).sort((a,b)=>Date.parse(b.createdTime)-Date.parse(a.createdTime))[0]
   badge.querySelector('div').innerHTML='<strong>'+esc(email||'Google Drive')+'</strong><p class="connection-state">'+esc(description)+'</p>'+
    (profile&&!offline?'<button class="wide drive-action" onclick="reconnect()" '+(busy?'disabled':'')+'>'+(busy?'ĐANG ĐỒNG BỘ':needsDrive||!token?'KẾT NỐI DRIVE':state==='online'?'ĐỒNG BỘ NGAY':'THỬ LẠI')+'</button>':'')+
@@ -17,7 +25,9 @@ function statusLine(){
    '<p>'+esc(syncError|| (ready?'Có thể chia lịch, điểm danh, thống kê và xuất file trên máy.':'Cần đăng nhập và khởi tạo dữ liệu.'))+'</p>'+
    '<p>'+ (state==='online'?'Tự động sao lưu khi thay đổi.':'Dữ liệu lưu trên máy; tự gửi khi có mạng và quyền Drive còn hiệu lực.')+'</p>'+
    (newest?.createdTime?'<p>Sao lưu gần nhất: '+esc(new Date(newest.createdTime).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'}))+'</p>':'')+
+   (sync?(ready?'<button class="wide" onclick="exportFile()">↓ XUẤT FILE</button>':'<a href="index.html">Chia lịch trên thiết bị</a>')+'<small id="cacheState"></small>':'')+
    (page==='home'&&profile?'<button class="wide" onclick="switchData('+(!demo)+')">'+(demo?'Dùng dữ liệu thật':'Thử dữ liệu mẫu')+'</button><button class="wide" onclick="logout()">Đăng xuất</button>':'')
+  if(sync)showCache()
  }
  if($('samplePlan'))$('samplePlan').hidden=!sample()
 }

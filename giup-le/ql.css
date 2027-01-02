@@ -54,3 +54,49 @@ main:has(.dashboard){max-width:960px;padding:clamp(14px,4vw,36px)}
 main .management{margin:14px 0 0}
 .management .stat:last-child{border:0}
 @media(max-width:400px){.management .stat{font-size:11px;gap:3px}.management{padding:10px}}
+/* PA04 */
+body:has(#app:not([hidden]) .pa04){background:#f7f9fd}
+#app:has(.pa04){max-width:1046px;padding:52px 16px 10px}
+.pa04>a{font-size:15px;text-decoration:none;color:#132e43;font-weight:700}
+.pa04 .connection summary{background:transparent!important;border:0;font-size:15px;gap:10px;padding:0;cursor:pointer;max-width:55vw}
+.pa04 summary svg,.pa04 .connection-dot{display:none}
+.pa04 summary:before{content:"LM";display:grid;place-items:center;border-radius:50%;width:36px;height:36px;background:#e4efff;color:#235696;font-weight:900;flex:none}
+.pa04 summary:after{font-size:20px}
+.homeTitle{margin:28px 0;font-size:32px;letter-spacing:-.7px;color:#142f45}
+.homeTitle small{font-size:17px;font-weight:600;letter-spacing:0}
+.homeGrid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start}
+.mainCards{display:grid;gap:16px}
+.mainCards button{display:flex;align-items:center;text-align:left;gap:22px;color:#245acf;border:0;border-left:5px solid;border-radius:20px;box-shadow:0 5px 16px #19366909;padding:20px 30px;min-height:157px;font-size:27px;font-weight:900}
+.mainCards button+button{color:#08765f}
+.mainCards button:after{content:"→";margin-left:auto;font:28px system-ui}
+.mainCards button:hover{box-shadow:0 6px 20px #19366918}
+.mainCards svg{width:74px;padding:14px;border-radius:19px;background:#eaf1ff;flex:none}
+.mainCards button+button svg{background:#e1f5ed}
+.mainCards small{display:block;font-size:15px;margin-top:9px;font-weight:400;color:#516073}
+.cloudBox{margin:0;padding:10px 22px 14px;border-radius:19px}
+.cloudBox button{display:flex;align-items:center;gap:9px;padding:0;border:none;font-size:17px;height:64px}
+.cloudBox svg{width:24px;color:#078467}
+.cloudBox:not([data-state=online]) svg{color:#957322}
+.cloudBox [aria-expanded]:after{content:"⌃";margin-top:7px}
+.cloudBox [aria-expanded=false]:after{transform:rotate(180deg);margin-top:-7px}
+#homeSync{color:#27557e;font-size:15px}
+#homeSync:not(:disabled):before{content:"⟳";font:23px system-ui}
+.cloudBox .stat{border:0;border-top:1px solid #e6ebef;min-height:60px;font-size:15px}
+.cloudBox .stat>b{font-weight:400}
+.cloudBox i{display:inline-block;width:24px;font-style:normal;color:#087c62}
+#app:has(.pa04)+nav a{color:#626e7e;text-decoration:none;font-size:14px}
+@media(max-width:850px){
+#app:has(.pa04){max-width:590px;padding:20px 12px 4px}
+.homeGrid{grid-template-columns:100%;gap:14px}
+.homeTitle{font-size:23px;margin:21px 0}
+.homeTitle small{font-size:14px}
+.pa04>a,.pa04 .connection summary{font-size:12px;gap:4px}
+.pa04 summary:before{width:28px;height:28px}
+.mainCards{gap:12px}
+.mainCards button{min-height:98px;font-size:20px;padding:12px;gap:12px}
+.mainCards small{font-size:12px;margin-top:5px}
+.mainCards svg{width:50px;padding:9px;border-radius:13px}
+.cloudBox{padding:4px 12px}
+.cloudBox button,.cloudBox .stat,#homeSync{font-size:13px;min-height:46px;height:auto;gap:4px}
+.cloudBox i{width:16px}
+}
