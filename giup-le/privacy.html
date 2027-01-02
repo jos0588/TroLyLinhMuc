@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chính sách bảo mật | QUẢN LÝ LỄ SINH</title>
+<meta name="description" content="Chính sách bảo mật của ứng dụng Quản lý lễ sinh thuộc Trợ lý Linh mục.">
+<link rel="canonical" href="https://jos0588.github.io/TroLyLinhMuc/giup-le/privacy.html">
+<link rel="stylesheet" href="ql.css">
+<link rel="stylesheet" href="policy.css">
+</head>
+<body>
+<main class="policy-page">
+<header><h1>QUẢN LÝ LỄ SINH</h1><small>TRỢ LÝ LINH MỤC · v1.01</small></header>
+<nav class="policy-links" aria-label="Thông tin ứng dụng"><a href="about.html">Giới thiệu</a><a href="privacy.html">Chính sách bảo mật</a><a href="terms.html">Điều khoản sử dụng</a></nav>
+<article>
+<h2>Chính sách bảo mật</h2>
+<p class="policy-date">Cập nhật: 02/01/2027 · Phiên bản ứng dụng 1.01</p>
+<p>Chính sách này áp dụng cho QUẢN LÝ LỄ SINH tại địa chỉ chính thức của dự án TRỢ LÝ LINH MỤC, không áp dụng cho những ứng dụng độc lập khác.</p>
+<h3>1. Dữ liệu được xử lý và mục đích</h3>
+<ul><li><strong>Tài khoản Google:</strong> định danh tài khoản (sub) để phân biệt dữ liệu giữa các tài khoản; email để hiển thị tài khoản đang sử dụng. Google nhận và xử lý thông tin đăng nhập; ứng dụng không thu thập mật khẩu Google.</li>
+<li><strong>Danh sách và lịch:</strong> mã lễ sinh, tên hoặc tên viết tắt, giới tính, ghi chú nếu nhập, lịch bận, cấu hình giờ lễ, các phiên được phân công và trạng thái làm việc.</li>
+<li><strong>Điểm danh:</strong> tên và mã lễ sinh, thời gian phiên/buổi sinh hoạt, tiêu đề, tình trạng có mặt hoặc vắng, bản nháp và bản hoàn tất. Dữ liệu phục vụ thống kê và tra cứu.</li><li><strong>Thông tin sao lưu:</strong> tên/mã tệp Drive, mốc thời gian, phiên bản dữ liệu và metadata cần thiết để đồng bộ, phục hồi và nhận biết xung đột.</li></ul>
+<h3>2. Quyền Google được yêu cầu</h3>
+<ul><li><code>openid</code> và <code>email</code>: lấy định danh tài khoản cùng email thông qua Google UserInfo.</li><li><code>https://www.googleapis.com/auth/drive.file</code>: tạo thư mục và tệp sao lưu; đọc, tìm và khôi phục các tệp mà ứng dụng có quyền truy cập. Quyền này không cho phép đọc toàn bộ tệp cá nhân trong Drive.</li></ul>
+<p>Mã truy cập OAuth chỉ được giữ trong bộ nhớ phiên chạy ứng dụng, không lưu trong bản sao lưu hoặc localStorage. Khi không cấp quyền hoặc quyền hết hạn, việc sao lưu/đồng bộ có thể không thực hiện được; ứng dụng có thể yêu cầu đăng nhập lại.</p>
+<h3>3. Nơi lưu giữ, truyền và chia sẻ</h3>
+<p>Dữ liệu được xử lý trong trình duyệt và lưu trong localStorage (bao gồm bản nháp, bản đã lưu, hàng chờ đồng bộ, cấu hình ứng dụng). Các khóa dữ liệu của ứng dụng được phân theo định danh Google. Đây không phải cơ chế mã hóa riêng cho từng tài khoản; người có quyền truy cập thiết bị hoặc trình duyệt có thể đọc dữ liệu lưu trên máy.</p>
+<p>Các bản sao lưu JSON được gửi trực tiếp qua HTTPS đến Google Drive của tài khoản đã cấp quyền, trong thư mục <strong>QUẢN LÝ LỄ SINH</strong>, tách CHIA LỊCH và ĐIỂM DANH theo năm/tháng. Tệp sao lưu có thể chứa toàn bộ dữ liệu của bước chia lịch hoặc một buổi điểm danh, gồm cả bản nháp. Ứng dụng không tự động xóa các bản cũ. Tệp Excel xuất ra do người dùng tự quản lý.</p>
+<p>Ứng dụng không có máy chủ cơ sở dữ liệu riêng để thu nhận hồ sơ lễ sinh, không có chức năng bán dữ liệu, quảng cáo theo hồ sơ người dùng hoặc chuyển dữ liệu Google cho nhà quảng cáo. Google cung cấp xác thực và lưu trữ; xem <a href="https://policies.google.com/privacy">Chính sách bảo mật của Google</a>. GitHub Pages cung cấp dịch vụ lưu trữ trang web và có thể ghi địa chỉ IP vì mục đích bảo mật; xem <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Chính sách quyền riêng tư GitHub</a>.</p>
+<h3>4. Sử dụng giới hạn dữ liệu Google (Limited Use)</h3>
+<p>Việc sử dụng và truyền dữ liệu nhận được từ Google API đến bất kỳ ứng dụng nào khác tuân thủ <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, bao gồm các yêu cầu Limited Use. Dữ liệu chỉ phục vụ các chức năng quản lý, xác thực, sao lưu và đồng bộ đã mô tả; không dùng để quảng cáo, mua bán dữ liệu hoặc huấn luyện mô hình AI.</p>
+<p lang="en">QUẢN LÝ LỄ SINH's use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</p>
+<h3>5. Thời gian lưu, xuất, xóa dữ liệu và thu hồi quyền</h3>
+<p>Ứng dụng giữ các bản lưu trên thiết bị và Drive cho tới khi người dùng xóa chúng; không có thời hạn tự xóa. Đăng xuất chỉ kết thúc phiên ứng dụng, không tự xóa dữ liệu trên thiết bị, không xóa Drive và không tự thu hồi quyền Google.</p>
+<ol><li><strong>Xuất dữ liệu:</strong> dùng chức năng xuất Excel trong CHIA LỊCH hoặc tải các tệp sao lưu JSON từ Google Drive.</li>
+<li><strong>Ngừng cấp quyền:</strong> đăng xuất, sau đó truy cập <a href="https://myaccount.google.com/connections">Kết nối bên thứ ba trong tài khoản Google</a>, chọn ứng dụng và xóa quyền truy cập.</li>
+<li><strong>Xóa bản lưu:</strong> sau khi ngừng đồng bộ, xóa các tệp/thư mục liên quan trong Drive và Thùng rác nếu muốn xóa hẳn; kiểm tra các phiên bản sao lưu cũ và các thiết bị khác. Không tự ý xóa hồ sơ khi không có thẩm quyền.</li>
+<li><strong>Xóa bản cục bộ:</strong> xóa dữ liệu trang web của <code>jos0588.github.io</code> trong trình duyệt. Thao tác này có thể ảnh hưởng đến các chức năng TRỢ LÝ LINH MỤC khác cùng địa chỉ. Sao lưu những dữ liệu cần giữ trước khi thực hiện.</li></ol>
+<p>Nếu chỉ xóa bản trên Drive mà còn bản trên thiết bị hoặc hàng chờ, dữ liệu có thể được đồng bộ trở lại. Việc xóa khỏi ứng dụng không tự xóa bản Excel hoặc bản sao đã tải/chia sẻ ngoài ứng dụng.</p>
+<h3>6. An toàn dữ liệu và dữ liệu trẻ em</h3>
+<p>Ứng dụng dành cho người phụ trách có thẩm quyền, không dành cho trẻ em tự tạo tài khoản hay tự cấp quyền. Chỉ nhập thông tin cần thiết; người quản lý phải có cơ sở phù hợp để xử lý dữ liệu lễ sinh, đặc biệt dữ liệu trẻ em, và thông báo/thu thập sự đồng ý khi pháp luật yêu cầu. Không nhập dữ liệu nhạy cảm không cần thiết vào ghi chú.</p>
+<p>Khuyến nghị khóa thiết bị, bật xác minh hai bước, không chia sẻ mật khẩu hoặc tệp sao lưu tùy tiện, kiểm tra quyền chia sẻ Drive và xóa dữ liệu khỏi thiết bị không còn sử dụng. Không có hệ thống lưu trữ nào bảo đảm an toàn tuyệt đối.</p>
+<h3>7. Liên hệ và thay đổi chính sách</h3><p>Để hỏi về ứng dụng, quyền riêng tư hoặc yêu cầu hỗ trợ xóa dữ liệu, liên hệ người quản trị giáo xứ đã cấp quyền sử dụng hoặc sử dụng email hỗ trợ hiển thị trên màn hình cấp quyền Google. Phản hồi kỹ thuật chung có thể gửi qua <a href="https://github.com/jos0588/TroLyLinhMuc/issues">GitHub của dự án</a>. Không đăng tên lễ sinh, hồ sơ điểm danh, mã truy cập hay tệp sao lưu lên kênh công khai.</p><p>Khi cách xử lý dữ liệu thay đổi, chính sách sẽ được cập nhật trên trang này và ghi ngày cập nhật.</p>
+</article>
+<footer><a href="quan-ly.html" class="policy-action">Mở ứng dụng</a><a href="../">Trợ lý Linh mục</a></footer>
+</main>
+</body>
+</html>
