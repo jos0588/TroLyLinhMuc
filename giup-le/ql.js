@@ -1,20 +1,21 @@
 const $=id=>document.getElementById(id),app=$('app'),frame=$('frame'),plan=$('plan')
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
 const vn=(ms=Date.now())=>new Date(ms+25200000).toISOString().slice(0,19),date=()=>vn().slice(0,10),fmt=d=>d.split('-').reverse().join('/'),norm=s=>s.trim().replace(/\s+/g,' ').normalize('NFC').toUpperCase()
-const cloud='https://www.googleapis.com/drive/v3/files',key='ql-client-100'
+const cloud='https://www.googleapis.com/drive/v3/files',key='ql-client-100',defaultClientId='801609302687-5lemvom6ppqi45tqk30a0g3cukdkpfde.apps.googleusercontent.com'
+const clientId=()=>localStorage[key]||defaultClientId
 var space='',token='',email='',db={},out={},meta={},folders={},online=true,busy=false,page='login',counter=0
 let toastTimer,delays={},profile='',client
 function notify(s){clearTimeout(toastTimer);$('toast').hidden=false;$('toast').textContent=s;toastTimer=setTimeout(()=>$('toast').hidden=true,4500)}
 function signIn(){
- let configured=localStorage[key]||''
- app.innerHTML=`<header><h1>QUẢN LÝ LỄ SINH</h1><small>TRỢ LÝ LINH MỤC · v1.01</small></header><section><h3>Google Drive</h3><p>Đăng nhập để mở danh sách, lịch và kết quả điểm danh của tài khoản.</p>
+ let configured=clientId()
+ app.innerHTML=`<header><h1>QUẢN LÝ LỄ SINH</h1><small>TRỢ LÝ LINH MỤC · v1.02</small></header><section><h3>Google Drive</h3><p>Đăng nhập để mở danh sách, lịch và kết quả điểm danh của tài khoản.</p>
  ${configured?'<button class="wide go" onclick="login()">Đăng nhập Google</button>':'<p class=notice>Chưa cấu hình đăng nhập Google trên thiết bị này. Bản chia lịch 4.00 vẫn hoạt động.</p>'}
  <details ${configured?'':'open'}><summary>Cấu hình Google</summary><p>OAuth Client ID cho ứng dụng web · Origin <b>${location.origin}</b></p><input id=clientId placeholder="…apps.googleusercontent.com" value="${esc(configured)}"><button onclick="configure()">Lưu cấu hình</button></details></section><section><a href="index.html">Chia lịch giúp lễ 4.00 trên thiết bị</a></section><footer><a href="../">‹ Trợ lý Linh mục</a></footer>`
 }
 function configure(){let id=$('clientId').value.trim();if(!/^\d+-[a-z0-9_-]+\.apps\.googleusercontent\.com$/i.test(id))return notify('Cần Client ID hợp lệ, không nhập mật khẩu.');localStorage[key]=id;signIn()}
 function login(){
  if(!window.google?.accounts?.oauth2)return notify('Chưa tải được Google. Kiểm tra mạng và thử lại.')
- client=google.accounts.oauth2.initTokenClient({client_id:localStorage[key],scope:'openid email https://www.googleapis.com/auth/drive.file',include_granted_scopes:false,error_callback:()=>notify('Không mở được đăng nhập Google'),callback:async r=>{
+ client=google.accounts.oauth2.initTokenClient({client_id:clientId(),scope:'openid email https://www.googleapis.com/auth/drive.file',include_granted_scopes:false,error_callback:()=>notify('Không mở được đăng nhập Google'),callback:async r=>{
  if(!r.access_token)return notify('Chưa được cấp quyền Google.')
  try{
  let u=await api('https://www.googleapis.com/oauth2/v3/userinfo',{},r.access_token)
@@ -145,7 +146,7 @@ function home(){
  ${row('LỊCH GIÚP LỄ',p?.jobs.length?'Tháng '+v.when.slice(5,7)+'/'+v.when.slice(0,4):'Chưa chia',p?.jobs.length?v:null)}
  ${row('ĐIỂM DANH',last?fmt(last.when):'—',last,Object.keys(out).some(k=>k.startsWith('a:')))}
  </section><div class=tiles><button onclick="openModule('att')">${icon('M17 5h14v8H17z M15 26l7 6 12-13')}ĐIỂM DANH</button><button onclick="openModule('plan')">${icon('M16 4v9M32 4v9M6 19h36M17 26h2m10 0h2M17 34h2m10 0h2')}CHIA LỊCH</button></div>
- <footer><a href="../">‹ Trợ lý Linh mục</a><small>v1.01</small></footer>`
+ <footer><a href="../">‹ Trợ lý Linh mục</a><small>v1.02</small></footer>`
 }
 function logout(){
  if(Object.keys(out).length&&!confirm('Còn dữ liệu chưa đồng bộ, sẽ lưu trên thiết bị đến lần đăng nhập tiếp theo. Đăng xuất?'))return
